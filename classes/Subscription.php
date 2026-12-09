@@ -37,6 +37,22 @@ class Subscription
         $statement->execute();
     }
 
+    /** Het abonnement dat vandaag actief is, of null. */
+    public static function findActiveByUser(int $userId): ?array
+    {
+        $statement = Db::getConnection()->prepare(
+            "SELECT * FROM subscriptions
+             WHERE user_id = :user_id
+               AND status = 'actief'
+               AND CURDATE() BETWEEN start_date AND end_date
+             ORDER BY end_date DESC
+             LIMIT 1"
+        );
+        $statement->bindValue(':user_id', $userId, PDO::PARAM_INT);
+        $statement->execute();
+        return $statement->fetch() ?: null;
+    }
+
     /** Het meest recente abonnement van een klant, of null. */
     public static function findLatestByUser(int $userId): ?array
     {
