@@ -1,0 +1,91 @@
+name: "🧩 Nieuwe taak / feature"
+description: Iets nieuws bouwen. Vul dit volledig in VOOR je begint te coderen.
+title: "feat: "
+labels: ["taak"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Eén issue = één taak die je in max. 1 à 2 dagen afwerkt. Is het groter? Splits het op.
+        Titel volgens conventional commits, bv. `feat(klant): pech melden stap 1`.
+
+  - type: dropdown
+    id: rol
+    attributes:
+      label: Voor welke rol?
+      options:
+        - Klant
+        - Pechverhelper
+        - Admin / medewerker
+        - Algemeen (setup, database, CSS)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: sprint
+    attributes:
+      label: Sprint
+      options:
+        - Sprint 0 – Fundament
+        - Sprint 1 – Inloggen & accounts
+        - Sprint 2 – Kernflow oproep
+        - Sprint 3 – Regels & overzichten
+        - Sprint 4 – Afwerken
+    validations:
+      required: true
+
+  - type: textarea
+    id: wat
+    attributes:
+      label: Wat moet er gebeuren?
+      description: Beschrijf de taak in 2–4 zinnen, vanuit de gebruiker.
+      placeholder: Als admin wil ik een klant kunnen activeren zodat die kan inloggen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: klaar
+    attributes:
+      label: Wanneer is het klaar? (acceptatiecriteria)
+      value: |
+        - [ ]
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+
+  - type: input
+    id: figma
+    attributes:
+      label: Figma-scherm(en)
+      placeholder: bv. D3.3 · Klant activeren
+
+  - type: textarea
+    id: aanpak
+    attributes:
+      label: Technische aanpak
+      description: Welke klassen, tabellen, pagina's en AJAX-bestanden?
+      placeholder: |
+        Klasse: Subscription::activate()
+        Pagina: admin/customers.php
+        AJAX: ajax/activate-customer.php + js/activate.js
+
+  - type: dropdown
+    id: ajax
+    attributes:
+      label: Is dit een AJAX-feature?
+      options:
+        - Nee
+        - Ja
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist vóór de pull request
+      options:
+        - label: Geen SQL in pagina's; alle queries in een klasse in classes/
+        - label: PDO met prepared statements
+        - label: Output beveiligd met htmlspecialchars()
+        - label: Pagina en AJAX-bestand checken de rol
+        - label: Getest online, niet enkel op localhost
+        - label: Commit/PR bevat "closes #nummer"
