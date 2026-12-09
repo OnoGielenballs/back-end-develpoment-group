@@ -1,0 +1,157 @@
+<?php
+require_once __DIR__ . '/../includes/bootstrap.php';
+$user = requireRole('klant');
+
+// Al een lopende oproep of geen actief abonnement? Dan kan je niet opnieuw melden.
+$subscription = Subscription::findActiveByUser($user->getId());
+if ($subscription === null || Call::findOpenForCustomer($user->getId()) !== null) {
+    header('Location: index.php');
+    exit;
+}
+
+if (empty($_SESSION['csrf'])) {
+    $_SESSION['csrf'] = bin2hex(random_bytes(16));
+}
+
+$vehicles = Vehicle::findByUser($user->getId());
+
+// Kost van deze oproep (Figma K07): inbegrepen tot en met de 3e, daarna € 80.
+$included = Subscription::INCLUDED_CALLS;
+$used = Call::countForCustomerBetween($user->getId(), $subscription['start_date'], $subscription['end_date']);
+$callNumber = $used + 1;
+$isExtra = $callNumber > $included;
+$leftAfter = max(0, $included - $callNumber);
+$validUntil = date('j/n/Y', strtotime($subscription['end_date']));
+
+$icons = [
+    'lege_batterij' => '<rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/><path d="M6 12h4"/>',
+    'lekke_band'    => '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>',
+    'sleutels'      => '<circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2"/><path d="m16 7 3 3"/>',
+    'brandstof'     => '<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h12"/><path d="M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3"/><path d="M7 7h4"/>',
+    'motorpech'     => '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+    'takelen'       => '<path d="M3 16V8h11v8"/><path d="M14 11h4l3 3v2h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+];
+
+$pageTitle = 'Pechverhelper oproepen';
+include __DIR__ . '/../includes/header.php';
+?>
+<link rel="stylesheet" href="<?= base() ?>css/pech-melden.css">
+<form class="page wizard" id="call-form" data-url="<?= base() ?>ajax/create-call.php" novalidate>
+    <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
+
+    <header class="wizard-head">
+        <a class="icon-btn" href="index.php" data-back aria-label="Terug">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </a>
+        <strong>Pechverhelper oproepen</strong>
+        <span class="muted small"><span data-step-number>1</span>/3</span>
+    </header>
+    <div class="steps-bar" aria-hidden="true"><span class="is-done"></span><span></span><span></span></div>
+
+    <div class="alert alert-error" data-error hidden></div>
+
+    <!-- Stap 1 · Wat is er aan de hand? (K05) -->
+    <section class="step" data-step="1">
+        <h1>Wat is er aan de hand?</h1>
+        <p class="muted">Kies wat het best past. Zo neemt de pechverhelper het juiste materiaal mee.</p>
+        <div class="problem-grid">
+            <?php foreach (Call::PROBLEMS as $code => [$title, $hint]): ?>
+                <label class="tile">
+                    <input type="radio" name="problem_type" value="<?= e($code) ?>" data-label="<?= e($title) ?>">
+                    <span class="tile-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?= $icons[$code] ?></svg></span>
+                    <strong><?= e($title) ?></strong>
+                    <span class="muted small"><?= e($hint) ?></span>
+                </label>
+            <?php endforeach; ?>
+        </div>
+        <div class="info-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Op de snelweg? Trek je fluovestje aan, zet de gevarendriehoek en wacht achter de vangrail.</span>
+        </div>
+    </section>
+
+    <!-- Stap 2 · Waar sta je? (K06) -->
+    <section class="step" data-step="2" hidden>
+        <h1>Waar sta je?</h1>
+        <div class="location-card">
+            <div class="map" aria-hidden="true"><span class="map-pin"></span></div>
+            <label class="location-input">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <input type="text" name="location" maxlength="255" placeholder="Straat, nummer en gemeente" autocomplete="street-address">
+            </label>
+            <button type="button" class="link-btn" data-gps>Gebruik mijn locatie</button>
+            <span class="muted small" data-gps-status></span>
+        </div>
+
+        <h2>Welk voertuig?</h2>
+        <?php foreach ($vehicles as $i => $vehicle): ?>
+            <label class="vehicle-option">
+                <input type="radio" name="vehicle_id" value="<?= $vehicle->getId() ?>" <?= $i === 0 ? 'checked' : '' ?>
+                       data-label="<?= e($vehicle->getBrand() . ' ' . $vehicle->getModel() . ' · ' . $vehicle->getPlate()) ?>">
+                <span>
+                    <strong><?= e($vehicle->getBrand() . ' ' . $vehicle->getModel()) ?></strong>
+                    <span class="muted small"><?= e(trim(ucfirst($vehicle->getFuel() ?? '') . ($vehicle->getYear() ? ' · ' . $vehicle->getYear() : ''), ' ·')) ?></span>
+                </span>
+                <span class="plate"><?= e($vehicle->getPlate()) ?></span>
+            </label>
+        <?php endforeach; ?>
+
+        <label class="field"><span>Extra info <span class="muted">(optioneel)</span></span>
+            <textarea name="description" rows="3" maxlength="1000" placeholder="Bv. sta op de pechstrook na afrit 14."></textarea>
+        </label>
+    </section>
+
+    <!-- Stap 3 · Klopt alles? (K07) -->
+    <section class="step" data-step="3" hidden>
+        <h1>Klopt alles?</h1>
+        <div class="card summary">
+            <div class="summary-row">
+                <span class="muted small">Probleem</span><strong data-summary="problem_type"></strong>
+                <button type="button" class="link-btn" data-goto="1">Wijzig</button>
+            </div>
+            <div class="summary-row">
+                <span class="muted small">Locatie</span><strong data-summary="location"></strong>
+                <button type="button" class="link-btn" data-goto="2">Wijzig</button>
+            </div>
+            <div class="summary-row">
+                <span class="muted small">Voertuig</span><strong data-summary="vehicle_id"></strong>
+                <button type="button" class="link-btn" data-goto="2">Wijzig</button>
+            </div>
+            <div class="summary-row">
+                <span class="muted small">Bereikbaar op</span><strong><?= e($user->getPhone() ?? '–') ?></strong>
+            </div>
+        </div>
+
+        <div class="cost-card <?= $isExtra ? 'is-extra' : '' ?>">
+            <div class="row-between">
+                <span class="cost-label">Kost van deze oproep</span>
+                <span class="pill"><?= $isExtra ? 'Oproep ' . $callNumber . ' · extra' : 'Oproep ' . $callNumber . ' van ' . $included ?></span>
+            </div>
+            <strong class="cost-amount">€ <?= $isExtra ? number_format(Call::EXTRA_PRICE, 2, ',', '.') : '0,00' ?></strong>
+            <div class="segments" aria-hidden="true">
+                <?php for ($i = 1; $i <= $included; $i++): ?>
+                    <span class="<?= $i <= $callNumber ? 'is-used' : '' ?>"></span>
+                <?php endfor; ?>
+            </div>
+            <p class="small">
+                <?php if ($isExtra): ?>
+                    Je <?= $included ?> inbegrepen oproepen zijn op. Voor deze oproep krijg je een factuur van € 80,00 excl. btw.
+                <?php elseif ($leftAfter > 0): ?>
+                    Inbegrepen in je jaarabonnement. Hierna heb je nog <?= $leftAfter ?> gratis <?= $leftAfter === 1 ? 'oproep' : 'oproepen' ?> tot <?= e($validUntil) ?>.
+                <?php else: ?>
+                    Inbegrepen in je jaarabonnement. Dit is je laatste gratis oproep tot <?= e($validUntil) ?>.
+                <?php endif; ?>
+            </p>
+        </div>
+    </section>
+
+    <footer class="wizard-foot">
+        <button type="button" class="btn btn-primary" data-next>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            Volgende
+        </button>
+        <button type="submit" class="btn btn-primary" data-submit hidden>Bevestig oproep</button>
+    </footer>
+</form>
+<script src="<?= base() ?>js/pech-melden.js"></script>
+<?php include __DIR__ . '/../includes/footer.php'; ?>
