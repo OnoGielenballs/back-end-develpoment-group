@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $conn->commit();
 
             $_SESSION['flash'] = $customer->getFullName() . ' is toegevoegd. Het abonnement staat nog op niet actief.';
-            header('Location: klant-toevoegen.php');
+            header('Location: klant.php?id=' . $customer->getId());
             exit;
         } catch (InvalidArgumentException $ex) {
             $error = $ex->getMessage();
