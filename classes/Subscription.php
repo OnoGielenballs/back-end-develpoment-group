@@ -21,4 +21,19 @@ class Subscription
         $statement->execute();
         return (int) $statement->fetchColumn() > 0;
     }
+
+    /**
+     * Nieuwe klant: abonnement staat eerst op 'niet_actief'.
+     * Een medewerker activeert het zodra de betaling binnen is (issue 1.6).
+     */
+    public static function createForUser(int $userId): void
+    {
+        $statement = Db::getConnection()->prepare(
+            "INSERT INTO subscriptions (user_id, status, price_excl)
+             VALUES (:user_id, 'niet_actief', :price)"
+        );
+        $statement->bindValue(':user_id', $userId, PDO::PARAM_INT);
+        $statement->bindValue(':price', self::PRICE_EXCL);
+        $statement->execute();
+    }
 }

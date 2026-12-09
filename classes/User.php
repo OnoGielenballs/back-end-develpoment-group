@@ -15,6 +15,10 @@ class User
     private string $firstname = '';
     private string $lastname = '';
     private ?string $phone = null;
+    private ?string $street = null;
+    private ?string $number = null;
+    private ?string $zip = null;
+    private ?string $city = null;
 
     // ---------- getters & setters ----------
 
@@ -108,14 +112,62 @@ class User
         return $this;
     }
 
+    public function getStreet(): ?string
+    {
+        return $this->street;
+    }
+
+    public function getNumber(): ?string
+    {
+        return $this->number;
+    }
+
+    public function getZip(): ?string
+    {
+        return $this->zip;
+    }
+
+    public function getCity(): ?string
+    {
+        return $this->city;
+    }
+
+    /** Volledig adres, bv. "Kerkstraat 1, 9000 Gent". */
+    public function getAddress(): string
+    {
+        $line1 = trim(($this->street ?? '') . ' ' . ($this->number ?? ''));
+        $line2 = trim(($this->zip ?? '') . ' ' . ($this->city ?? ''));
+        return trim($line1 . ($line1 !== '' && $line2 !== '' ? ', ' : '') . $line2);
+    }
+
+    /** Adres van een klant. Straat, nummer, postcode en gemeente zijn verplicht. */
+    public function setAddress(string $street, string $number, string $zip, string $city): self
+    {
+        $street = trim($street);
+        $number = trim($number);
+        $zip = trim($zip);
+        $city = trim($city);
+        if ($street === '' || $number === '' || $zip === '' || $city === '') {
+            throw new InvalidArgumentException('Vul het volledige adres in.');
+        }
+        if (!preg_match('/^\d{4}$/', $zip)) {
+            throw new InvalidArgumentException('Een postcode heeft 4 cijfers.');
+        }
+        $this->street = $street;
+        $this->number = $number;
+        $this->zip = $zip;
+        $this->city = $city;
+        return $this;
+    }
+
     // ---------- database ----------
 
     public function save(): bool
     {
         $conn = Db::getConnection();
         $statement = $conn->prepare(
-            'INSERT INTO users (email, password, role, firstname, lastname, phone)
-             VALUES (:email, :password, :role, :firstname, :lastname, :phone)'
+            'INSERT INTO users (email, password, role, firstname, lastname, phone, street, number, zip, city)
+             VALUES (:email, :password, :role, :firstname, :lastname, :phone, :street, :number, :zip, :city)'
         );
         $statement->bindValue(':email', $this->email);
         $statement->bindValue(':password', $this->password);
@@ -123,6 +175,10 @@ class User
         $statement->bindValue(':firstname', $this->firstname);
         $statement->bindValue(':lastname', $this->lastname);
         $statement->bindValue(':phone', $this->phone);
+        $statement->bindValue(':street', $this->street);
+        $statement->bindValue(':number', $this->number);
+        $statement->bindValue(':zip', $this->zip);
+        $statement->bindValue(':city', $this->city);
         $ok = $statement->execute();
         $this->id = (int) $conn->lastInsertId();
         return $ok;
@@ -135,6 +191,12 @@ class User
         $statement->execute();
         $row = $statement->fetch();
         return $row ? self::fromRow($row) : null;
+    }
+
+    /** Bestaat er al een account met dit e-mailadres? */
+    public static function emailExists(string $email): bool
+    {
+        return self::findByEmail($email) !== null;
     }
 
     public static function findById(int $id): ?User
@@ -178,6 +240,10 @@ class User
         $user->firstname = $row['firstname'];
         $user->lastname = $row['lastname'];
         $user->phone = $row['phone'];
+        $user->street = $row['street'];
+        $user->number = $row['number'];
+        $user->zip = $row['zip'];
+        $user->city = $row['city'];
         return $user;
     }
 }
