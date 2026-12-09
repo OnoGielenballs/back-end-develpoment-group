@@ -1,0 +1,45 @@
+name: "🐞 Bug"
+description: Iets werkt niet zoals verwacht.
+title: "fix: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: wat
+    attributes:
+      label: Wat gaat er mis?
+      placeholder: Na het activeren van een klant blijft de status "Niet actief".
+    validations:
+      required: true
+
+  - type: textarea
+    id: stappen
+    attributes:
+      label: Hoe kan je het opnieuw laten gebeuren?
+      value: |
+        1. Log in als admin@admin.com
+        2. Ga naar ...
+        3. Klik op ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: verwacht
+    attributes:
+      label: Wat had er moeten gebeuren?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: waar
+    attributes:
+      label: Waar gebeurt het?
+      options:
+        - Lokaal (localhost)
+        - Online (live-URL)
+        - Allebei
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot of foutmelding (optioneel)
+      description: Sleep een afbeelding hierin of plak de foutmelding.

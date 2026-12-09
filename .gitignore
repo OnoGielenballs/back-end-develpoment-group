@@ -1,0 +1,16 @@
+# Geheime instellingen (wachtwoorden database)
+config.php
+
+# Systeem- en editorbestanden
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Uploads van gebruikers (foto's)
+uploads/*
+!uploads/.gitkeep
+
+# Dependencies (als jullie Composer of npm gebruiken)
+vendor/
+node_modules/

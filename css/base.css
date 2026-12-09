@@ -1,0 +1,114 @@
+/* Pechpunt – basisstijl (kleuren en componenten uit Figma) */
+
+:root {
+    --blue: #13306E;
+    --blue-dark: #0A1D45;
+    --blue-soft: #E8EEFA;
+    --yellow: #FFC53D;
+    --ink: #0F1729;
+    --muted: #5B6170;
+    --bg: #F5F6F8;
+    --line: #E3E6EC;
+    --border: #D9DDE4;
+    --white: #FFFFFF;
+    --red: #B91C1C;
+    --red-soft: #FEE2E2;
+    --green: #15803D;
+    --green-soft: #DCFCE7;
+    --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.5;
+}
+
+a { color: var(--blue); }
+h1, h2 { letter-spacing: -0.02em; margin: 0 0 8px; }
+h1 { font-size: 28px; font-weight: 800; }
+h2 { font-size: 18px; font-weight: 700; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.center { text-align: center; }
+
+/* ---------- knoppen ---------- */
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 52px; padding: 0 22px; border: 0; border-radius: var(--radius);
+    font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer;
+}
+.btn-primary { background: var(--blue); color: var(--white); }
+.btn-primary:hover { background: var(--blue-dark); }
+.btn-secondary { background: var(--white); color: var(--blue); box-shadow: inset 0 0 0 1.5px var(--blue); }
+.btn-ghost { background: transparent; color: var(--blue); }
+.btn-danger { background: var(--red-soft); color: var(--red); }
+.btn-small { height: 36px; padding: 0 14px; font-size: 13px; border-radius: 10px; }
+.btn-block { width: 100%; }
+
+/* ---------- formulieren ---------- */
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.field span { font-size: 13px; font-weight: 600; color: #2B3140; }
+.field input, .field select, .field textarea {
+    height: 52px; padding: 0 16px; border: 1px solid var(--border); border-radius: 12px;
+    font: inherit; font-size: 15px; color: var(--ink); background: var(--white);
+}
+.field textarea { height: auto; padding: 12px 16px; }
+.field input:focus, .field select:focus, .field textarea:focus {
+    outline: none; border: 2px solid var(--blue); box-shadow: 0 0 0 4px rgba(19, 48, 110, .15);
+}
+
+/* ---------- meldingen, kaarten, badges ---------- */
+.alert { padding: 12px 14px; border-radius: 12px; margin-bottom: 16px; font-size: 14px; }
+.alert-error { background: var(--red-soft); color: var(--red); }
+.alert-success { background: var(--green-soft); color: var(--green); }
+
+.card { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 20px; margin-top: 20px; }
+
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.badge-nieuw { background: #FFF4D6; color: #7A4D00; }
+.badge-toegewezen { background: var(--blue-soft); color: var(--blue); }
+.badge-onderweg { background: var(--blue); color: var(--white); }
+.badge-ter_plaatse { background: #FFEDD5; color: #9A3412; }
+.badge-afgesloten { background: var(--green-soft); color: var(--green); }
+.badge-geannuleerd { background: var(--bg); color: var(--muted); }
+
+.plate { display: inline-block; padding: 1px 6px; border: 1.5px solid var(--red); border-radius: 4px; color: var(--red); font-weight: 800; font-size: 12px; letter-spacing: .04em; }
+
+/* ---------- segment (Klant / Werknemer) ---------- */
+.segment { display: flex; gap: 4px; padding: 4px; margin: 20px 0; background: var(--bg); border-radius: 16px; }
+.segment a { flex: 1; text-align: center; padding: 11px; border-radius: 12px; text-decoration: none; font-weight: 700; color: var(--muted); }
+.segment a.active { background: var(--blue); color: var(--white); }
+
+/* ---------- logo + topbalk ---------- */
+.logo { display: inline-flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); text-decoration: none; }
+.logo-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--blue); color: var(--yellow); font-size: 18px; }
+.logo-light { color: var(--white); }
+.logo-light .logo-mark { background: var(--white); color: var(--blue); }
+
+.topbar { display: flex; align-items: center; gap: 24px; padding: 14px 24px; background: var(--white); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.topbar-nav { display: flex; gap: 16px; flex: 1; }
+.topbar-nav a { font-weight: 600; text-decoration: none; }
+.topbar-user { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
+
+.page { max-width: 960px; margin: 0 auto; padding: 32px 20px; }
+
+/* ---------- loginpagina ---------- */
+.login { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100vh; }
+.login-hero { background: var(--blue); color: var(--white); padding: 56px; display: flex; flex-direction: column; justify-content: space-between; }
+.login-hero h1 { font-size: 52px; line-height: 1.05; letter-spacing: -0.04em; color: var(--white); }
+.login-hero h1 span { color: var(--yellow); }
+.login-hero p { color: #D5DDF0; max-width: 420px; }
+.login-form { background: var(--white); padding: 56px; display: flex; flex-direction: column; justify-content: center; max-width: 520px; width: 100%; margin: 0 auto; }
+
+@media (max-width: 800px) {
+    .login { grid-template-columns: 1fr; }
+    .login-hero { padding: 40px 24px; gap: 24px; }
+    .login-hero h1 { font-size: 36px; }
+    .login-form { padding: 32px 24px; }
+}
