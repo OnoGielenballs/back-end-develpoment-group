@@ -2,7 +2,7 @@
 // Gebruik: $pageTitle = '...'; include __DIR__ . '/../includes/header.php';
 $user = currentUser();
 $links = [
-    'admin'         => ['admin/index.php' => 'Dashboard'],
+    'admin'         => ['admin/index.php' => 'Dashboard', 'admin/klant-toevoegen.php' => 'Klant toevoegen'],
     'pechverhelper' => ['pechverhelper/index.php' => 'Oproepen'],
     'klant'         => ['klant/index.php' => 'Home'],
 ];
