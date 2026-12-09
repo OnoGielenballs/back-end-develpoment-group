@@ -1,0 +1,133 @@
+/* Klant: home (issue 2.1, Figma K04 · Home) */
+
+.klant-home { max-width: 480px; }
+
+.row-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.klant-home h2 {
+    margin: 0;
+    font-size: 16px;
+}
+
+/* Begroeting */
+.home-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.home-head .small { display: block; line-height: 1.2; }
+.home-head strong { font-size: 18px; }
+
+.avatar {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* Blauwe kaart "In panne?" */
+.hero {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 16px;
+    padding: 22px;
+    border-radius: 20px;
+    background: var(--blue);
+    color: var(--white);
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 140px;
+    height: 140px;
+    border: 22px solid rgba(255, 255, 255, 0.07);
+    border-radius: 50%;
+}
+
+.hero-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--yellow);
+}
+
+.hero h1 {
+    margin: 6px 0 4px;
+    font-size: 28px;
+    color: var(--white);
+}
+
+.hero p {
+    margin: 0 0 18px;
+    opacity: 0.85;
+    font-size: 14px;
+}
+
+.btn-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--blue);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Abonnement + teller */
+.subscription { margin-bottom: 16px; }
+.subscription > .muted { margin: 4px 0 0; }
+
+.counter-row {
+    margin-top: 16px;
+    font-size: 14px;
+}
+
+.counter-row strong { color: var(--blue); }
+
+.segments {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin: 10px 0 8px;
+}
+
+.segments span {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+}
+
+.segments .is-used { background: var(--blue); }
+
+/* Lopende oproep */
+.open-call { margin-bottom: 16px; }
+
+/* Noodmelding 112 */
+.emergency {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.emergency svg { flex-shrink: 0; margin-top: 2px; }
+.emergency a { color: inherit; font-weight: 700; }
