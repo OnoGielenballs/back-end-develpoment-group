@@ -36,4 +36,42 @@ class Subscription
         $statement->bindValue(':price', self::PRICE_EXCL);
         $statement->execute();
     }
+
+    /** Het meest recente abonnement van een klant, of null. */
+    public static function findLatestByUser(int $userId): ?array
+    {
+        $statement = Db::getConnection()->prepare(
+            'SELECT * FROM subscriptions WHERE user_id = :user_id ORDER BY id DESC LIMIT 1'
+        );
+        $statement->bindValue(':user_id', $userId, PDO::PARAM_INT);
+        $statement->execute();
+        return $statement->fetch() ?: null;
+    }
+
+    /**
+     * Activeert het abonnement van een klant: vanaf vandaag, één jaar geldig.
+     * Geeft het geactiveerde abonnement terug.
+     */
+    public static function activate(int $userId): array
+    {
+        $subscription = self::findLatestByUser($userId);
+        if ($subscription === null) {
+            throw new InvalidArgumentException('Deze klant heeft geen abonnement.');
+        }
+        if (self::hasActive($userId)) {
+            throw new InvalidArgumentException('Dit abonnement is al actief.');
+        }
+
+        $statement = Db::getConnection()->prepare(
+            "UPDATE subscriptions
+             SET status = 'actief',
+                 start_date = CURDATE(),
+                 end_date = DATE_SUB(DATE_ADD(CURDATE(), INTERVAL 1 YEAR), INTERVAL 1 DAY)
+             WHERE id = :id"
+        );
+        $statement->bindValue(':id', (int) $subscription['id'], PDO::PARAM_INT);
+        $statement->execute();
+
+        return self::findLatestByUser($userId);
+    }
 }
