@@ -105,11 +105,30 @@ gpsButton.addEventListener('click', () => {
     });
 });
 
+// Pop-up bij de 4e of latere oproep (Figma M1.5): pas na akkoord versturen.
+const extraDialog = form.querySelector('[data-extra-dialog]');
+const acceptInput = form.elements.accept_extra;
+
+function askExtra() {
+    extraDialog.showModal();
+}
+
+form.querySelector('[data-extra-cancel]').addEventListener('click', () => {
+    acceptInput.value = '0';
+    extraDialog.close();
+});
+
+form.querySelector('[data-extra-accept]').addEventListener('click', () => {
+    acceptInput.value = '1';
+    extraDialog.close();
+    send();
+});
+
 // Stap 3: oproep versturen zonder herladen.
-form.addEventListener('submit', async (event) => {
-    event.preventDefault();
+async function send() {
     submitButton.disabled = true;
     submitButton.textContent = 'Versturen…';
+    showError('');
 
     try {
         const response = await fetch(form.dataset.url, { method: 'POST', body: new FormData(form) });
@@ -119,10 +138,26 @@ form.addEventListener('submit', async (event) => {
             window.location.href = result.redirect;
             return;
         }
-        showError(result.message);
+        if (result.status === 'confirm') {
+            // De server ziet een extra oproep die nog niet bevestigd is (bv. teller veranderd sinds het laden).
+            form.dataset.extra = '1';
+            acceptInput.value = '0';
+            askExtra();
+        } else {
+            showError(result.message);
+        }
     } catch (error) {
         showError('Er ging iets mis. Probeer opnieuw of bel ons.');
     }
     submitButton.disabled = false;
     submitButton.textContent = 'Bevestig oproep';
+}
+
+form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (form.dataset.extra === '1' && acceptInput.value !== '1') {
+        askExtra();
+        return;
+    }
+    send();
 });

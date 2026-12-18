@@ -255,3 +255,57 @@
 @media (min-width: 640px) {
     .wizard-foot { position: static; padding: 18px 0 0; border: 0; background: none; }
 }
+
+/* Pop-up bij de 4e of latere oproep (issue #12, Figma M1.5) */
+.sheet {
+    width: 100%;
+    max-width: 480px;
+    margin: auto auto 0;
+    padding: 10px 20px 20px;
+    border: 0;
+    border-radius: 22px 22px 0 0;
+    background: var(--white);
+    color: var(--ink);
+}
+
+.sheet::backdrop { background: rgba(15, 23, 41, 0.55); }
+.sheet h2 { margin: 12px 0 6px; font-size: 20px; }
+.sheet p { margin: 0 0 14px; font-size: 14px; }
+.sheet .btn { width: 100%; margin-top: 8px; }
+
+.sheet-handle {
+    display: block;
+    width: 40px;
+    height: 4px;
+    margin: 0 auto 14px;
+    border-radius: 999px;
+    background: var(--line);
+}
+
+.sheet-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #FFF4E5;
+    color: #C2410C;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.sheet-rows {
+    padding: 4px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+    font-size: 14px;
+}
+
+.sheet-rows .row-between { padding: 8px 0; }
+.sheet-rows .row-between + .row-between { border-top: 1px solid var(--line); }
+.sheet-price { color: #C2410C; }
+
+@media (min-width: 640px) {
+    .sheet { margin: auto; border-radius: 22px; }
+}
