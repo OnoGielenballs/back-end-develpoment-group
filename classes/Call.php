@@ -9,6 +9,78 @@ class Call
     /** Statussen waarbij de oproep nog loopt (nog niet afgesloten of geannuleerd). */
     public const OPEN_STATUSES = ['nieuw', 'toegewezen', 'onderweg', 'ter_plaatse'];
 
+    /** Soorten pech (Figma K05): code => [titel, uitleg]. */
+    public const PROBLEMS = [
+        'lege_batterij' => ['Lege batterij', 'Auto start niet, geen licht'],
+        'lekke_band'    => ['Lekke band', 'Platte of kapotte band'],
+        'sleutels'      => ['Sleutels', 'Kwijt of ingesloten'],
+        'brandstof'     => ['Brandstof', 'Leeg of verkeerd getankt'],
+        'motorpech'     => ['Motorpech', 'Rook, geluid, lampje'],
+        'takelen'       => ['Takelen', 'Ongeval of niet rijklaar'],
+    ];
+
+    /** Prijs (excl. btw) van een oproep boven de inbegrepen oproepen. */
+    public const EXTRA_PRICE = 80.00;
+
+    /** Leesbare naam van een soort pech, bv. 'lege_batterij' → 'Lege batterij'. */
+    public static function problemLabel(string $code): string
+    {
+        return self::PROBLEMS[$code][0] ?? ucfirst(str_replace('_', ' ', $code));
+    }
+
+    /**
+     * Maakt een nieuwe oproep aan en geeft het id terug.
+     * De server beslist zelf of het een extra (betalende) oproep is: vanaf de 4e in het abonnementsjaar.
+     */
+    public static function create(int $customerId, int $vehicleId, string $problemType, string $location, ?string $description): int
+    {
+        if (!array_key_exists($problemType, self::PROBLEMS)) {
+            throw new InvalidArgumentException('Kies wat er aan de hand is.');
+        }
+        $location = trim($location);
+        if ($location === '') {
+            throw new InvalidArgumentException('Vul in waar je staat.');
+        }
+        if (mb_strlen($location) > 255) {
+            throw new InvalidArgumentException('De locatie is te lang.');
+        }
+        $description = trim((string) $description);
+        if (mb_strlen($description) > 1000) {
+            throw new InvalidArgumentException('Extra info mag maximaal 1000 tekens zijn.');
+        }
+
+        $vehicle = array_filter(Vehicle::findByUser($customerId), fn (Vehicle $v) => $v->getId() === $vehicleId);
+        if ($vehicle === []) {
+            throw new InvalidArgumentException('Kies een van je eigen voertuigen.');
+        }
+
+        $subscription = Subscription::findActiveByUser($customerId);
+        if ($subscription === null) {
+            throw new InvalidArgumentException('Je hebt geen actief jaarabonnement.');
+        }
+        if (self::findOpenForCustomer($customerId) !== null) {
+            throw new InvalidArgumentException('Je hebt al een lopende oproep.');
+        }
+
+        $used = self::countForCustomerBetween($customerId, $subscription['start_date'], $subscription['end_date']);
+        $isExtra = $used >= Subscription::INCLUDED_CALLS;
+
+        $conn = Db::getConnection();
+        $statement = $conn->prepare(
+            'INSERT INTO calls (customer_id, vehicle_id, problem_type, description, location, is_extra)
+             VALUES (:customer_id, :vehicle_id, :problem_type, :description, :location, :is_extra)'
+        );
+        $statement->bindValue(':customer_id', $customerId, PDO::PARAM_INT);
+        $statement->bindValue(':vehicle_id', $vehicleId, PDO::PARAM_INT);
+        $statement->bindValue(':problem_type', $problemType);
+        $statement->bindValue(':description', $description === '' ? null : $description);
+        $statement->bindValue(':location', $location);
+        $statement->bindValue(':is_extra', $isExtra ? 1 : 0, PDO::PARAM_INT);
+        $statement->execute();
+
+        return (int) $conn->lastInsertId();
+    }
+
     /** Leesbare naam van een status, bv. 'ter_plaatse' → 'Ter plaatse'. */
     public static function statusLabel(string $status): string
     {

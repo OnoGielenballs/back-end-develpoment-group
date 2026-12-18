@@ -1,0 +1,257 @@
+/* Klant: pech melden in 3 stappen (issue 2.2, Figma K05–K07) */
+
+.wizard { max-width: 480px; padding-bottom: 100px; }
+.wizard [hidden] { display: none !important; }
+.wizard h1 { margin: 8px 0 4px; font-size: 26px; }
+.wizard h2 { margin: 20px 0 10px; font-size: 15px; }
+
+.wizard-head {
+    display: grid;
+    grid-template-columns: 40px 1fr 40px;
+    align-items: center;
+    text-align: center;
+}
+
+.icon-btn {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--ink);
+    background: var(--white);
+}
+
+.steps-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin: 14px 0 18px;
+}
+
+.steps-bar span { height: 4px; border-radius: 999px; background: var(--line); }
+.steps-bar .is-done { background: var(--blue); }
+
+/* Stap 1: tegels */
+.problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 18px 0 14px;
+}
+
+.tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 14px;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    cursor: pointer;
+}
+
+.tile input { position: absolute; opacity: 0; }
+
+.tile-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--blue);
+}
+
+.tile:has(input:checked) { border-color: var(--blue); background: var(--blue-soft); }
+.tile:has(input:checked)::after {
+    content: '✓';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: var(--white);
+    font-size: 12px;
+}
+.tile:has(input:focus-visible) { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.info-box {
+    display: flex;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    font-size: 13px;
+}
+
+.info-box svg { flex-shrink: 0; margin-top: 2px; }
+
+/* Stap 2: locatie en voertuig */
+.location-card {
+    overflow: hidden;
+    margin-top: 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+}
+
+.map {
+    position: relative;
+    height: 120px;
+    background:
+        linear-gradient(160deg, transparent 46%, var(--white) 46%, var(--white) 52%, transparent 52%),
+        linear-gradient(80deg, transparent 60%, var(--white) 60%, var(--white) 64%, transparent 64%),
+        #E9EDF2;
+}
+
+.map-pin {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 24px;
+    height: 24px;
+    margin: -12px 0 0 -12px;
+    border: 7px solid var(--blue);
+    border-radius: 50%;
+    background: var(--yellow);
+}
+
+.location-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px 4px;
+}
+
+.location-input input {
+    flex: 1;
+    border: 0;
+    font: inherit;
+    font-weight: 600;
+    background: transparent;
+}
+
+.location-input input:focus { outline: none; }
+
+.location-card .link-btn,
+.location-card [data-gps-status] { margin: 0 14px 12px 40px; }
+
+.link-btn {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--blue);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.vehicle-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    cursor: pointer;
+}
+
+.vehicle-option > span:first-of-type { flex: 1; display: flex; flex-direction: column; }
+.vehicle-option input { accent-color: var(--blue); width: 18px; height: 18px; }
+.vehicle-option:has(input:checked) { border-color: var(--blue); background: var(--blue-soft); }
+
+/* Stap 3: overzicht en kost */
+.summary { padding: 6px 16px; }
+
+.summary-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.summary-row:last-child { border-bottom: 0; }
+.summary-row .small { grid-column: 1; }
+.summary-row strong { grid-column: 1; }
+.summary-row .link-btn { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+
+.cost-card {
+    margin-top: 14px;
+    padding: 16px;
+    border: 1px solid #C9D6F0;
+    border-radius: var(--radius);
+    background: var(--blue-soft);
+}
+
+.cost-card.is-extra { border-color: #F5C58A; background: #FFF4E5; }
+
+.cost-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.cost-amount { display: block; margin: 4px 0 10px; font-size: 30px; }
+
+.pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--blue);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.cost-card.is-extra .pill { background: #C2410C; }
+.cost-card p { margin: 8px 0 0; }
+
+.row-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.segments {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.segments span { height: 6px; border-radius: 999px; background: rgba(19, 48, 110, 0.15); }
+.segments .is-used { background: var(--blue); }
+
+/* Knop onderaan, zoals in de app */
+.wizard-foot {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 14px 20px;
+    border-top: 1px solid var(--line);
+    background: var(--white);
+}
+
+.wizard-foot .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+@media (min-width: 640px) {
+    .wizard-foot { position: static; padding: 18px 0 0; border: 0; background: none; }
+}
