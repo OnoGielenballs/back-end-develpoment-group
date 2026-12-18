@@ -11,7 +11,7 @@ Status: `open`, `bezig`, `klaar`.
 | Taak | Omschrijving | Gepland | Status |
 |---|---|---|---|
 | T1 | Open PR's #8 en #10 mergen + TAKEN.md | vr 18/12 voormiddag | klaar |
-| T2 | 3.1a pop-up M1.5 bij de 4e oproep | vr 18/12 namiddag | open |
+| T2 | 3.1a pop-up M1.5 bij de 4e oproep | vr 18/12 namiddag | klaar |
 | T3 | 3.1b Invoice-klasse + factuur €80 incl. btw bij extra oproep | za 19/12 voormiddag | open |
 | T4 | 3.6a voertuig toevoegen (M1.12) | za 19/12 namiddag | open |
 | T5 | 3.6b voertuig wijzigen/verwijderen (M1.13) | zo 20/12 voormiddag | open |
@@ -31,15 +31,17 @@ Status: `open`, `bezig`, `klaar`.
 
 ## T2 – 3.1a Pop-up bij de 4e oproep (Figma M1.5)
 
+Issue [#12](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/12), branch `feat/12-popup-extra-oproep`.
+
 | Stap | Datum/tijd | Resultaat | Status |
 |---|---|---|---|
-| Issue aanmaken (template taak) + branch | | | open |
-| Server geeft door of de volgende oproep extra is (gebruikt in jaar x/3) | | | open |
-| Pop-up bij versturen: "Je 3 gratis oproepen zijn op … €80 (incl. btw) op je volgende factuur", regels "Gebruikt in <jaar> 3/3" en "Extra oproep €80,00" | | | open |
-| Knoppen "Akkoord, roep hulp in" (verstuurt) en "Annuleren" (sluit, niets verstuurd) | | | open |
-| Endpoint weigert extra oproep zonder akkoord | | | open |
-| Testen (gsm-formaat, 1e–3e oproep geen pop-up, 4e wel, annuleren, directe aanroep) | | | open |
-| TAKEN.md bijwerken, commit, PR, merge | | | open |
+| Issue aanmaken (template taak) + branch | 18/12 13.50 | issue #12; label `taak` bestaat niet in de repo, projectbord: geen rechten | klaar |
+| Server geeft door of de volgende oproep extra is (gebruikt in jaar x/3) | 18/12 13.54 | `data-extra` op het formulier, berekend uit de oproepen in het abonnementsjaar | klaar |
+| Pop-up bij versturen: "Je 3 gratis oproepen zijn op … €80 (incl. btw) op je volgende factuur", regels "Gebruikt in <jaar> 3/3" en "Extra oproep €80,00" | 18/12 13.54 | `<dialog>` als onderblad; vanaf de 5e oproep ook regel "Eerdere extra oproepen" | klaar |
+| Knoppen "Akkoord, roep hulp in" (verstuurt) en "Annuleren" (sluit, niets verstuurd) | 18/12 13.54 | getest in de browser | klaar |
+| Endpoint weigert extra oproep zonder akkoord | 18/12 13.54 | `Call::create()` gooit `DomainException`, endpoint antwoordt 409 `status: confirm`; JS toont dan alsnog de pop-up | klaar |
+| Testen (gsm-formaat, 1e–3e oproep geen pop-up, 4e wel, annuleren, directe aanroep) | 18/12 13.54 | zie PR | klaar |
+| TAKEN.md bijwerken, commit, PR, merge | 18/12 13.54 | PR met `closes #12` | klaar |
 
 ## T3 – 3.1b Invoice-klasse + factuur bij extra oproep
 

@@ -22,6 +22,7 @@ $callNumber = $used + 1;
 $isExtra = $callNumber > $included;
 $leftAfter = max(0, $included - $callNumber);
 $validUntil = date('j/n/Y', strtotime($subscription['end_date']));
+$extraUsed = max(0, $used - $included); // eerdere extra oproepen dit abonnementsjaar
 
 $icons = [
     'lege_batterij' => '<rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/><path d="M6 12h4"/>',
@@ -36,8 +37,9 @@ $pageTitle = 'Pechverhelper oproepen';
 include __DIR__ . '/../includes/header.php';
 ?>
 <link rel="stylesheet" href="<?= base() ?>css/pech-melden.css">
-<form class="page wizard" id="call-form" data-url="<?= base() ?>ajax/create-call.php" novalidate>
+<form class="page wizard" id="call-form" data-url="<?= base() ?>ajax/create-call.php" data-extra="<?= $isExtra ? '1' : '0' ?>" novalidate>
     <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
+    <input type="hidden" name="accept_extra" value="0">
 
     <header class="wizard-head">
         <a class="icon-btn" href="index.php" data-back aria-label="Terug">
@@ -135,7 +137,7 @@ include __DIR__ . '/../includes/header.php';
             </div>
             <p class="small">
                 <?php if ($isExtra): ?>
-                    Je <?= $included ?> inbegrepen oproepen zijn op. Voor deze oproep krijg je een factuur van € 80,00 excl. btw.
+                    Je <?= $included ?> inbegrepen oproepen zijn op. Deze oproep kost € 80,00 incl. btw en komt op je volgende factuur.
                 <?php elseif ($leftAfter > 0): ?>
                     Inbegrepen in je jaarabonnement. Hierna heb je nog <?= $leftAfter ?> gratis <?= $leftAfter === 1 ? 'oproep' : 'oproepen' ?> tot <?= e($validUntil) ?>.
                 <?php else: ?>
@@ -152,6 +154,23 @@ include __DIR__ . '/../includes/header.php';
         </button>
         <button type="submit" class="btn btn-primary" data-submit hidden>Bevestig oproep</button>
     </footer>
+
+    <!-- Pop-up bij de 4e of latere oproep (Figma M1.5) -->
+    <dialog class="sheet" data-extra-dialog aria-labelledby="extra-title">
+        <span class="sheet-handle" aria-hidden="true"></span>
+        <span class="sheet-icon" aria-hidden="true">€</span>
+        <h2 id="extra-title">Je <?= $included ?> gratis oproepen zijn op</h2>
+        <p class="muted">Je abonnement dekt <?= $included ?> oproepen per jaar. Deze extra oproep kost € <?= number_format(Call::EXTRA_PRICE, 0, ',', '.') ?> (incl. btw) en komt op je volgende factuur.</p>
+        <div class="sheet-rows">
+            <div class="row-between"><span>Gebruikt in <?= date('Y') ?></span><strong><?= $included ?> / <?= $included ?></strong></div>
+            <?php if ($extraUsed > 0): ?>
+                <div class="row-between"><span>Eerdere extra oproepen</span><strong><?= $extraUsed ?></strong></div>
+            <?php endif; ?>
+            <div class="row-between"><span>Extra oproep</span><strong class="sheet-price">€ <?= number_format(Call::EXTRA_PRICE, 2, ',', '.') ?></strong></div>
+        </div>
+        <button type="button" class="btn btn-primary" data-extra-accept>Akkoord, roep hulp in</button>
+        <button type="button" class="btn btn-ghost" data-extra-cancel>Annuleren</button>
+    </dialog>
 </form>
 <script src="<?= base() ?>js/pech-melden.js"></script>
 <?php include __DIR__ . '/../includes/footer.php'; ?>

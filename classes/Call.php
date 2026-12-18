@@ -19,8 +19,11 @@ class Call
         'takelen'       => ['Takelen', 'Ongeval of niet rijklaar'],
     ];
 
-    /** Prijs (excl. btw) van een oproep boven de inbegrepen oproepen. */
+    /** Prijs (incl. btw, Figma M1.5) van een oproep boven de inbegrepen oproepen. */
     public const EXTRA_PRICE = 80.00;
+
+    /** Foutmelding als een extra oproep verstuurd wordt zonder akkoord van de klant. */
+    public const EXTRA_NOT_ACCEPTED = 'Je 3 gratis oproepen zijn op. Geef akkoord voor de extra oproep van € 80,00.';
 
     /** Leesbare naam van een soort pech, bv. 'lege_batterij' → 'Lege batterij'. */
     public static function problemLabel(string $code): string
@@ -31,8 +34,9 @@ class Call
     /**
      * Maakt een nieuwe oproep aan en geeft het id terug.
      * De server beslist zelf of het een extra (betalende) oproep is: vanaf de 4e in het abonnementsjaar.
+     * Een extra oproep wordt enkel aangemaakt als de klant akkoord gaf (pop-up M1.5), anders DomainException.
      */
-    public static function create(int $customerId, int $vehicleId, string $problemType, string $location, ?string $description): int
+    public static function create(int $customerId, int $vehicleId, string $problemType, string $location, ?string $description, bool $extraAccepted = false): int
     {
         if (!array_key_exists($problemType, self::PROBLEMS)) {
             throw new InvalidArgumentException('Kies wat er aan de hand is.');
@@ -64,6 +68,9 @@ class Call
 
         $used = self::countForCustomerBetween($customerId, $subscription['start_date'], $subscription['end_date']);
         $isExtra = $used >= Subscription::INCLUDED_CALLS;
+        if ($isExtra && !$extraAccepted) {
+            throw new DomainException(self::EXTRA_NOT_ACCEPTED);
+        }
 
         $conn = Db::getConnection();
         $statement = $conn->prepare(

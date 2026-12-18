@@ -29,7 +29,8 @@ try {
         (int) ($_POST['vehicle_id'] ?? 0),
         (string) ($_POST['problem_type'] ?? ''),
         (string) ($_POST['location'] ?? ''),
-        $_POST['description'] ?? null
+        $_POST['description'] ?? null,
+        ($_POST['accept_extra'] ?? '') === '1'
     );
     respond(201, [
         'status'   => 'success',
@@ -37,6 +38,9 @@ try {
         'callId'   => $callId,
         'redirect' => 'index.php',
     ]);
+} catch (DomainException $ex) {
+    // 4e of latere oproep zonder akkoord: de pagina toont de pop-up (Figma M1.5).
+    respond(409, ['status' => 'confirm', 'message' => $ex->getMessage()]);
 } catch (InvalidArgumentException $ex) {
     respond(400, ['status' => 'error', 'message' => $ex->getMessage()]);
 } catch (PDOException $ex) {
