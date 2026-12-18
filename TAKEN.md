@@ -1,0 +1,108 @@
+# Takenlijst persoon B
+
+Persoon B: klant – pech melden + regels (0.2, 1.5, 1.6, 2.1, 2.2, 3.1, 3.6, 4.3).
+Figma-schermen van B: M1.1–M1.5, M1.12–M1.13, D3.2–D3.3.
+Werkwijze per taak: issue → branch `feat/<nr>-<naam>` → PR met `closes #<nr>`.
+
+Status: `open`, `bezig`, `klaar`.
+
+## Overzicht
+
+| Taak | Omschrijving | Gepland | Status |
+|---|---|---|---|
+| T1 | Open PR's #8 en #10 mergen + TAKEN.md | vr 18/12 voormiddag | klaar |
+| T2 | 3.1a pop-up M1.5 bij de 4e oproep | vr 18/12 namiddag | open |
+| T3 | 3.1b Invoice-klasse + factuur €80 incl. btw bij extra oproep | za 19/12 voormiddag | open |
+| T4 | 3.6a voertuig toevoegen (M1.12) | za 19/12 namiddag | open |
+| T5 | 3.6b voertuig wijzigen/verwijderen (M1.13) | zo 20/12 voormiddag | open |
+| T6 | 4.3 facturenoverzicht klant | zo 20/12 namiddag | open |
+| R1 | Reserve: foto bij pech melden | ma 21 – wo 23/12 | open |
+| R2 | Reserve: README-deel van B | ma 21 – wo 23/12 | open |
+
+## T1 – Open PR's mergen + takenlijst
+
+| Stap | Datum/tijd | Resultaat | Status |
+|---|---|---|---|
+| PR #8 (home met abonnement en teller) mergen, branch laten staan | 18/12 12.18 | gemerged in main, `php -l` ok | klaar |
+| Basis van PR #10 op `main` zetten en diff nakijken | 18/12 12.18 | diff bevat enkel de 5 pech-melden-commits | klaar |
+| PR #10 (pech melden stap 1-3) mergen | 18/12 12.18 | gemerged in main, issues #7 en #9 gesloten | klaar |
+| Issues #3, #4, #7, #9 op het projectbord zetten | 18/12 12.19 | niet gelukt: geen rechten op het bord van Lanadqv | open (wacht op toegang) |
+| TAKEN.md aanmaken | 18/12 12.20 | dit bestand, via branch `docs/taken-persoon-b` | klaar |
+
+## T2 – 3.1a Pop-up bij de 4e oproep (Figma M1.5)
+
+| Stap | Datum/tijd | Resultaat | Status |
+|---|---|---|---|
+| Issue aanmaken (template taak) + branch | | | open |
+| Server geeft door of de volgende oproep extra is (gebruikt in jaar x/3) | | | open |
+| Pop-up bij versturen: "Je 3 gratis oproepen zijn op … €80 (incl. btw) op je volgende factuur", regels "Gebruikt in <jaar> 3/3" en "Extra oproep €80,00" | | | open |
+| Knoppen "Akkoord, roep hulp in" (verstuurt) en "Annuleren" (sluit, niets verstuurd) | | | open |
+| Endpoint weigert extra oproep zonder akkoord | | | open |
+| Testen (gsm-formaat, 1e–3e oproep geen pop-up, 4e wel, annuleren, directe aanroep) | | | open |
+| TAKEN.md bijwerken, commit, PR, merge | | | open |
+
+## T3 – 3.1b Invoice-klasse + factuur bij extra oproep
+
+| Stap | Datum/tijd | Resultaat | Status |
+|---|---|---|---|
+| Issue + branch | | | open |
+| Bestaande tabel/kolommen voor facturen nakijken in `sql/schema.sql` | | | open |
+| Klasse `Invoice` (aanmaken, ophalen per klant) met prepared statements | | | open |
+| Bij een extra oproep automatisch een factuur van €80 incl. btw (€66,12 excl. + 21%) | | | open |
+| Geen dubbele factuur voor dezelfde oproep | | | open |
+| Testen (4e oproep → 1 factuur, 1e–3e geen factuur) | | | open |
+| TAKEN.md bijwerken, commit, PR, merge | | | open |
+
+## T4 – 3.6a Voertuig toevoegen (Figma M1.12)
+
+| Stap | Datum/tijd | Resultaat | Status |
+|---|---|---|---|
+| Issue + branch | | | open |
+| `Vehicle`: voertuig toevoegen aan eigen abonnement (validatie nummerplaat, merk, model, bouwjaar, brandstof) | | | open |
+| Pagina met grote nummerplaat, velden, brandstofknoppen benzine/diesel/elektrisch/hybride, knop "Voertuig opslaan" | | | open |
+| Rolcheck klant + CSRF | | | open |
+| Testen (geldig, leeg, fout bouwjaar, dubbele nummerplaat) | | | open |
+| TAKEN.md bijwerken, commit, PR, merge | | | open |
+
+## T5 – 3.6b Voertuig wijzigen/verwijderen (Figma M1.13)
+
+| Stap | Datum/tijd | Resultaat | Status |
+|---|---|---|---|
+| Issue + branch | | | open |
+| `Vehicle`: wijzigen en verwijderen, enkel eigen voertuig | | | open |
+| Pagina met dezelfde velden, knop "Wijzigingen opslaan" | | | open |
+| Rood blok "Voertuig verwijderen – Je moet minstens één voertuig hebben op je abonnement" | | | open |
+| Laatste voertuig niet verwijderbaar (server weigert) | | | open |
+| Testen (wijzigen, verwijderen, laatste voertuig, ander zijn voertuig) | | | open |
+| TAKEN.md bijwerken, commit, PR, merge | | | open |
+
+## T6 – 4.3 Facturenoverzicht klant
+
+| Stap | Datum/tijd | Resultaat | Status |
+|---|---|---|---|
+| Issue + branch | | | open |
+| Lijst facturen van de ingelogde klant (datum, omschrijving, bedrag, status) | | | open |
+| Lege toestand "Nog geen facturen" | | | open |
+| Link vanuit home/navigatie | | | open |
+| Testen (klant met en zonder factuur, andere klant ziet ze niet) | | | open |
+| TAKEN.md bijwerken, commit, PR, merge | | | open |
+
+## Reservetaken
+
+### R1 – Foto bij pech melden
+
+| Stap | Datum/tijd | Resultaat | Status |
+|---|---|---|---|
+| Issue + branch | | | open |
+| Schemawijziging (kolom of tabel voor foto) in kleine aparte PR (gedeeld bestand) | | | open |
+| Upload in stap 2 (type en grootte controleren, opslaan in `uploads/`) | | | open |
+| Testen (geldige foto, fout type, te groot, zonder foto) | | | open |
+| TAKEN.md bijwerken, commit, PR, merge | | | open |
+
+### R2 – README-deel van B
+
+| Stap | Datum/tijd | Resultaat | Status |
+|---|---|---|---|
+| Wat werkt van B beschrijven (home, pech melden, extra oproep, voertuigen, facturen) | | | open |
+| Bedrijfsregels van B controleren | | | open |
+| Commit, PR, merge | | | open |
