@@ -12,7 +12,7 @@ Status: `open`, `bezig`, `klaar`.
 |---|---|---|---|
 | T1 | Open PR's #8 en #10 mergen + TAKEN.md | vr 18/12 voormiddag | klaar |
 | T2 | 3.1a pop-up M1.5 bij de 4e oproep | vr 18/12 namiddag | klaar |
-| T3 | 3.1b Invoice-klasse + factuur €80 incl. btw bij extra oproep | za 19/12 voormiddag | open |
+| T3 | 3.1b Invoice-klasse + factuur €80 incl. btw bij extra oproep | za 19/12 voormiddag | klaar |
 | T4 | 3.6a voertuig toevoegen (M1.12) | za 19/12 namiddag | open |
 | T5 | 3.6b voertuig wijzigen/verwijderen (M1.13) | zo 20/12 voormiddag | open |
 | T6 | 4.3 facturenoverzicht klant | zo 20/12 namiddag | open |
@@ -45,15 +45,17 @@ Issue [#12](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/
 
 ## T3 – 3.1b Invoice-klasse + factuur bij extra oproep
 
+Issue [#14](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/14), branch `feat/14-factuur-extra-oproep`.
+
 | Stap | Datum/tijd | Resultaat | Status |
 |---|---|---|---|
-| Issue + branch | | | open |
-| Bestaande tabel/kolommen voor facturen nakijken in `sql/schema.sql` | | | open |
-| Klasse `Invoice` (aanmaken, ophalen per klant) met prepared statements | | | open |
-| Bij een extra oproep automatisch een factuur van €80 incl. btw (€66,12 excl. + 21%) | | | open |
-| Geen dubbele factuur voor dezelfde oproep | | | open |
-| Testen (4e oproep → 1 factuur, 1e–3e geen factuur) | | | open |
-| TAKEN.md bijwerken, commit, PR, merge | | | open |
+| Issue + branch | 19/12 11.37 | issue #14; label `taak` bestaat niet in de repo, projectbord: geen rechten | klaar |
+| Bestaande tabel/kolommen voor facturen nakijken in `sql/schema.sql` | 19/12 11.37 | tabel `invoices` heeft alles al, geen schemawijziging | klaar |
+| Klasse `Invoice` (aanmaken, ophalen per klant) met prepared statements | 19/12 11.39 | `createForExtraCall()` en `findByUser()` (voor T6) | klaar |
+| Bij een extra oproep automatisch een factuur van €80 incl. btw (€66,12 excl. + 21%) | 19/12 11.39 | in `Call::create()`, in één transactie met de oproep; open, vervaldatum +14 dagen | klaar |
+| Geen dubbele factuur voor dezelfde oproep | 19/12 11.39 | bestaat er al een, dan komt er geen tweede | klaar |
+| Testen (4e oproep → 1 factuur, 1e–3e geen factuur) | 19/12 11.39 | ook 5e oproep en mislukte factuur (dan ook geen oproep); zie PR | klaar |
+| TAKEN.md bijwerken, commit, PR, merge | 19/12 11.39 | PR met `closes #14` | klaar |
 
 ## T4 – 3.6a Voertuig toevoegen (Figma M1.12)
 
