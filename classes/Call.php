@@ -35,6 +35,7 @@ class Call
      * Maakt een nieuwe oproep aan en geeft het id terug.
      * De server beslist zelf of het een extra (betalende) oproep is: vanaf de 4e in het abonnementsjaar.
      * Een extra oproep wordt enkel aangemaakt als de klant akkoord gaf (pop-up M1.5), anders DomainException.
+     * Bij een extra oproep hoort meteen een factuur.
      */
     public static function create(int $customerId, int $vehicleId, string $problemType, string $location, ?string $description, bool $extraAccepted = false): int
     {
@@ -73,19 +74,32 @@ class Call
         }
 
         $conn = Db::getConnection();
-        $statement = $conn->prepare(
-            'INSERT INTO calls (customer_id, vehicle_id, problem_type, description, location, is_extra)
-             VALUES (:customer_id, :vehicle_id, :problem_type, :description, :location, :is_extra)'
-        );
-        $statement->bindValue(':customer_id', $customerId, PDO::PARAM_INT);
-        $statement->bindValue(':vehicle_id', $vehicleId, PDO::PARAM_INT);
-        $statement->bindValue(':problem_type', $problemType);
-        $statement->bindValue(':description', $description === '' ? null : $description);
-        $statement->bindValue(':location', $location);
-        $statement->bindValue(':is_extra', $isExtra ? 1 : 0, PDO::PARAM_INT);
-        $statement->execute();
+        // Oproep en factuur samen opslaan: mislukt het ene, dan ook het andere niet bewaren.
+        $conn->beginTransaction();
+        try {
+            $statement = $conn->prepare(
+                'INSERT INTO calls (customer_id, vehicle_id, problem_type, description, location, is_extra)
+                 VALUES (:customer_id, :vehicle_id, :problem_type, :description, :location, :is_extra)'
+            );
+            $statement->bindValue(':customer_id', $customerId, PDO::PARAM_INT);
+            $statement->bindValue(':vehicle_id', $vehicleId, PDO::PARAM_INT);
+            $statement->bindValue(':problem_type', $problemType);
+            $statement->bindValue(':description', $description === '' ? null : $description);
+            $statement->bindValue(':location', $location);
+            $statement->bindValue(':is_extra', $isExtra ? 1 : 0, PDO::PARAM_INT);
+            $statement->execute();
+            $callId = (int) $conn->lastInsertId();
 
-        return (int) $conn->lastInsertId();
+            if ($isExtra) {
+                Invoice::createForExtraCall($customerId, $callId);
+            }
+            $conn->commit();
+        } catch (Throwable $ex) {
+            $conn->rollBack();
+            throw $ex;
+        }
+
+        return $callId;
     }
 
     /** Leesbare naam van een status, bv. 'ter_plaatse' → 'Ter plaatse'. */
