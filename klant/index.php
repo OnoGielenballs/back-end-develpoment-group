@@ -4,6 +4,10 @@ $user = requireRole('klant');
 
 $subscription = Subscription::findActiveByUser($user->getId());
 $openCall = Call::findOpenForCustomer($user->getId());
+$vehicles = Vehicle::findByUser($user->getId());
+
+$flash = $_SESSION['flash'] ?? null;
+unset($_SESSION['flash']);
 
 // Teller "x van 3 gebruikt": oproepen binnen het lopende abonnementsjaar.
 $included = Subscription::INCLUDED_CALLS;
@@ -38,6 +42,10 @@ include __DIR__ . '/../includes/header.php';
             <strong><?= e($user->getFirstname()) ?></strong>
         </div>
     </header>
+
+    <?php if ($flash): ?>
+        <div class="alert alert-success" role="status"><?= e($flash) ?></div>
+    <?php endif; ?>
 
     <?php if ($openCall): ?>
         <section class="card open-call">
@@ -90,6 +98,23 @@ include __DIR__ . '/../includes/header.php';
                 Je gratis oproepen zijn op. Elke extra oproep kost € 80.
             <?php endif; ?>
         </p>
+    </section>
+
+    <!-- Mijn voertuigen (Figma M1.10) -->
+    <section class="card vehicles">
+        <div class="row-between">
+            <h2>Mijn voertuigen</h2>
+            <a class="vehicles-add" href="voertuig-toevoegen.php">+ Toevoegen</a>
+        </div>
+        <?php foreach ($vehicles as $vehicle): ?>
+            <div class="row-between vehicle-row">
+                <span>
+                    <strong><?= e($vehicle->getBrand() . ' ' . $vehicle->getModel()) ?></strong>
+                    <span class="muted small"><?= e(implode(' · ', array_filter([$vehicle->getYear(), ucfirst($vehicle->getFuel() ?? '')]))) ?></span>
+                </span>
+                <span class="plate"><?= e($vehicle->getPlate()) ?></span>
+            </div>
+        <?php endforeach; ?>
     </section>
 
     <div class="alert alert-error emergency">

@@ -122,6 +122,16 @@
 /* Lopende oproep */
 .open-call { margin-bottom: 16px; }
 
+/* Mijn voertuigen */
+.vehicles { margin-bottom: 16px; }
+.vehicles-add { font-size: 14px; font-weight: 700; text-decoration: none; }
+.vehicle-row { padding: 12px 0; }
+.vehicle-row + .vehicle-row { border-top: 1px solid var(--line); }
+.vehicle-row:last-child { padding-bottom: 0; }
+.vehicle-row > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.vehicle-row .small { display: block; }
+.vehicle-row .plate { flex-shrink: 0; }
+
 /* Noodmelding 112 */
 .emergency {
     display: flex;

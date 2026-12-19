@@ -13,7 +13,7 @@ Status: `open`, `bezig`, `klaar`.
 | T1 | Open PR's #8 en #10 mergen + TAKEN.md | vr 18/12 voormiddag | klaar |
 | T2 | 3.1a pop-up M1.5 bij de 4e oproep | vr 18/12 namiddag | klaar |
 | T3 | 3.1b Invoice-klasse + factuur €80 incl. btw bij extra oproep | za 19/12 voormiddag | klaar |
-| T4 | 3.6a voertuig toevoegen (M1.12) | za 19/12 namiddag | open |
+| T4 | 3.6a voertuig toevoegen (M1.12) | za 19/12 namiddag | klaar |
 | T5 | 3.6b voertuig wijzigen/verwijderen (M1.13) | zo 20/12 voormiddag | open |
 | T6 | 4.3 facturenoverzicht klant | zo 20/12 namiddag | open |
 | R1 | Reserve: foto bij pech melden | ma 21 – wo 23/12 | open |
@@ -59,14 +59,16 @@ Issue [#14](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/
 
 ## T4 – 3.6a Voertuig toevoegen (Figma M1.12)
 
+Issue [#16](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/16), branch `feat/16-voertuig-toevoegen`.
+
 | Stap | Datum/tijd | Resultaat | Status |
 |---|---|---|---|
-| Issue + branch | | | open |
-| `Vehicle`: voertuig toevoegen aan eigen abonnement (validatie nummerplaat, merk, model, bouwjaar, brandstof) | | | open |
-| Pagina met grote nummerplaat, velden, brandstofknoppen benzine/diesel/elektrisch/hybride, knop "Voertuig opslaan" | | | open |
-| Rolcheck klant + CSRF | | | open |
-| Testen (geldig, leeg, fout bouwjaar, dubbele nummerplaat) | | | open |
-| TAKEN.md bijwerken, commit, PR, merge | | | open |
+| Issue + branch | 19/12 15.06 | issue #16; label `taak` bestaat niet in de repo, projectbord: geen rechten | klaar |
+| `Vehicle`: voertuig toevoegen aan eigen abonnement (validatie nummerplaat, merk, model, bouwjaar, brandstof) | 19/12 15.08 | `addForCustomer()` en `plateExists()`; setters strenger (max. 50 tekens, bouwjaar 4 cijfers), geen schemawijziging | klaar |
+| Pagina met grote nummerplaat, velden, brandstofknoppen benzine/diesel/elektrisch/hybride, knop "Voertuig opslaan" | 19/12 15.08 | `klant/voertuig-toevoegen.php`; kaart "Mijn voertuigen" (M1.10) met link op de home, want er is nog geen profielpagina | klaar |
+| Rolcheck klant + CSRF | 19/12 15.08 | zonder login naar login, andere rol naar eigen startpagina | klaar |
+| Testen (geldig, leeg, fout bouwjaar, dubbele nummerplaat) | 19/12 15.08 | ook 6 keer tegelijk opslaan → 1 voertuig; zie PR | klaar |
+| TAKEN.md bijwerken, commit, PR, merge | 19/12 15.08 | PR met `closes #16` | klaar |
 
 ## T5 – 3.6b Voertuig wijzigen/verwijderen (Figma M1.13)
 

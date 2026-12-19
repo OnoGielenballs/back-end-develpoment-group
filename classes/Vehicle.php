@@ -60,6 +60,9 @@ class Vehicle
         if ($brand === '') {
             throw new InvalidArgumentException('Merk is verplicht.');
         }
+        if (mb_strlen($brand) > 50) {
+            throw new InvalidArgumentException('Merk mag maximaal 50 tekens zijn.');
+        }
         $this->brand = $brand;
         return $this;
     }
@@ -75,6 +78,9 @@ class Vehicle
         if ($model === '') {
             throw new InvalidArgumentException('Model is verplicht.');
         }
+        if (mb_strlen($model) > 50) {
+            throw new InvalidArgumentException('Model mag maximaal 50 tekens zijn.');
+        }
         $this->model = $model;
         return $this;
     }
@@ -89,6 +95,10 @@ class Vehicle
         if ($year === null || trim($year) === '') {
             $this->year = null;
             return $this;
+        }
+        $year = trim($year);
+        if (!preg_match('/^\d{4}$/', $year)) {
+            throw new InvalidArgumentException('Vul een geldig bouwjaar in, bv. 2019.');
         }
         $year = (int) $year;
         if ($year < 1950 || $year > (int) date('Y') + 1) {
@@ -134,6 +144,50 @@ class Vehicle
         $ok = $statement->execute();
         $this->id = (int) $conn->lastInsertId();
         return $ok;
+    }
+
+    /**
+     * Een klant voegt zelf een voertuig toe (Figma M1.12): alle velden zijn verplicht
+     * en dezelfde nummerplaat kan niet twee keer bij dezelfde klant.
+     */
+    public function addForCustomer(int $userId): void
+    {
+        if ($this->year === null) {
+            throw new InvalidArgumentException('Bouwjaar is verplicht.');
+        }
+        if ($this->fuel === null) {
+            throw new InvalidArgumentException('Kies een brandstof.');
+        }
+
+        $conn = Db::getConnection();
+        $conn->beginTransaction();
+        try {
+            // Klant vergrendelen, zodat twee keer tegelijk opslaan geen dubbel voertuig geeft.
+            $statement = $conn->prepare('SELECT id FROM users WHERE id = :id FOR UPDATE');
+            $statement->bindValue(':id', $userId, PDO::PARAM_INT);
+            $statement->execute();
+
+            if (self::plateExists($userId, $this->plate)) {
+                throw new InvalidArgumentException('Dit voertuig staat al op je abonnement.');
+            }
+            $this->setUserId($userId)->save();
+            $conn->commit();
+        } catch (Throwable $ex) {
+            $conn->rollBack();
+            throw $ex;
+        }
+    }
+
+    /** Heeft deze klant al een voertuig met deze nummerplaat? */
+    public static function plateExists(int $userId, string $plate): bool
+    {
+        $statement = Db::getConnection()->prepare(
+            'SELECT COUNT(*) FROM vehicles WHERE user_id = :user_id AND plate = :plate'
+        );
+        $statement->bindValue(':user_id', $userId, PDO::PARAM_INT);
+        $statement->bindValue(':plate', $plate);
+        $statement->execute();
+        return (int) $statement->fetchColumn() > 0;
     }
 
     /** Alle voertuigen van één klant. */
