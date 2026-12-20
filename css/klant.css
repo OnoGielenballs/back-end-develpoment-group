@@ -132,6 +132,9 @@
 .vehicle-row .small { display: block; }
 .vehicle-row .plate { flex-shrink: 0; }
 
+/* Link naar de facturen */
+.invoices-link { margin-bottom: 16px; color: inherit; text-decoration: none; }
+
 /* Noodmelding 112 */
 .emergency {
     display: flex;

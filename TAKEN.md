@@ -15,7 +15,7 @@ Status: `open`, `bezig`, `klaar`.
 | T3 | 3.1b Invoice-klasse + factuur €80 incl. btw bij extra oproep | za 19/12 voormiddag | klaar |
 | T4 | 3.6a voertuig toevoegen (M1.12) | za 19/12 namiddag | klaar |
 | T5 | 3.6b voertuig wijzigen/verwijderen (M1.13) | zo 20/12 voormiddag | klaar |
-| T6 | 4.3 facturenoverzicht klant | zo 20/12 namiddag | open |
+| T6 | 4.3 facturenoverzicht klant | zo 20/12 namiddag | klaar |
 | R1 | Reserve: foto bij pech melden | ma 21 – wo 23/12 | open |
 | R2 | Reserve: README-deel van B | ma 21 – wo 23/12 | open |
 
@@ -85,16 +85,19 @@ Issue [#18](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/
 | Testen (wijzigen, verwijderen, laatste voertuig, ander zijn voertuig) | 20/12 10.56 | zie PR | klaar |
 | TAKEN.md bijwerken, commit, PR, merge | 20/12 10.56 | PR met `closes #18` | klaar |
 
-## T6 – 4.3 Facturenoverzicht klant
+## T6 – 4.3 Facturenoverzicht klant (Figma M1.9)
+
+Issue [#20](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/20), branch `feat/20-facturenoverzicht`.
+Het scherm M1.9 staat in de verdeling bij persoon A. Hier is enkel de pagina van B gebouwd, geen bestanden van A aangepast.
 
 | Stap | Datum/tijd | Resultaat | Status |
 |---|---|---|---|
-| Issue + branch | | | open |
-| Lijst facturen van de ingelogde klant (datum, omschrijving, bedrag, status) | | | open |
-| Lege toestand "Nog geen facturen" | | | open |
-| Link vanuit home/navigatie | | | open |
-| Testen (klant met en zonder factuur, andere klant ziet ze niet) | | | open |
-| TAKEN.md bijwerken, commit, PR, merge | | | open |
+| Issue + branch | 20/12 14.19 | issue #20; label `taak` bestaat niet in de repo, projectbord: geen rechten | klaar |
+| Lijst facturen van de ingelogde klant (type, datum, excl./btw/incl., status, vervaldatum) | 20/12 14.20 | `klant/facturen.php`, met bovenaan het openstaande totaal; geen schemawijziging | klaar |
+| Lege toestand "Nog geen facturen" | 20/12 14.20 | getest met een klant zonder facturen | klaar |
+| Link vanuit home/navigatie | 20/12 14.20 | kaart "Mijn facturen" op de home; `header.php` niet aangepast (gedeeld bestand) | klaar |
+| Testen (klant met en zonder factuur, andere klant ziet ze niet) | 20/12 14.20 | zie PR | klaar |
+| TAKEN.md bijwerken, commit, PR, merge | 20/12 14.20 | PR met `closes #20` | klaar |
 
 ## Reservetaken
 
