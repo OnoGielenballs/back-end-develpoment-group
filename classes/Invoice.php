@@ -11,6 +11,12 @@ class Invoice
     /** Aantal dagen dat de klant heeft om te betalen. */
     public const PAYMENT_DAYS = 14;
 
+    /** Leesbare naam per type factuur. */
+    public const TYPES = [
+        'abonnement'   => 'Jaarabonnement',
+        'extra_oproep' => 'Extra oproep',
+    ];
+
     /**
      * Maakt de factuur voor een extra oproep en geeft het id terug.
      * De prijs is incl. btw (€ 80,00), dus het bedrag excl. wordt teruggerekend: € 66,12 + € 13,88 btw.
@@ -56,5 +62,30 @@ class Invoice
         $statement->bindValue(':user_id', $userId, PDO::PARAM_INT);
         $statement->execute();
         return $statement->fetchAll();
+    }
+
+    /** Leesbare naam van een type, bv. 'extra_oproep' → 'Extra oproep'. */
+    public static function typeLabel(string $type): string
+    {
+        return self::TYPES[$type] ?? ucfirst(str_replace('_', ' ', $type));
+    }
+
+    /** Factuurnummer zoals in Figma M1.9, opgebouwd uit het jaar en het id, bv. "F-2026-0012". */
+    public static function number(array $invoice): string
+    {
+        return sprintf('F-%s-%04d', substr($invoice['invoice_date'], 0, 4), $invoice['id']);
+    }
+
+    /** Bedrag incl. btw van één factuur. */
+    public static function amountIncl(array $invoice): float
+    {
+        return round((float) $invoice['amount_excl'] + (float) $invoice['vat'], 2);
+    }
+
+    /** Totaal incl. btw van de facturen die nog niet betaald zijn. */
+    public static function openTotal(array $invoices): float
+    {
+        $open = array_filter($invoices, fn (array $invoice) => $invoice['status'] === 'open');
+        return round(array_sum(array_map([self::class, 'amountIncl'], $open)), 2);
     }
 }

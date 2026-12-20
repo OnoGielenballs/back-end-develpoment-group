@@ -1,0 +1,30 @@
+/* Klant: facturen (issue 4.3, Figma M1.9) */
+
+.invoices { max-width: 480px; }
+.invoices .card { margin: 0 0 16px; }
+
+.invoice-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Openstaand bedrag */
+.open-total { display: block; margin: 4px 0; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+.open-total + p { margin: 0; }
+
+/* Lijst */
+.invoice-list { padding: 0 20px; list-style: none; }
+.invoice-list li { padding: 16px 0; }
+.invoice-list li + li { border-top: 1px solid var(--line); }
+
+.invoice-details {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 10px 0 0;
+}
+
+.invoice-details dt { color: var(--muted); }
+.invoice-details dd { margin: 0; font-weight: 600; }
