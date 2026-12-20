@@ -12,7 +12,7 @@ Status: `open`, `bezig`, `klaar`.
 | Taak | Issue | Omschrijving | Figma | Gepland | Status |
 |---|---|---|---|---|---|
 | T0 | – | `TAKEN-C.md` aanmaken | – | zo 20/12 16.14 | klaar |
-| T1 | 0.4 | CSS-basis admin uit Figma (`css/admin.css`: sidebar, tegels, tabellen, filterpillen, zijpaneel, badges) | algemeen D2.x | zo 20/12 16.14 | open |
+| T1 | 0.4 ([#23](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/23)) | CSS-basis admin uit Figma (`css/admin.css`: sidebar, tegels, tabellen, filterpillen, zijpaneel, badges) | algemeen D2.x | zo 20/12 16.14 | klaar |
 | T2 | 0.6 | Header/nav per rol: sidebar voor admin, topbar voor klant/pechverhelper | algemeen D2.x | zo 20/12 23.26 | open |
 | T3 | 1.7 | Klantenlijst + zoeken (AJAX) | D3.1 `37-1545` | ma 21/12 17.41 | open |
 | T4 | 2.3 | Live oproepen (AJAX, ververst elke 10 s) | D2.2 `35-1340` | wo 23/12 16.08 | open |
@@ -28,3 +28,16 @@ Status: `open`, `bezig`, `klaar`.
 | Stap | Datum/tijd | Resultaat | Status |
 |---|---|---|---|
 | TAKEN-C.md aanmaken via branch `docs/taken-persoon-c` | 20/12 16.16 | dit bestand | klaar |
+
+## T1 – 0.4 CSS-basis admin uit Figma
+
+Issue [#23](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/23), PR [#24](https://github.com/OnoGielenballs/back-end-develpoment-group/pull/24), branch `feat/23-css-basis-admin`.
+
+| Stap | Datum/tijd | Resultaat | Status |
+|---|---|---|---|
+| Issue + branch, op het projectbord | 20/12 16.17 | issue #23; label `taak` aangemaakt; issue en PR #22 op het bord | klaar |
+| Figma D2.2, D2.3, D2.4 bekeken (alleen bekijken) | 20/12 16.18 | maten en kleuren overgenomen; kleuren/fonts uit `base.css` | klaar |
+| `css/admin.css`: sidebar-layout, paginakop + zoekveld, Live-pil, tegels (ook donkerblauw), filterpillen, tabellen, kost-labels, oproepen-blokjes, paginering, zijpaneel, oproepkaarten, extra badges en meldingen | 20/12 16.19 | eigen bestand, `base.css` niet aangepast | klaar |
+| Voorbeeldpagina `admin/stijlgids.php` (alleen admin, vaste voorbeeldwaarden, geen database) | 20/12 16.19 | `header.php` niet aangepast: admin.css wordt in de pagina zelf geladen tot T2 | klaar |
+| Testen: 1440 px, 1024 px, 375 px, zijpaneel open/dicht (knop, ×, Escape), rolcheck, console | 20/12 16.20 | zie PR | klaar |
+| TAKEN-C.md bijwerken, commit, PR, merge | 20/12 16.20 | PR met `closes #23` | klaar |
