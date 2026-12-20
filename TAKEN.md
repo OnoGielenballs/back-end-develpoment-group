@@ -14,7 +14,7 @@ Status: `open`, `bezig`, `klaar`.
 | T2 | 3.1a pop-up M1.5 bij de 4e oproep | vr 18/12 namiddag | klaar |
 | T3 | 3.1b Invoice-klasse + factuur €80 incl. btw bij extra oproep | za 19/12 voormiddag | klaar |
 | T4 | 3.6a voertuig toevoegen (M1.12) | za 19/12 namiddag | klaar |
-| T5 | 3.6b voertuig wijzigen/verwijderen (M1.13) | zo 20/12 voormiddag | open |
+| T5 | 3.6b voertuig wijzigen/verwijderen (M1.13) | zo 20/12 voormiddag | klaar |
 | T6 | 4.3 facturenoverzicht klant | zo 20/12 namiddag | open |
 | R1 | Reserve: foto bij pech melden | ma 21 – wo 23/12 | open |
 | R2 | Reserve: README-deel van B | ma 21 – wo 23/12 | open |
@@ -72,15 +72,18 @@ Issue [#16](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/
 
 ## T5 – 3.6b Voertuig wijzigen/verwijderen (Figma M1.13)
 
+Issue [#18](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/18), branch `feat/18-voertuig-wijzigen`.
+
 | Stap | Datum/tijd | Resultaat | Status |
 |---|---|---|---|
-| Issue + branch | | | open |
-| `Vehicle`: wijzigen en verwijderen, enkel eigen voertuig | | | open |
-| Pagina met dezelfde velden, knop "Wijzigingen opslaan" | | | open |
-| Rood blok "Voertuig verwijderen – Je moet minstens één voertuig hebben op je abonnement" | | | open |
-| Laatste voertuig niet verwijderbaar (server weigert) | | | open |
-| Testen (wijzigen, verwijderen, laatste voertuig, ander zijn voertuig) | | | open |
-| TAKEN.md bijwerken, commit, PR, merge | | | open |
+| Issue + branch | 20/12 10.54 | issue #18; label `taak` bestaat niet in de repo, projectbord: geen rechten | klaar |
+| `Vehicle`: wijzigen en verwijderen, enkel eigen voertuig | 20/12 10.56 | `updateForCustomer()`, `deleteForCustomer()` en `findForCustomer()`; geen schemawijziging | klaar |
+| Pagina met dezelfde velden, knop "Wijzigingen opslaan" | 20/12 10.56 | `klant/voertuig-wijzigen.php`, te openen via "Mijn voertuigen" op de home | klaar |
+| Rood blok "Voertuig verwijderen – Je moet minstens één voertuig hebben op je abonnement" | 20/12 10.56 | als verwijderen wel mag: openklappen en bevestigen met "Ja, verwijderen" | klaar |
+| Laatste voertuig niet verwijderbaar (server weigert) | 20/12 10.56 | ook niet als twee voertuigen tegelijk verwijderd worden | klaar |
+| Voertuig met oproepen niet verwijderbaar (foreign key) | 20/12 10.56 | keuze: weigeren met uitleg, zodat oproepen en facturen bewaard blijven; wijzigen mag wel | klaar |
+| Testen (wijzigen, verwijderen, laatste voertuig, ander zijn voertuig) | 20/12 10.56 | zie PR | klaar |
+| TAKEN.md bijwerken, commit, PR, merge | 20/12 10.56 | PR met `closes #18` | klaar |
 
 ## T6 – 4.3 Facturenoverzicht klant
 
