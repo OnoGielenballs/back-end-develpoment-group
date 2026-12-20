@@ -31,7 +31,7 @@ Status: `open`, `bezig`, `klaar`.
 
 ## T1 – 0.4 CSS-basis admin uit Figma
 
-Issue [#23](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/23), branch `feat/23-css-basis-admin`.
+Issue [#23](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/23), PR [#24](https://github.com/OnoGielenballs/back-end-develpoment-group/pull/24), branch `feat/23-css-basis-admin`.
 
 | Stap | Datum/tijd | Resultaat | Status |
 |---|---|---|---|
