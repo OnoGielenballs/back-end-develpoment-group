@@ -1,60 +1,12 @@
 <?php
 // Voorbeeldpagina van css/admin.css (issue 0.4). Toont alle bouwstenen van de admin-schermen
-// met vaste voorbeeldwaarden, zonder database. De echte schermen volgen in T2–T9.
+// met vaste voorbeeldwaarden, zonder database. De sidebar komt uit includes/header.php (T2).
 require_once __DIR__ . '/../includes/bootstrap.php';
 $user = requireRole('admin');
-
-$initials = strtoupper(mb_substr($user->getFirstname(), 0, 1) . mb_substr($user->getLastname(), 0, 1));
 
 $pageTitle = 'Stijlgids admin';
 include __DIR__ . '/../includes/header.php';
 ?>
-<link rel="stylesheet" href="<?= base() ?>css/admin.css">
-
-<div class="admin">
-    <aside class="sidebar">
-        <a class="logo" href="<?= base() ?>admin/index.php">
-            <span class="logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span> pechpunt
-        </a>
-        <p class="sidebar-title">BEHEER</p>
-        <nav class="sidebar-nav">
-            <a href="<?= base() ?>admin/index.php">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-                Dashboard
-            </a>
-            <a class="active" href="#" aria-current="page">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg>
-                Oproepen <span class="sidebar-count sidebar-count-red">2</span>
-            </a>
-            <a href="#" aria-disabled="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-6"/></svg>
-                Klanten
-            </a>
-            <a href="#" aria-disabled="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>
-                Pechverhelpers <span class="sidebar-count">3</span>
-            </a>
-            <a href="#" aria-disabled="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 7a7 7 0 1 0 0 10M4 10h10M4 14h10"/></svg>
-                Financiën
-            </a>
-        </nav>
-
-        <div class="sidebar-live">
-            <small>LIVE</small>
-            <strong>4 oproepen actief</strong>
-            <span>14 pechverhelpers beschikbaar</span>
-        </div>
-        <div class="sidebar-user">
-            <span class="avatar"><?= e($initials) ?></span>
-            <div><?= e($user->getFirstname() . ' ' . $user->getLastname()) ?><span>Beheerder</span></div>
-            <a href="<?= base() ?>logout.php" title="Uitloggen" aria-label="Uitloggen">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
-            </a>
-        </div>
-    </aside>
-
-    <section class="admin-main">
         <div class="admin-head">
             <div>
                 <h1>Stijlgids <span class="live-pill">Live · ververst elke 10 s</span></h1>
@@ -208,8 +160,6 @@ include __DIR__ . '/../includes/header.php';
                 </div>
             </div>
         </div>
-    </section>
-</div>
 
 <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
