@@ -13,7 +13,7 @@ Status: `open`, `bezig`, `klaar`.
 |---|---|---|---|---|---|
 | T0 | – | `TAKEN-C.md` aanmaken | – | zo 20/12 16.14 | klaar |
 | T1 | 0.4 ([#23](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/23)) | CSS-basis admin uit Figma (`css/admin.css`: sidebar, tegels, tabellen, filterpillen, zijpaneel, badges) | algemeen D2.x | zo 20/12 16.14 | klaar |
-| T2 | 0.6 | Header/nav per rol: sidebar voor admin, topbar voor klant/pechverhelper | algemeen D2.x | zo 20/12 23.26 | open |
+| T2 | 0.6 ([#25](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/25)) | Header/nav per rol: sidebar voor admin, topbar voor klant/pechverhelper | algemeen D2.x | zo 20/12 23.26 | klaar |
 | T3 | 1.7 | Klantenlijst + zoeken (AJAX) | D3.1 `37-1545` | ma 21/12 17.41 | open |
 | T4 | 2.3 | Live oproepen (AJAX, ververst elke 10 s) | D2.2 `35-1340` | wo 23/12 16.08 | open |
 | T5 | 2.4 | Pechverhelper uitsturen (AJAX, zijpaneel) | D2.3 `35-1598` | wo 23/12 22.37 | open |
@@ -41,3 +41,16 @@ Issue [#23](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/
 | Voorbeeldpagina `admin/stijlgids.php` (alleen admin, vaste voorbeeldwaarden, geen database) | 20/12 16.19 | `header.php` niet aangepast: admin.css wordt in de pagina zelf geladen tot T2 | klaar |
 | Testen: 1440 px, 1024 px, 375 px, zijpaneel open/dicht (knop, ×, Escape), rolcheck, console | 20/12 16.20 | zie PR | klaar |
 | TAKEN-C.md bijwerken, commit, PR, merge | 20/12 16.20 | PR met `closes #23` | klaar |
+
+## T2 – 0.6 Header/nav per rol (admin-sidebar)
+
+Issue [#25](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/25), branch `feat/25-header-nav-per-rol`.
+
+| Stap | Datum/tijd | Resultaat | Status |
+|---|---|---|---|
+| Issue + branch, issue op het projectbord | 20/12 23.27 | issue #25 | klaar |
+| `classes/AdminStats.php`: tellers sidebar (wachtende oproepen, actieve oproepen, beschikbare pechverhelpers) | 20/12 23.28 | eigen klasse, alleen SELECT | klaar |
+| `includes/header.php` (gedeeld): admin krijgt `<body class="admin">` + sidebar + `<main class="admin-main">` en laadt `admin.css`; klant/pechverhelper behouden de topbar; `footer.php` ongewijzigd | 20/12 23.28 | actieve link + `aria-current`; links naar nog niet bestaande pagina's = `#` + `aria-disabled`, worden vanzelf actief zodra het bestand bestaat; Klanten wijst tijdelijk naar `klant-toevoegen.php` | klaar |
+| `admin/stijlgids.php` gebruikt de sidebar uit de header | 20/12 23.28 | dubbele sidebar weg | klaar |
+| Testen: php -l, admin (dashboard, klant toevoegen, klant, stijlgids + zijpaneel) op 1024 px en 375 px, tellers met en zonder oproepen, klant en pechverhelper (topbar), klant → admin-pagina wordt doorgestuurd, console | 20/12 23.29 | zie PR | klaar |
+| TAKEN-C.md bijwerken, commit, PR, merge | 20/12 23.30 | PR met `closes #25` | klaar |
