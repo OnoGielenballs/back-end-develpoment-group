@@ -1,4 +1,4 @@
-/* Klant: voertuig toevoegen (issue #16, Figma M1.12) */
+/* Klant: voertuig toevoegen en wijzigen (Figma M1.12 en M1.13) */
 
 .vehicle-form { max-width: 480px; padding-bottom: 110px; }
 
@@ -99,6 +99,25 @@
 .fuel input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 .fuel:has(input:checked) { border-color: var(--blue); background: var(--blue); color: var(--white); }
 .fuel:has(input:focus-visible) { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* Wijzigen (M1.13): nummerplaat in het rood, rood blok om te verwijderen */
+.field .plate-input { color: var(--red); font-weight: 700; }
+
+.vehicle-delete {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--red-soft);
+    color: var(--red);
+    font-size: 13px;
+}
+
+.vehicle-delete strong { font-size: 14px; }
+.vehicle-delete strong::before { content: '✕'; margin-right: 10px; }
+.vehicle-delete summary { cursor: pointer; list-style: none; }
+.vehicle-delete summary::-webkit-details-marker { display: none; }
+.vehicle-delete p { margin: 6px 0 0; }
+.vehicle-delete .btn { margin-top: 12px; background: var(--red); color: var(--white); }
 
 /* Knop onderaan, zoals in de app */
 .vehicle-foot {

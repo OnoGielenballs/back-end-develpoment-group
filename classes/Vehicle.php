@@ -146,11 +146,80 @@ class Vehicle
         return $ok;
     }
 
+    /** Meldingen als een voertuig niet verwijderd kan worden. */
+    public const LAST_VEHICLE = 'Je moet minstens één voertuig hebben op je abonnement.';
+    public const HAS_CALLS = 'Dit voertuig hoort bij een of meer oproepen en kan daarom niet verwijderd worden.';
+
     /**
      * Een klant voegt zelf een voertuig toe (Figma M1.12): alle velden zijn verplicht
      * en dezelfde nummerplaat kan niet twee keer bij dezelfde klant.
      */
     public function addForCustomer(int $userId): void
+    {
+        $this->requireAllFields();
+        self::withCustomerLock($userId, function () use ($userId) {
+            if (self::plateExists($userId, $this->plate)) {
+                throw new InvalidArgumentException('Dit voertuig staat al op je abonnement.');
+            }
+            $this->setUserId($userId)->save();
+        });
+    }
+
+    /** Een klant wijzigt zijn eigen voertuig (Figma M1.13), met dezelfde regels als bij toevoegen. */
+    public function updateForCustomer(): void
+    {
+        $this->requireAllFields();
+        self::withCustomerLock($this->userId, function () {
+            if (self::findForCustomer((int) $this->id, $this->userId) === null) {
+                throw new InvalidArgumentException('Dit voertuig bestaat niet meer.');
+            }
+            if (self::plateExists($this->userId, $this->plate, (int) $this->id)) {
+                throw new InvalidArgumentException('Dit voertuig staat al op je abonnement.');
+            }
+            $statement = Db::getConnection()->prepare(
+                'UPDATE vehicles SET plate = :plate, brand = :brand, model = :model, year = :year, fuel = :fuel
+                 WHERE id = :id AND user_id = :user_id'
+            );
+            $statement->bindValue(':plate', $this->plate);
+            $statement->bindValue(':brand', $this->brand);
+            $statement->bindValue(':model', $this->model);
+            $statement->bindValue(':year', $this->year, PDO::PARAM_INT);
+            $statement->bindValue(':fuel', $this->fuel);
+            $statement->bindValue(':id', $this->id, PDO::PARAM_INT);
+            $statement->bindValue(':user_id', $this->userId, PDO::PARAM_INT);
+            $statement->execute();
+        });
+    }
+
+    /** Een klant verwijdert zijn eigen voertuig, als dat mag (zie deleteBlockedReason). */
+    public function deleteForCustomer(): void
+    {
+        self::withCustomerLock($this->userId, function () {
+            $reason = $this->deleteBlockedReason();
+            if ($reason !== null) {
+                throw new InvalidArgumentException($reason);
+            }
+            $statement = Db::getConnection()->prepare('DELETE FROM vehicles WHERE id = :id AND user_id = :user_id');
+            $statement->bindValue(':id', $this->id, PDO::PARAM_INT);
+            $statement->bindValue(':user_id', $this->userId, PDO::PARAM_INT);
+            $statement->execute();
+        });
+    }
+
+    /**
+     * Waarom dit voertuig niet verwijderd kan worden, of null als het wel mag.
+     * Met oproepen eraan blijft het staan: oproepen (en hun facturen) verwijzen ernaar.
+     */
+    public function deleteBlockedReason(): ?string
+    {
+        if (count(self::findByUser($this->userId)) <= 1) {
+            return self::LAST_VEHICLE;
+        }
+        return Call::existsForVehicle((int) $this->id) ? self::HAS_CALLS : null;
+    }
+
+    /** Als de klant zelf een voertuig opslaat, zijn ook bouwjaar en brandstof verplicht. */
+    private function requireAllFields(): void
     {
         if ($this->year === null) {
             throw new InvalidArgumentException('Bouwjaar is verplicht.');
@@ -158,19 +227,21 @@ class Vehicle
         if ($this->fuel === null) {
             throw new InvalidArgumentException('Kies een brandstof.');
         }
+    }
 
+    /**
+     * Voert een wijziging uit in een transactie en vergrendelt de klant. Zo geeft tegelijk opslaan
+     * geen dubbel voertuig en kan tegelijk verwijderen niet het laatste voertuig wegnemen.
+     */
+    private static function withCustomerLock(int $userId, callable $action): void
+    {
         $conn = Db::getConnection();
         $conn->beginTransaction();
         try {
-            // Klant vergrendelen, zodat twee keer tegelijk opslaan geen dubbel voertuig geeft.
             $statement = $conn->prepare('SELECT id FROM users WHERE id = :id FOR UPDATE');
             $statement->bindValue(':id', $userId, PDO::PARAM_INT);
             $statement->execute();
-
-            if (self::plateExists($userId, $this->plate)) {
-                throw new InvalidArgumentException('Dit voertuig staat al op je abonnement.');
-            }
-            $this->setUserId($userId)->save();
+            $action();
             $conn->commit();
         } catch (Throwable $ex) {
             $conn->rollBack();
@@ -178,16 +249,28 @@ class Vehicle
         }
     }
 
-    /** Heeft deze klant al een voertuig met deze nummerplaat? */
-    public static function plateExists(int $userId, string $plate): bool
+    /** Heeft deze klant al een (ander) voertuig met deze nummerplaat? */
+    public static function plateExists(int $userId, string $plate, int $exceptId = 0): bool
     {
         $statement = Db::getConnection()->prepare(
-            'SELECT COUNT(*) FROM vehicles WHERE user_id = :user_id AND plate = :plate'
+            'SELECT COUNT(*) FROM vehicles WHERE user_id = :user_id AND plate = :plate AND id <> :except_id'
         );
         $statement->bindValue(':user_id', $userId, PDO::PARAM_INT);
         $statement->bindValue(':plate', $plate);
+        $statement->bindValue(':except_id', $exceptId, PDO::PARAM_INT);
         $statement->execute();
         return (int) $statement->fetchColumn() > 0;
+    }
+
+    /** Eén voertuig van deze klant, of null als het niet bestaat of van iemand anders is. */
+    public static function findForCustomer(int $id, int $userId): ?Vehicle
+    {
+        $statement = Db::getConnection()->prepare('SELECT * FROM vehicles WHERE id = :id AND user_id = :user_id');
+        $statement->bindValue(':id', $id, PDO::PARAM_INT);
+        $statement->bindValue(':user_id', $userId, PDO::PARAM_INT);
+        $statement->execute();
+        $row = $statement->fetch();
+        return $row ? self::fromRow($row) : null;
     }
 
     /** Alle voertuigen van één klant. */

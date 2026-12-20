@@ -107,13 +107,13 @@ include __DIR__ . '/../includes/header.php';
             <a class="vehicles-add" href="voertuig-toevoegen.php">+ Toevoegen</a>
         </div>
         <?php foreach ($vehicles as $vehicle): ?>
-            <div class="row-between vehicle-row">
+            <a class="row-between vehicle-row" href="voertuig-wijzigen.php?id=<?= $vehicle->getId() ?>">
                 <span>
                     <strong><?= e($vehicle->getBrand() . ' ' . $vehicle->getModel()) ?></strong>
                     <span class="muted small"><?= e(implode(' · ', array_filter([$vehicle->getYear(), ucfirst($vehicle->getFuel() ?? '')]))) ?></span>
                 </span>
                 <span class="plate"><?= e($vehicle->getPlate()) ?></span>
-            </div>
+            </a>
         <?php endforeach; ?>
     </section>
 

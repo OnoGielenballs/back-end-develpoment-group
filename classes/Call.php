@@ -127,6 +127,15 @@ class Call
         return (int) $statement->fetchColumn();
     }
 
+    /** Zijn er oproepen (ook oude of geannuleerde) voor dit voertuig? */
+    public static function existsForVehicle(int $vehicleId): bool
+    {
+        $statement = Db::getConnection()->prepare('SELECT COUNT(*) FROM calls WHERE vehicle_id = :vehicle_id');
+        $statement->bindValue(':vehicle_id', $vehicleId, PDO::PARAM_INT);
+        $statement->execute();
+        return (int) $statement->fetchColumn() > 0;
+    }
+
     /** De lopende oproep van een klant (met voertuig), of null als er geen is. */
     public static function findOpenForCustomer(int $customerId): ?array
     {
