@@ -44,7 +44,7 @@ Issue [#23](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/
 
 ## T2 – 0.6 Header/nav per rol (admin-sidebar)
 
-Issue [#25](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/25), branch `feat/25-header-nav-per-rol`.
+Issue [#25](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/25), PR [#26](https://github.com/OnoGielenballs/back-end-develpoment-group/pull/26), branch `feat/25-header-nav-per-rol`.
 
 | Stap | Datum/tijd | Resultaat | Status |
 |---|---|---|---|
