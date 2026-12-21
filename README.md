@@ -35,9 +35,25 @@ Schoolproject (XD – Pechverhelping). Klanten met een jaarabonnement roepen een
 - Klassen `Db` (PDO), `User` (getters/setters, password_hash), `Subscription`
 - Beveiliging: prepared statements, `e()` tegen XSS, CSRF-token op het loginformulier
 
+## Klant: pech melden + regels (persoon B)
+- **Home** (`klant/index.php`): lopende oproep met status en foto, teller "x van 3 gebruikt", voertuigen en link naar de facturen
+- **Pech melden** (`klant/pech-melden.php`): in 3 stappen, met optionele foto (JPG, PNG of WebP, max. 8 MB); versturen gaat via AJAX (`ajax/create-call.php`)
+- **Extra oproep**: vanaf de 4e oproep vraagt een pop-up akkoord voor € 80; oproep en factuur worden samen opgeslagen
+- **Voertuigen** (`klant/voertuig-toevoegen.php`, `klant/voertuig-wijzigen.php`): toevoegen, wijzigen en verwijderen
+- **Facturen** (`klant/facturen.php`): alle facturen van de klant met btw, status, vervaldatum en het openstaande totaal
+- Klassen `Call`, `Invoice`, `Vehicle` en `Photo`
+
+Goed om te weten:
+- `uploads/` moet schrijfbaar zijn, en `upload_max_filesize` en `post_max_size` in PHP laten best 8 MB of meer toe.
+- Database van vóór 21/12? Importeer `sql/schema.sql` en `sql/seed.sql` opnieuw (wist je data), of voer dit uit: `ALTER TABLE calls ADD photo VARCHAR(255) NULL AFTER description;`
+- Nog niet gebouwd: een oproep annuleren en een factuur online betalen.
+
 ## Bedrijfsregels
 - Jaarabonnement: €200 excl. btw (€242 incl.), 3 oproepen per jaar inbegrepen.
-- Vanaf de 4e oproep: €80 voor de klant.
+- Vanaf de 4e oproep: €80 incl. btw voor de klant (€66,12 + €13,88 btw), enkel na akkoord. De factuur komt er meteen, te betalen binnen 14 dagen.
+- De teller loopt per abonnementsjaar (niet per kalenderjaar); geannuleerde oproepen tellen niet mee.
+- Een klant heeft een actief abonnement nodig en kan maar één lopende oproep tegelijk hebben.
+- Een klant houdt minstens één voertuig. Een voertuig met oproepen kan niet verwijderd worden, en dezelfde nummerplaat kan niet twee keer bij dezelfde klant.
 - Elke afgehandelde oproep kost het bedrijf €100 (uitbetaling pechverhelper).
 
 ## Werkwijze
@@ -45,5 +61,5 @@ Issue (template "🧩 Nieuwe taak / feature" of "🐞 Bug") → branch `feat/<nr
 
 ## Mappen
 ```
-classes/  ajax/  js/  css/  includes/  sql/  admin/  pechverhelper/  klant/
+classes/  ajax/  js/  css/  includes/  sql/  uploads/  admin/  pechverhelper/  klant/
 ```

@@ -17,7 +17,7 @@ Status: `open`, `bezig`, `klaar`.
 | T5 | 3.6b voertuig wijzigen/verwijderen (M1.13) | zo 20/12 voormiddag | klaar |
 | T6 | 4.3 facturenoverzicht klant | zo 20/12 namiddag | klaar |
 | R1 | Reserve: foto bij pech melden | ma 21 – wo 23/12 | klaar |
-| R2 | Reserve: README-deel van B | ma 21 – wo 23/12 | open |
+| R2 | Reserve: README-deel van B | ma 21 – wo 23/12 | klaar |
 
 ## T1 – Open PR's mergen + takenlijst
 
@@ -26,7 +26,7 @@ Status: `open`, `bezig`, `klaar`.
 | PR #8 (home met abonnement en teller) mergen, branch laten staan | 18/12 12.18 | gemerged in main, `php -l` ok | klaar |
 | Basis van PR #10 op `main` zetten en diff nakijken | 18/12 12.18 | diff bevat enkel de 5 pech-melden-commits | klaar |
 | PR #10 (pech melden stap 1-3) mergen | 18/12 12.18 | gemerged in main, issues #7 en #9 gesloten | klaar |
-| Issues #3, #4, #7, #9 op het projectbord zetten | 18/12 12.19 | niet gelukt: geen rechten op het bord van Lanadqv | open (wacht op toegang) |
+| Issues #3, #4, #7, #9 op het projectbord zetten | 18/12 12.19 | eerst geen rechten op het bord van Lanadqv; staan nu op het nieuwe groepsbord | klaar |
 | TAKEN.md aanmaken | 18/12 12.20 | dit bestand, via branch `docs/taken-persoon-b` | klaar |
 
 ## T2 – 3.1a Pop-up bij de 4e oproep (Figma M1.5)
@@ -116,8 +116,10 @@ Niet in Figma: het fotoveld in stap 2 is een eigen toevoeging in dezelfde stijl.
 
 ### R2 – README-deel van B
 
+Issue [#32](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/32), branch `feat/32-readme-persoon-b`.
+
 | Stap | Datum/tijd | Resultaat | Status |
 |---|---|---|---|
-| Wat werkt van B beschrijven (home, pech melden, extra oproep, voertuigen, facturen) | | | open |
-| Bedrijfsregels van B controleren | | | open |
-| Commit, PR, merge | | | open |
+| Wat werkt van B beschrijven (home, pech melden, extra oproep, voertuigen, facturen) | 21/12 14.35 | eigen deel in `README.md`, met beperkingen en database-update voor de foto | klaar |
+| Bedrijfsregels van B controleren | 21/12 14.35 | code en directe aanroepen lokaal: alles klopt, geen code gewijzigd; zie PR | klaar |
+| Commit, PR, merge | 21/12 14.35 | PR met `closes #32` | klaar |
