@@ -61,9 +61,9 @@ Issue [#34](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/
 
 | Stap | Datum/tijd | Resultaat | Status |
 |---|---|---|---|
-| Issue + branch, issue op het projectbord, Figma D3.1 bekeken | 21/12 17.47 | issue #34 | klaar |
-| `classes/CustomerAdmin.php`: tegels, tellers per abonnementsstatus, zoeken, paginering (20 per pagina) | 21/12 17.47 | eigen klasse, alleen SELECT; een actief abonnement met voorbije einddatum telt als verlopen | klaar |
-| `admin/klanten.php` + `includes/klanten-tabel.php` + `css/klanten.css` | 21/12 17.47 | werkt ook zonder JavaScript | klaar |
-| `ajax/search-customers.php` (GET, JSON) + `js/klanten.js` | 21/12 17.47 | zoeken op naam, e-mail, klantnummer en nummerplaat zonder herladen | klaar |
-| Testen: php -l, zoeken, filters, paginering, rolcheck, foutmeldingen, 375/1024/1440 px, console | 21/12 17.47 | te brede pagina op gsm gevonden en hersteld; zie PR | klaar |
+| Issue + branch, issue op het projectbord, Figma D3.1 bekeken | 21/12 17.43 | issue #34 | klaar |
+| `classes/CustomerAdmin.php`: tegels, tellers per abonnementsstatus, zoeken, paginering (20 per pagina) | 21/12 17.44 | eigen klasse, alleen SELECT; een actief abonnement met voorbije einddatum telt als verlopen | klaar |
+| `admin/klanten.php` + `includes/klanten-tabel.php` + `css/klanten.css` | 21/12 17.44 | werkt ook zonder JavaScript | klaar |
+| `ajax/search-customers.php` (GET, JSON) + `js/klanten.js` | 21/12 17.44 | zoeken op naam, e-mail, klantnummer en nummerplaat zonder herladen | klaar |
+| Testen: php -l, zoeken, filters, paginering, rolcheck, foutmeldingen, 375/1024/1440 px, console | 21/12 17.46 | te brede pagina op gsm gevonden en hersteld; zie PR | klaar |
 | Niet gemaakt: "Exporteer CSV" en "Filters" uit Figma | 21/12 17.47 | valt buiten 1.7; de filterpillen dekken de statusfilter | – |
