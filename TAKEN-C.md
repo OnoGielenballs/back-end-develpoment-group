@@ -57,7 +57,7 @@ Issue [#25](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/
 
 ## T3 – 1.7 Klantenlijst + zoeken (AJAX)
 
-Issue [#34](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/34), branch `feat/34-klantenlijst`.
+Issue [#34](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/34), PR [#35](https://github.com/OnoGielenballs/back-end-develpoment-group/pull/35), branch `feat/34-klantenlijst`.
 
 | Stap | Datum/tijd | Resultaat | Status |
 |---|---|---|---|
