@@ -16,7 +16,7 @@ Status: `open`, `bezig`, `klaar`.
 | T4 | 3.6a voertuig toevoegen (M1.12) | za 19/12 namiddag | klaar |
 | T5 | 3.6b voertuig wijzigen/verwijderen (M1.13) | zo 20/12 voormiddag | klaar |
 | T6 | 4.3 facturenoverzicht klant | zo 20/12 namiddag | klaar |
-| R1 | Reserve: foto bij pech melden | ma 21 – wo 23/12 | open |
+| R1 | Reserve: foto bij pech melden | ma 21 – wo 23/12 | klaar |
 | R2 | Reserve: README-deel van B | ma 21 – wo 23/12 | open |
 
 ## T1 – Open PR's mergen + takenlijst
@@ -103,13 +103,16 @@ Het scherm M1.9 staat in de verdeling bij persoon A. Hier is enkel de pagina van
 
 ### R1 – Foto bij pech melden
 
+Issue [#27](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/27), branches `feat/27-foto-schema` en `feat/27-foto-pech-melden`.
+Niet in Figma: het fotoveld in stap 2 is een eigen toevoeging in dezelfde stijl.
+
 | Stap | Datum/tijd | Resultaat | Status |
 |---|---|---|---|
-| Issue + branch | | | open |
-| Schemawijziging (kolom of tabel voor foto) in kleine aparte PR (gedeeld bestand) | | | open |
-| Upload in stap 2 (type en grootte controleren, opslaan in `uploads/`) | | | open |
-| Testen (geldige foto, fout type, te groot, zonder foto) | | | open |
-| TAKEN.md bijwerken, commit, PR, merge | | | open |
+| Issue + branch | 21/12 10.44 | issue #27; label `taak` bestaat niet in de repo, projectbord: geen rechten | klaar |
+| Schemawijziging (kolom of tabel voor foto) in kleine aparte PR (gedeeld bestand) | 21/12 10.46 | PR [#28](https://github.com/OnoGielenballs/back-end-develpoment-group/pull/28): kolom `photo` in `calls`; iedereen moet zijn database bijwerken | klaar |
+| Upload in stap 2 (type en grootte controleren, opslaan in `uploads/`) | 21/12 10.48 | klasse `Photo`; JPG, PNG of WebP tot 8 MB, optioneel; zichtbaar bij de lopende oproep op de home | klaar |
+| Testen (geldige foto, fout type, te groot, zonder foto) | 21/12 10.48 | ook mislukte oproep (dan blijft er geen foto achter); zie PR | klaar |
+| TAKEN.md bijwerken, commit, PR, merge | 21/12 10.48 | PR met `closes #27` | klaar |
 
 ### R2 – README-deel van B
 

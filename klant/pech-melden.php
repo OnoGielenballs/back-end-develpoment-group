@@ -101,6 +101,21 @@ include __DIR__ . '/../includes/header.php';
         <label class="field"><span>Extra info <span class="muted">(optioneel)</span></span>
             <textarea name="description" rows="3" maxlength="1000" placeholder="Bv. sta op de pechstrook na afrit 14."></textarea>
         </label>
+
+        <!-- Optionele foto (issue #27) -->
+        <div class="photo-field" data-photo data-max="<?= Photo::MAX_BYTES ?>">
+            <label class="photo-pick">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>
+                <span><strong>Foto toevoegen</strong> <span class="muted small">(optioneel, max. 8 MB)</span></span>
+                <input type="file" name="photo" accept="image/jpeg,image/png,image/webp">
+            </label>
+            <div class="photo-preview" data-photo-preview hidden>
+                <img alt="Je gekozen foto">
+                <span class="small" data-photo-name></span>
+                <button type="button" class="link-btn" data-photo-remove>Verwijder</button>
+            </div>
+            <p class="photo-error small" data-photo-error role="alert" hidden></p>
+        </div>
     </section>
 
     <!-- Stap 3 · Klopt alles? (K07) -->
@@ -117,6 +132,10 @@ include __DIR__ . '/../includes/header.php';
             </div>
             <div class="summary-row">
                 <span class="muted small">Voertuig</span><strong data-summary="vehicle_id"></strong>
+                <button type="button" class="link-btn" data-goto="2">Wijzig</button>
+            </div>
+            <div class="summary-row">
+                <span class="muted small">Foto</span><strong data-summary="photo"></strong>
                 <button type="button" class="link-btn" data-goto="2">Wijzig</button>
             </div>
             <div class="summary-row">

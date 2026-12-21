@@ -58,6 +58,9 @@ include __DIR__ . '/../includes/header.php';
                 <?= e($openCall['brand'] . ' ' . $openCall['model']) ?> · <?= e($openCall['location']) ?>
             </p>
             <p class="muted small">Gemeld op <?= e(date('d/m/Y \o\m H:i', strtotime($openCall['created_at']))) ?></p>
+            <?php if ($openCall['photo']): ?>
+                <img class="call-photo" src="<?= base() ?>uploads/<?= e($openCall['photo']) ?>" alt="Foto bij je oproep">
+            <?php endif; ?>
         </section>
     <?php else: ?>
         <section class="hero">

@@ -36,8 +36,9 @@ class Call
      * De server beslist zelf of het een extra (betalende) oproep is: vanaf de 4e in het abonnementsjaar.
      * Een extra oproep wordt enkel aangemaakt als de klant akkoord gaf (pop-up M1.5), anders DomainException.
      * Bij een extra oproep hoort meteen een factuur.
+     * $photo is het bestand uit $_FILES (optioneel); het wordt pas bewaard als al de rest klopt.
      */
-    public static function create(int $customerId, int $vehicleId, string $problemType, string $location, ?string $description, bool $extraAccepted = false): int
+    public static function create(int $customerId, int $vehicleId, string $problemType, string $location, ?string $description, bool $extraAccepted = false, ?array $photo = null): int
     {
         if (!array_key_exists($problemType, self::PROBLEMS)) {
             throw new InvalidArgumentException('Kies wat er aan de hand is.');
@@ -53,6 +54,8 @@ class Call
         if (mb_strlen($description) > 1000) {
             throw new InvalidArgumentException('Extra info mag maximaal 1000 tekens zijn.');
         }
+
+        Photo::check($photo);
 
         $vehicle = array_filter(Vehicle::findByUser($customerId), fn (Vehicle $v) => $v->getId() === $vehicleId);
         if ($vehicle === []) {
@@ -73,18 +76,21 @@ class Call
             throw new DomainException(self::EXTRA_NOT_ACCEPTED);
         }
 
+        $photoName = Photo::store($photo);
+
         $conn = Db::getConnection();
         // Oproep en factuur samen opslaan: mislukt het ene, dan ook het andere niet bewaren.
         $conn->beginTransaction();
         try {
             $statement = $conn->prepare(
-                'INSERT INTO calls (customer_id, vehicle_id, problem_type, description, location, is_extra)
-                 VALUES (:customer_id, :vehicle_id, :problem_type, :description, :location, :is_extra)'
+                'INSERT INTO calls (customer_id, vehicle_id, problem_type, description, photo, location, is_extra)
+                 VALUES (:customer_id, :vehicle_id, :problem_type, :description, :photo, :location, :is_extra)'
             );
             $statement->bindValue(':customer_id', $customerId, PDO::PARAM_INT);
             $statement->bindValue(':vehicle_id', $vehicleId, PDO::PARAM_INT);
             $statement->bindValue(':problem_type', $problemType);
             $statement->bindValue(':description', $description === '' ? null : $description);
+            $statement->bindValue(':photo', $photoName);
             $statement->bindValue(':location', $location);
             $statement->bindValue(':is_extra', $isExtra ? 1 : 0, PDO::PARAM_INT);
             $statement->execute();
@@ -96,6 +102,9 @@ class Call
             $conn->commit();
         } catch (Throwable $ex) {
             $conn->rollBack();
+            if ($photoName !== null) {
+                Photo::delete($photoName);
+            }
             throw $ex;
         }
 

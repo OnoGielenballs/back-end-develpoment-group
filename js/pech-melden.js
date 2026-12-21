@@ -40,6 +40,7 @@ function fillSummary() {
     form.querySelector('[data-summary="problem_type"]').textContent = checkedLabel('problem_type');
     form.querySelector('[data-summary="location"]').textContent = form.elements.location.value.trim();
     form.querySelector('[data-summary="vehicle_id"]').textContent = checkedLabel('vehicle_id');
+    form.querySelector('[data-summary="photo"]').textContent = photoInput.files.length ? 'Toegevoegd' : 'Geen';
 }
 
 function goTo(step) {
@@ -103,6 +104,45 @@ gpsButton.addEventListener('click', () => {
     }, () => {
         gpsStatus.textContent = 'Locatie niet gevonden. Typ je adres.';
     });
+});
+
+// Optionele foto: meteen controleren en tonen (issue #27). De server controleert opnieuw.
+const photoField = form.querySelector('[data-photo]');
+const photoInput = form.elements.photo;
+const photoPreview = form.querySelector('[data-photo-preview]');
+const photoImage = photoPreview.querySelector('img');
+const photoError = form.querySelector('[data-photo-error]');
+
+function showPhoto(error = '') {
+    URL.revokeObjectURL(photoImage.src);
+    photoImage.removeAttribute('src');
+    if (error) {
+        photoInput.value = '';
+    }
+    const file = photoInput.files[0];
+    if (file) {
+        photoImage.src = URL.createObjectURL(file);
+        form.querySelector('[data-photo-name]').textContent = file.name;
+    }
+    photoPreview.hidden = !file;
+    photoError.textContent = error;
+    photoError.hidden = !error;
+}
+
+photoInput.addEventListener('change', () => {
+    const file = photoInput.files[0];
+    if (file && !photoInput.accept.split(',').includes(file.type)) {
+        showPhoto('Kies een foto (JPG, PNG of WebP).');
+    } else if (file && file.size > Number(photoField.dataset.max)) {
+        showPhoto('Je foto is te groot (maximaal 8 MB).');
+    } else {
+        showPhoto();
+    }
+});
+
+form.querySelector('[data-photo-remove]').addEventListener('click', () => {
+    photoInput.value = '';
+    showPhoto();
 });
 
 // Pop-up bij de 4e of latere oproep (Figma M1.5): pas na akkoord versturen.
