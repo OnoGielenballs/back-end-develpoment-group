@@ -14,7 +14,7 @@ Status: `open`, `bezig`, `klaar`.
 | T0 | – | `TAKEN-C.md` aanmaken | – | zo 20/12 16.14 | klaar |
 | T1 | 0.4 ([#23](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/23)) | CSS-basis admin uit Figma (`css/admin.css`: sidebar, tegels, tabellen, filterpillen, zijpaneel, badges) | algemeen D2.x | zo 20/12 16.14 | klaar |
 | T2 | 0.6 ([#25](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/25)) | Header/nav per rol: sidebar voor admin, topbar voor klant/pechverhelper | algemeen D2.x | zo 20/12 23.26 | klaar |
-| T3 | 1.7 | Klantenlijst + zoeken (AJAX) | D3.1 `37-1545` | ma 21/12 17.41 | open |
+| T3 | 1.7 ([#34](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/34)) | Klantenlijst + zoeken (AJAX) | D3.1 `37-1545` | ma 21/12 17.41 | klaar |
 | T4 | 2.3 | Live oproepen (AJAX, ververst elke 10 s) | D2.2 `35-1340` | wo 23/12 16.08 | open |
 | T5 | 2.4 | Pechverhelper uitsturen (AJAX, zijpaneel) | D2.3 `35-1598` | wo 23/12 22.37 | open |
 | T6 | 3.3 | Alle oproepen + filters, zoeken, paginering | D2.4 `35-1949` | za 26/12 19.52 | open |
@@ -54,3 +54,16 @@ Issue [#25](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/
 | `admin/stijlgids.php` gebruikt de sidebar uit de header | 20/12 23.28 | dubbele sidebar weg | klaar |
 | Testen: php -l, admin (dashboard, klant toevoegen, klant, stijlgids + zijpaneel) op 1024 px en 375 px, tellers met en zonder oproepen, klant en pechverhelper (topbar), klant → admin-pagina wordt doorgestuurd, console | 20/12 23.29 | zie PR | klaar |
 | TAKEN-C.md bijwerken, commit, PR, merge | 20/12 23.30 | PR met `closes #25` | klaar |
+
+## T3 – 1.7 Klantenlijst + zoeken (AJAX)
+
+Issue [#34](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/34), PR [#35](https://github.com/OnoGielenballs/back-end-develpoment-group/pull/35), branch `feat/34-klantenlijst`.
+
+| Stap | Datum/tijd | Resultaat | Status |
+|---|---|---|---|
+| Issue + branch, issue op het projectbord, Figma D3.1 bekeken | 21/12 17.43 | issue #34 | klaar |
+| `classes/CustomerAdmin.php`: tegels, tellers per abonnementsstatus, zoeken, paginering (20 per pagina) | 21/12 17.44 | eigen klasse, alleen SELECT; een actief abonnement met voorbije einddatum telt als verlopen | klaar |
+| `admin/klanten.php` + `includes/klanten-tabel.php` + `css/klanten.css` | 21/12 17.44 | werkt ook zonder JavaScript | klaar |
+| `ajax/search-customers.php` (GET, JSON) + `js/klanten.js` | 21/12 17.44 | zoeken op naam, e-mail, klantnummer en nummerplaat zonder herladen | klaar |
+| Testen: php -l, zoeken, filters, paginering, rolcheck, foutmeldingen, 375/1024/1440 px, console | 21/12 17.46 | te brede pagina op gsm gevonden en hersteld; zie PR | klaar |
+| Niet gemaakt: "Exporteer CSV" en "Filters" uit Figma | 21/12 17.47 | valt buiten 1.7; de filterpillen dekken de statusfilter | – |
