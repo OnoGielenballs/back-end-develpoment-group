@@ -3,7 +3,7 @@
 Schoolproject (XD – Pechverhelping). Klanten met een jaarabonnement roepen een pechverhelper op; de centrale stuurt iemand uit; de pechverhelper sluit het dossier af; het bedrijf volgt klanten, team en winstgevendheid op.
 
 - **Live:** _(url invullen)_
-- **Projectbord:** _(link invullen)_
+- **Projectbord:** https://github.com/users/r1075032/projects/2
 - **Design (Figma):** https://www.figma.com/design/VjLsRHJeA6N5aI2RFigrjH/back-end-project
 
 ## Team
