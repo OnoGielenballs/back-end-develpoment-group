@@ -61,6 +61,7 @@ CREATE TABLE calls (
     driver_id     INT NULL,
     problem_type  VARCHAR(50)  NOT NULL,
     description   TEXT         NULL,
+    photo         VARCHAR(255) NULL, -- bestandsnaam in uploads/ (optioneel)
     location      VARCHAR(255) NOT NULL,
     status        ENUM('nieuw', 'toegewezen', 'onderweg', 'ter_plaatse', 'afgesloten', 'geannuleerd') NOT NULL DEFAULT 'nieuw',
     resolution    ENUM('hersteld', 'getakeld', 'niet_opgelost') NULL,
