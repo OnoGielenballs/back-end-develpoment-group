@@ -70,7 +70,7 @@ Issue [#34](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/
 
 ## T4 – 2.3 Live oproepen (AJAX, ververst elke 10 s)
 
-Issue [#36](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/36), PR PRLINK, branch `feat/36-live-oproepen`.
+Issue [#36](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/36), PR [#37](https://github.com/OnoGielenballs/back-end-develpoment-group/pull/37), branch `feat/36-live-oproepen`.
 
 | Stap | Datum/tijd | Resultaat | Status |
 |---|---|---|---|
