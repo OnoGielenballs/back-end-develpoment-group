@@ -84,7 +84,7 @@ Issue [#36](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/
 
 ## T5 – 2.4 Pechverhelper uitsturen (AJAX, zijpaneel)
 
-Issue [#38](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/38), PR: volgt, branch `feat/38-pechverhelper-uitsturen`.
+Issue [#38](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/38), PR [#39](https://github.com/OnoGielenballs/back-end-develpoment-group/pull/39), branch `feat/38-pechverhelper-uitsturen`.
 
 | Stap | Datum/tijd | Resultaat | Status |
 |---|---|---|---|
