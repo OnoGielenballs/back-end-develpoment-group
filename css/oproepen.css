@@ -1,0 +1,17 @@
+/* Live oproepen (Figma D2.2), bovenop admin.css */
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.live-pill.is-offline { background: var(--red-soft); color: var(--red); }
+.live-pill.is-offline::before { animation: none; }
+
+.call-wait { margin: 0; white-space: nowrap; }
+.call-loc span, .call-description { overflow-wrap: anywhere; }
+.call-description { white-space: pre-line; }
+
+.call-details summary { width: fit-content; margin-left: auto; padding: 6px 10px; border-radius: 8px; color: var(--blue); font-size: 13px; font-weight: 700; cursor: pointer; }
+.call-details summary:hover { background: var(--bg); }
+.call-details dl { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 6px 12px; margin: 10px 0 0; font-size: 13px; }
+.call-details dt { color: var(--muted); }
+.call-details dd { margin: 0; }
+.call-details img { display: block; max-width: 100%; max-height: 260px; margin-top: 12px; border-radius: 10px; }

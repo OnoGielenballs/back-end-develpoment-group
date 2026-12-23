@@ -200,7 +200,7 @@
 .list-row:last-child { border-bottom: 0; }
 .list-row > div { flex: 1; min-width: 0; }
 .list-row strong { display: block; }
-.list-row span { font-size: 12px; color: var(--muted); }
+.list-row div:not(.right) > span { font-size: 12px; color: var(--muted); }
 .list-row .right { flex: none; text-align: right; }
 
 /* ---------- kleiner scherm (volledige responsive is T8 / 4.2) ---------- */
