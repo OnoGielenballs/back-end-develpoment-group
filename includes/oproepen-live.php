@@ -48,7 +48,8 @@ $cost = function (array $call): string {
             <p class="panel table-empty">Geen wachtende oproepen.</p>
         <?php endif; ?>
         <?php foreach ($live['waiting'] as $i => $call): ?>
-            <article class="call-card<?= $i === 0 ? ' is-first' : '' ?>">
+            <?php // data-call: js/oproepen.js houdt open details en de focus bij het verversen. ?>
+            <article class="call-card<?= $i === 0 ? ' is-first' : '' ?>" data-call="<?= (int) $call['id'] ?>">
                 <div class="call-top">
                     <span class="avatar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><?= $problemIcons[$call['problem_type']] ?? $defaultIcon ?></svg></span>
                     <div>
@@ -61,8 +62,8 @@ $cost = function (array $call): string {
                     <span><?= e($call['location']) ?></span>
                     <span class="cost <?= $call['is_extra'] ? 'cost-extra' : 'cost-free' ?>"><?= e($cost($call)) ?></span>
                 </div>
-                <?php // data-call: js/oproepen.js houdt open details open bij het verversen. ?>
-                <details class="call-details" data-call="<?= (int) $call['id'] ?>">
+                <div class="call-actions">
+                <details class="call-details">
                     <summary>Details</summary>
                     <dl>
                         <dt>Oproep</dt><dd><?= e(CallAdmin::number($call)) ?>, gemeld om <?= e(CallAdmin::time($call['created_at'], $live['now'])) ?></dd>
@@ -75,6 +76,10 @@ $cost = function (array $call): string {
                         <img src="<?= base() ?>uploads/<?= e($call['photo']) ?>" alt="Foto bij de oproep">
                     <?php endif; ?>
                 </details>
+                <button class="btn btn-primary btn-sm" type="button" data-assign="<?= (int) $call['id'] ?>">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><?= $problemIcons['takelen'] ?></svg> Pechverhelper uitsturen
+                </button>
+                </div>
             </article>
         <?php endforeach; ?>
     </section>

@@ -15,3 +15,22 @@
 .call-details dt { color: var(--muted); }
 .call-details dd { margin: 0; }
 .call-details img { display: block; max-width: 100%; max-height: 260px; margin-top: 12px; border-radius: 10px; }
+
+/* knoppen onder een wachtende oproep */
+.call-actions { align-items: flex-start; }
+.call-actions .call-details { flex: 1; min-width: 0; }
+@media (max-width: 600px) {
+    .call-actions { flex-direction: column; align-items: stretch; }
+}
+
+/* ---------- zijpaneel uitsturen (Figma D2.3): .drawer uit admin.css als <dialog> ---------- */
+dialog.drawer { left: auto; height: 100%; max-width: 100%; max-height: none; margin: 0; padding: 0; border: 0; color: var(--ink); }
+dialog.drawer:not([open]) { display: none; }
+dialog.drawer::backdrop { background: rgba(15, 23, 41, .45); }
+#assign-content { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+#assign-content > p { margin: 0 24px; }
+.assign-form { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.info-row div { min-width: 0; overflow-wrap: anywhere; }
+.info-row div span { display: block; }
+.choice .avatar { color: var(--blue); }
+.drawer-foot .btn:disabled { opacity: .5; cursor: not-allowed; }

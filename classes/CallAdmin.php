@@ -1,11 +1,13 @@
 <?php
 
 /**
- * Live oproepen voor de admin (Figma D2.2, persoon C).
- * Alleen lezen, geen wijzigingen.
+ * Live oproepen en pechverhelpers uitsturen voor de admin (Figma D2.2 en D2.3, persoon C).
  */
 class CallAdmin
 {
+    /** Foutmelding als een oproep niet (meer) op een pechverhelper wacht. */
+    public const NOT_WAITING = 'Deze oproep wacht niet meer op een pechverhelper.';
+
     /**
      * Alles voor het live scherm:
      * - now:         tijd van de database, zodat uur en wachttijden op dezelfde klok lopen
@@ -39,6 +41,63 @@ class CallAdmin
         ];
     }
 
+    /** Een open oproep met klant en voertuig, of null als hij niet bestaat of niet meer open is. */
+    public static function findOpen(int $callId): ?array
+    {
+        foreach (self::openCalls() as $call) {
+            if ((int) $call['id'] === $callId) {
+                return $call;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Pechverhelpers die beschikbaar staan, minst bezette eerst.
+     * - today:   aantal keer uitgestuurd vandaag (geannuleerde oproepen tellen niet mee)
+     * - running: oproepen die nog niet afgesloten zijn
+     */
+    public static function availableHelpers(): array
+    {
+        $statement = Db::getConnection()->prepare(
+            "SELECT u.id, u.firstname, u.lastname, u.city,
+                    COALESCE(SUM(c.assigned_at >= CURDATE() AND c.status <> 'geannuleerd'), 0) AS today,
+                    COALESCE(SUM(c.status IN ('toegewezen', 'onderweg', 'ter_plaatse')), 0) AS running
+             FROM users u
+             LEFT JOIN calls c ON c.driver_id = u.id
+             WHERE u.role = 'pechverhelper' AND u.is_available = 1
+             GROUP BY u.id, u.firstname, u.lastname, u.city
+             ORDER BY running, today, u.firstname, u.lastname"
+        );
+        $statement->execute();
+        return $statement->fetchAll();
+    }
+
+    /**
+     * Stuurt een pechverhelper uit naar een wachtende oproep.
+     * De voorwaarden staan in de UPDATE zelf: klikken twee beheerders tegelijk, dan lukt het maar één keer.
+     * Gooit een DomainException als de oproep niet meer wacht of de pechverhelper niet beschikbaar is.
+     */
+    public static function assign(int $callId, int $driverId): void
+    {
+        $statement = Db::getConnection()->prepare(
+            "UPDATE calls c
+             JOIN users d ON d.id = :driver_id AND d.role = 'pechverhelper' AND d.is_available = 1
+             SET c.driver_id = d.id, c.status = 'toegewezen', c.assigned_at = NOW()
+             WHERE c.id = :call_id AND c.status = 'nieuw'"
+        );
+        $statement->bindValue(':driver_id', $driverId, PDO::PARAM_INT);
+        $statement->bindValue(':call_id', $callId, PDO::PARAM_INT);
+        $statement->execute();
+
+        if ($statement->rowCount() === 0) {
+            $call = self::findOpen($callId);
+            throw new DomainException($call !== null && $call['status'] === 'nieuw'
+                ? 'Deze pechverhelper is niet meer beschikbaar. Kies iemand anders.'
+                : self::NOT_WAITING);
+        }
+    }
+
     /** Oproepnummer zoals in Figma, opgebouwd uit jaar en id, bv. "#2026-0386". */
     public static function number(array $call): string
     {
@@ -68,7 +127,7 @@ class CallAdmin
     {
         $placeholders = implode(',', array_fill(0, count(Call::OPEN_STATUSES), '?'));
         $statement = Db::getConnection()->prepare(
-            "SELECT c.*, TIMESTAMPDIFF(MINUTE, c.created_at, NOW()) AS wait_minutes,
+            "SELECT c.*, NOW() AS now, TIMESTAMPDIFF(MINUTE, c.created_at, NOW()) AS wait_minutes,
                     k.firstname, k.lastname, k.phone,
                     v.brand, v.model, v.plate, v.year, v.fuel,
                     d.firstname AS driver_firstname, d.lastname AS driver_lastname,
