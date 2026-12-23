@@ -1,0 +1,107 @@
+// Live oproepen: ververst elke 10 seconden zonder de pagina te herladen (issue 2.3).
+// De server stuurt het live gedeelte als HTML in JSON terug, dezelfde als bij een gewone paginalading.
+
+const INTERVAL = 10000;
+
+const live = document.querySelector('#live-calls');
+const pill = document.querySelector('#live-pill');
+const errorBox = document.querySelector('#live-error');
+const statusText = document.querySelector('#live-status');
+const timeText = document.querySelector('#live-time');
+
+let waiting = Number(live.dataset.waiting);
+let lastHtml = null;
+
+function plural(count, one, many) {
+    return `${count} ${count === 1 ? one : many}`;
+}
+
+// Vervangt het live gedeelte, maar houdt open details en de focus zoals ze waren.
+function render(html) {
+    if (html === lastHtml) {
+        return;
+    }
+    lastHtml = html;
+
+    const openIds = [...live.querySelectorAll('details[open]')].map((item) => item.dataset.call);
+    const focused = live.contains(document.activeElement) ? document.activeElement : null;
+    const focusedCall = focused?.closest('[data-call]')?.dataset.call;
+    const focusedTag = focused?.tagName;
+
+    live.innerHTML = html;
+
+    openIds.forEach((id) => {
+        const details = live.querySelector(`[data-call="${id}"]`);
+        if (details) {
+            details.open = true;
+        }
+    });
+    if (focusedCall) {
+        live.querySelector(`[data-call="${focusedCall}"] ${focusedTag}`)?.focus({ preventScroll: true });
+    }
+}
+
+// De tellers in de sidebar komen uit header.php; hier alleen de cijfers bijwerken.
+function setCount(label, count, className, title) {
+    const link = [...document.querySelectorAll('.sidebar-nav a')].find((item) => item.textContent.trim().startsWith(label));
+    let badge = link?.querySelector('.sidebar-count');
+    if (!link || count === 0) {
+        badge?.remove();
+        return;
+    }
+    if (!badge) {
+        badge = document.createElement('span');
+        badge.className = className;
+        link.append(badge);
+    }
+    badge.textContent = count;
+    badge.title = `${count} ${title}`;
+}
+
+function updateSidebar({ waiting: waitingCount, running, available }) {
+    setCount('Oproepen', waitingCount, 'sidebar-count sidebar-count-red', 'wachten op een pechverhelper');
+    setCount('Pechverhelpers', available, 'sidebar-count', 'beschikbaar');
+    document.querySelector('.sidebar-live strong').textContent = `${plural(waitingCount + running, 'oproep', 'oproepen')} actief`;
+    document.querySelector('.sidebar-live span').textContent = `${plural(available, 'pechverhelper', 'pechverhelpers')} beschikbaar`;
+}
+
+function showError(message) {
+    pill.textContent = 'Niet live';
+    pill.classList.add('is-offline');
+    errorBox.textContent = message;
+    errorBox.hidden = false;
+}
+
+async function refresh() {
+    let again = true;
+    try {
+        const response = await fetch(live.dataset.url, { signal: AbortSignal.timeout(INTERVAL) });
+        const result = await response.json();
+        if (response.status === 403) {
+            // Sessie verlopen: blijven proberen heeft geen zin.
+            again = false;
+            showError(result.message);
+        } else if (result.status !== 'success') {
+            throw new Error(result.message);
+        } else {
+            render(result.html);
+            updateSidebar(result);
+            timeText.textContent = result.time;
+            if (result.waiting > waiting) {
+                statusText.textContent = `Nieuwe oproep: ${plural(result.waiting, 'oproep wacht', 'oproepen wachten')}.`;
+            }
+            waiting = result.waiting;
+            pill.textContent = 'Live · ververst elke 10 s';
+            pill.classList.remove('is-offline');
+            errorBox.hidden = true;
+        }
+    } catch (error) {
+        showError(`Verversen is mislukt, laatste stand van ${timeText.textContent}. We proberen het opnieuw.`);
+    }
+    // Pas na het antwoord opnieuw plannen, zodat trage antwoorden zich niet opstapelen.
+    if (again) {
+        setTimeout(refresh, INTERVAL);
+    }
+}
+
+setTimeout(refresh, INTERVAL);
