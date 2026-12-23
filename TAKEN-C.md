@@ -16,7 +16,7 @@ Status: `open`, `bezig`, `klaar`.
 | T2 | 0.6 ([#25](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/25)) | Header/nav per rol: sidebar voor admin, topbar voor klant/pechverhelper | algemeen D2.x | zo 20/12 23.26 | klaar |
 | T3 | 1.7 ([#34](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/34)) | Klantenlijst + zoeken (AJAX) | D3.1 `37-1545` | ma 21/12 17.41 | klaar |
 | T4 | 2.3 ([#36](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/36)) | Live oproepen (AJAX, ververst elke 10 s) | D2.2 `35-1340` | wo 23/12 16.08 | klaar |
-| T5 | 2.4 | Pechverhelper uitsturen (AJAX, zijpaneel) | D2.3 `35-1598` | wo 23/12 22.37 | open |
+| T5 | 2.4 ([#38](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/38)) | Pechverhelper uitsturen (AJAX, zijpaneel) | D2.3 `35-1598` | wo 23/12 22.37 | klaar |
 | T6 | 3.3 | Alle oproepen + filters, zoeken, paginering | D2.4 `35-1949` | za 26/12 19.52 | open |
 | T7 | 3.2 | Dashboard winstgevendheid | D2.1 `34-1410` | zo 27/12 16.33 | open |
 | T8 | 4.2 | Responsive admin-schermen (375 px en 1440 px) | alle | zo 27/12 23.11 | open |
@@ -81,3 +81,16 @@ Issue [#36](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/
 | `css/admin.css`: kleur van badges in lijsten hersteld | 23/12 16.13 | "Onderweg" was onleesbaar (grijs op donkerblauw) | klaar |
 | Testen: php -l, live verversen, server uit en weer aan, lege toestand, verlopen sessie, rolcheck, methodes, 375/1024/1440 px, console | 23/12 16.13 | zie PR | klaar |
 | Niet gemaakt: knop "Pechverhelper uitsturen" (T5), zoekveld (T6), "Oproep manueel invoeren" en ETA | 23/12 16.13 | manueel invoeren valt buiten 2.3; ETA staat niet in de database | – |
+
+## T5 – 2.4 Pechverhelper uitsturen (AJAX, zijpaneel)
+
+Issue [#38](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/38), PR [#39](https://github.com/OnoGielenballs/back-end-develpoment-group/pull/39), branch `feat/38-pechverhelper-uitsturen`.
+
+| Stap | Datum/tijd | Resultaat | Status |
+|---|---|---|---|
+| Issue + branch, issue op het projectbord, Figma D2.3 bekeken | 23/12 22.42 | issue #38 | klaar |
+| `classes/CallAdmin.php`: oproep zoeken, beschikbare pechverhelpers, uitsturen | 23/12 22.42 | voorwaarden in de UPDATE zelf, zodat een oproep maar één keer uitgestuurd kan worden | klaar |
+| `ajax/assign-panel.php` (GET) + `ajax/assign-helper.php` (POST, CSRF) + `includes/uitsturen-paneel.php` | 23/12 22.42 | JSON, enkel voor admin | klaar |
+| Zijpaneel op `admin/oproepen.php`, `js/oproepen.js`, `css/oproepen.css` | 23/12 22.42 | minst bezette pechverhelper eerst; na het uitsturen ververst het live scherm meteen | klaar |
+| Testen: php -l, uitsturen, sluiten, gewijzigde situatie, gelijktijdig uitsturen, niemand beschikbaar, geen verbinding, rolcheck, methodes, CSRF, 375/1024/1440 px, console | 23/12 22.44 | fout bij snel sluiten en heropenen gevonden en hersteld; zie PR | klaar |
+| Niet gemaakt: afstand en ETA uit Figma ("Dichtstbij eerst") | 23/12 22.44 | staan niet in de database; stad en aantal oproepen getoond | – |
