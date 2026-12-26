@@ -97,7 +97,7 @@ Issue [#38](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/
 
 ## T6 – 3.3 Alle oproepen + filters
 
-Issue [#40](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/40), branch `feat/40-alle-oproepen`.
+Issue [#40](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/40), PR [#41](https://github.com/OnoGielenballs/back-end-develpoment-group/pull/41), branch `feat/40-alle-oproepen`.
 
 | Stap | Datum/tijd | Resultaat | Status |
 |---|---|---|---|
