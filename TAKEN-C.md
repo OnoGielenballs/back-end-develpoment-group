@@ -17,7 +17,7 @@ Status: `open`, `bezig`, `klaar`.
 | T3 | 1.7 ([#34](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/34)) | Klantenlijst + zoeken (AJAX) | D3.1 `37-1545` | ma 21/12 17.41 | klaar |
 | T4 | 2.3 ([#36](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/36)) | Live oproepen (AJAX, ververst elke 10 s) | D2.2 `35-1340` | wo 23/12 16.08 | klaar |
 | T5 | 2.4 ([#38](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/38)) | Pechverhelper uitsturen (AJAX, zijpaneel) | D2.3 `35-1598` | wo 23/12 22.37 | klaar |
-| T6 | 3.3 | Alle oproepen + filters, zoeken, paginering | D2.4 `35-1949` | za 26/12 19.52 | open |
+| T6 | 3.3 ([#40](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/40)) | Alle oproepen + filters, zoeken, paginering | D2.4 `35-1949` | za 26/12 19.52 | klaar |
 | T7 | 3.2 | Dashboard winstgevendheid | D2.1 `34-1410` | zo 27/12 16.33 | open |
 | T8 | 4.2 | Responsive admin-schermen (375 px en 1440 px) | alle | zo 27/12 23.11 | open |
 | T9 | 4.4 | Financiën (extra) | D5.1 `39-1807` | di 29/12 21.04 | open |
@@ -94,3 +94,15 @@ Issue [#38](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/
 | Zijpaneel op `admin/oproepen.php`, `js/oproepen.js`, `css/oproepen.css` | 23/12 22.42 | minst bezette pechverhelper eerst; na het uitsturen ververst het live scherm meteen | klaar |
 | Testen: php -l, uitsturen, sluiten, gewijzigde situatie, gelijktijdig uitsturen, niemand beschikbaar, geen verbinding, rolcheck, methodes, CSRF, 375/1024/1440 px, console | 23/12 22.44 | fout bij snel sluiten en heropenen gevonden en hersteld; zie PR | klaar |
 | Niet gemaakt: afstand en ETA uit Figma ("Dichtstbij eerst") | 23/12 22.44 | staan niet in de database; stad en aantal oproepen getoond | – |
+
+## T6 – 3.3 Alle oproepen + filters
+
+Issue [#40](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/40), branch `feat/40-alle-oproepen`.
+
+| Stap | Datum/tijd | Resultaat | Status |
+|---|---|---|---|
+| Issue + branch, issue op het projectbord, Figma D2.4 bekeken | 26/12 19.53 | issue #40 | klaar |
+| `classes/CallAdmin.php`: zoeken, tellers per filter, maanden, 20 per pagina | 26/12 19.55 | alleen SELECT; de query van het live scherm wordt gedeeld (`BASE_SQL`) | klaar |
+| `admin/alle-oproepen.php` + `css/alle-oproepen.css`, knop "Alle oproepen" op `admin/oproepen.php` | 26/12 19.55 | gewoon GET-formulier, werkt zonder JavaScript | klaar |
+| Testen: php -l, filters, maandgrenzen, zoeken, paginering, foute invoer, rolcheck, live scherm en uitsturen opnieuw, lege database, 375/1024/1440 px, console | 26/12 19.57 | met 4000 oproepen duurde de pagina 7 s; hersteld naar minder dan 0,1 s; zie PR | klaar |
+| Niet gemaakt: "Exporteer CSV" | 26/12 19.57 | valt buiten 3.3; de knop "Filters" uit Figma is hier "Filteren" | – |

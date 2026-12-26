@@ -23,6 +23,9 @@ include __DIR__ . '/../includes/header.php';
         <h1>Oproepen <span class="live-pill" id="live-pill">Live · ververst elke 10 s</span></h1>
         <p><?= e($today) ?> · <span id="live-time"><?= date('H:i', $now) ?></span></p>
     </div>
+    <div class="admin-actions">
+        <a class="btn btn-secondary btn-sm" href="alle-oproepen.php">Alle oproepen</a>
+    </div>
 </div>
 
 <div id="assign-done" class="alert alert-success" role="status" tabindex="-1" hidden></div>

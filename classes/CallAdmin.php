@@ -1,12 +1,47 @@
 <?php
 
 /**
- * Live oproepen en pechverhelpers uitsturen voor de admin (Figma D2.2 en D2.3, persoon C).
+ * Oproepen voor de admin (persoon C): live scherm (Figma D2.2), pechverhelper uitsturen (D2.3) en overzicht (D2.4).
  */
 class CallAdmin
 {
     /** Foutmelding als een oproep niet (meer) op een pechverhelper wacht. */
     public const NOT_WAITING = 'Deze oproep wacht niet meer op een pechverhelper.';
+
+    /** Filterpillen van het overzicht: code => [label, statussen]. 'actief' telt de wachtende oproepen mee. */
+    public const FILTERS = [
+        'alle'        => ['Alle', [...Call::OPEN_STATUSES, 'afgesloten', 'geannuleerd']],
+        'actief'      => ['Actief', Call::OPEN_STATUSES],
+        'wacht'       => ['Wacht', ['nieuw']],
+        'afgerond'    => ['Afgerond', ['afgesloten']],
+        'geannuleerd' => ['Geannuleerd', ['geannuleerd']],
+    ];
+
+    public const PER_PAGE = 20;
+
+    /**
+     * Een oproep met klant, voertuig en pechverhelper.
+     * call_number is de hoeveelste oproep het is in het abonnementsjaar waarin hij gemeld werd;
+     * geannuleerde tellen niet mee (zelfde regel als Call::countForCustomerBetween).
+     */
+    private const BASE_SQL = "
+        SELECT c.*, NOW() AS now, TIMESTAMPDIFF(MINUTE, c.created_at, NOW()) AS wait_minutes,
+               k.firstname, k.lastname, k.phone,
+               v.brand, v.model, v.plate, v.year, v.fuel,
+               d.firstname AS driver_firstname, d.lastname AS driver_lastname,
+               (SELECT COUNT(*) FROM calls c2
+                WHERE c2.customer_id = c.customer_id AND c2.status <> 'geannuleerd' AND c2.id <= c.id
+                  AND DATE(c2.created_at) BETWEEN s.start_date AND s.end_date) AS call_number
+        FROM calls c
+        JOIN users k ON k.id = c.customer_id
+        JOIN vehicles v ON v.id = c.vehicle_id
+        LEFT JOIN users d ON d.id = c.driver_id
+        LEFT JOIN subscriptions s ON s.id = (
+            SELECT s2.id FROM subscriptions s2
+            WHERE s2.user_id = c.customer_id AND DATE(c.created_at) BETWEEN s2.start_date AND s2.end_date
+            ORDER BY (s2.status = 'actief') DESC, s2.id DESC
+            LIMIT 1
+        )";
 
     /**
      * Alles voor het live scherm:
@@ -119,33 +154,144 @@ class CallAdmin
     }
 
     /**
-     * Alle open oproepen, oudste eerst.
-     * call_number is de hoeveelste oproep het is in het abonnementsjaar waarin hij gemeld werd;
-     * geannuleerde tellen niet mee (zelfde regel als Call::countForCustomerBetween).
+     * Eén pagina van alle oproepen, nieuwste eerst, met de tellers voor de filterpillen.
+     * De tellers volgen de zoekterm en de maand ('2026-12').
+     * Een onbekend filter wordt 'alle', een maand zonder oproepen wordt genegeerd, een te hoge pagina wordt de laatste.
      */
+    public static function search(string $query, string $filter, string $month, int $page): array
+    {
+        $conn = Db::getConnection();
+        $query = mb_substr(trim($query), 0, 100);
+        $filter = array_key_exists($filter, self::FILTERS) ? $filter : 'alle';
+        $months = self::months();
+        $month = in_array($month, $months, true) ? $month : '';
+
+        [$where, $params] = self::searchConditions($query);
+        if ($month !== '') {
+            $where .= ' AND c.created_at >= :month_start AND c.created_at < :month_end + INTERVAL 1 MONTH';
+            $params += [':month_start' => "$month-01", ':month_end' => "$month-01"];
+        }
+
+        $from = 'FROM calls c
+                 JOIN users k ON k.id = c.customer_id
+                 JOIN vehicles v ON v.id = c.vehicle_id
+                 LEFT JOIN users d ON d.id = c.driver_id';
+
+        $statement = $conn->prepare("SELECT c.status, COUNT(*) $from WHERE 1 = 1 $where GROUP BY c.status");
+        $statement->execute($params);
+        $perStatus = $statement->fetchAll(PDO::FETCH_KEY_PAIR);
+        $counts = [];
+        foreach (self::FILTERS as $code => [, $statuses]) {
+            $counts[$code] = array_sum(array_intersect_key($perStatus, array_flip($statuses)));
+        }
+
+        $total = $counts[$filter];
+        $pages = max(1, (int) ceil($total / self::PER_PAGE));
+        $page = min(max(1, $page), $pages);
+        $offset = ($page - 1) * self::PER_PAGE;
+
+        $names = [];
+        foreach (self::FILTERS[$filter][1] as $i => $status) {
+            $names[] = ":status$i";
+            $params[":status$i"] = $status;
+        }
+        // Eerst enkel de id's van deze pagina: call_number voor alle oproepen berekenen is veel te traag.
+        $statement = $conn->prepare(
+            "SELECT c.id $from WHERE c.status IN (" . implode(', ', $names) . ") $where
+             ORDER BY c.created_at DESC, c.id DESC LIMIT " . self::PER_PAGE . " OFFSET $offset"
+        );
+        $statement->execute($params);
+        $ids = $statement->fetchAll(PDO::FETCH_COLUMN);
+
+        $calls = [];
+        if ($ids !== []) {
+            $placeholders = implode(',', array_fill(0, count($ids), '?'));
+            $statement = $conn->prepare(
+                self::BASE_SQL . " WHERE c.id IN ($placeholders) ORDER BY c.created_at DESC, c.id DESC"
+            );
+            $statement->execute($ids);
+            $calls = $statement->fetchAll();
+        }
+
+        return [
+            'query'  => $query,
+            'filter' => $filter,
+            'month'  => $month,
+            'months' => $months,
+            'counts' => $counts,
+            'total'  => $total,
+            'page'   => $page,
+            'pages'  => $pages,
+            'offset' => $offset,
+            'calls'  => $calls,
+        ];
+    }
+
+    /** Huidig jaar en het aantal oproepen van dat jaar dat afgerond is, voor onder de titel. */
+    public static function closedThisYear(): array
+    {
+        $statement = Db::getConnection()->prepare(
+            "SELECT YEAR(CURDATE()) AS year,
+                    (SELECT COUNT(*) FROM calls
+                     WHERE status = 'afgesloten' AND YEAR(created_at) = YEAR(CURDATE())) AS closed"
+        );
+        $statement->execute();
+        return $statement->fetch();
+    }
+
+    /** Maanden waarin er oproepen waren, nieuwste eerst, bv. ['2026-12', '2026-11']. */
+    private static function months(): array
+    {
+        $statement = Db::getConnection()->prepare(
+            "SELECT DISTINCT DATE_FORMAT(created_at, '%Y-%m') AS month FROM calls ORDER BY month DESC"
+        );
+        $statement->execute();
+        return $statement->fetchAll(PDO::FETCH_COLUMN);
+    }
+
+    /** Elk woord moet ergens voorkomen: klant, pechverhelper, locatie, nummerplaat, oproep- of klantnummer. */
+    private static function searchConditions(string $query): array
+    {
+        $where = '';
+        $params = [];
+        foreach (preg_split('/\s+/u', $query, -1, PREG_SPLIT_NO_EMPTY) ?: [] as $i => $word) {
+            // % en _ zijn jokers in LIKE: letterlijk zoeken.
+            $like = '%' . addcslashes($word, '\\%_') . '%';
+            $or = [];
+            foreach (['k.firstname', 'k.lastname', 'd.firstname', 'd.lastname', 'c.location'] as $j => $column) {
+                $or[] = "$column LIKE :text{$i}_$j";
+                $params[":text{$i}_$j"] = $like;
+            }
+
+            // Nummerplaat met of zonder streepjes: 1-ABC-123 of 1abc123.
+            $plate = str_replace('-', '', $word);
+            if ($plate !== '') {
+                $or[] = "REPLACE(v.plate, '-', '') LIKE :plate$i";
+                $params[":plate$i"] = '%' . addcslashes($plate, '\\%_') . '%';
+            }
+            // Oproepnummer: #2026-0386, 2026-0386, #386 of 386.
+            if (preg_match('/^#?(?:(\d{4})-)?(\d{1,9})$/', $word, $match)) {
+                $or[] = "(c.id = :call$i" . ($match[1] !== '' ? " AND YEAR(c.created_at) = :year$i" : '') . ')';
+                $params[":call$i"] = (int) $match[2];
+                if ($match[1] !== '') {
+                    $params[":year$i"] = (int) $match[1];
+                }
+            }
+            if (preg_match('/^pp-?(\d{1,9})$/i', $word, $match)) {
+                $or[] = "k.id = :customer$i";
+                $params[":customer$i"] = (int) $match[1];
+            }
+            $where .= ' AND (' . implode(' OR ', $or) . ')';
+        }
+        return [$where, $params];
+    }
+
+    /** Alle open oproepen, oudste eerst. */
     private static function openCalls(): array
     {
         $placeholders = implode(',', array_fill(0, count(Call::OPEN_STATUSES), '?'));
         $statement = Db::getConnection()->prepare(
-            "SELECT c.*, NOW() AS now, TIMESTAMPDIFF(MINUTE, c.created_at, NOW()) AS wait_minutes,
-                    k.firstname, k.lastname, k.phone,
-                    v.brand, v.model, v.plate, v.year, v.fuel,
-                    d.firstname AS driver_firstname, d.lastname AS driver_lastname,
-                    (SELECT COUNT(*) FROM calls c2
-                     WHERE c2.customer_id = c.customer_id AND c2.status <> 'geannuleerd' AND c2.id <= c.id
-                       AND DATE(c2.created_at) BETWEEN s.start_date AND s.end_date) AS call_number
-             FROM calls c
-             JOIN users k ON k.id = c.customer_id
-             JOIN vehicles v ON v.id = c.vehicle_id
-             LEFT JOIN users d ON d.id = c.driver_id
-             LEFT JOIN subscriptions s ON s.id = (
-                 SELECT s2.id FROM subscriptions s2
-                 WHERE s2.user_id = c.customer_id AND DATE(c.created_at) BETWEEN s2.start_date AND s2.end_date
-                 ORDER BY (s2.status = 'actief') DESC, s2.id DESC
-                 LIMIT 1
-             )
-             WHERE c.status IN ($placeholders)
-             ORDER BY c.created_at, c.id"
+            self::BASE_SQL . " WHERE c.status IN ($placeholders) ORDER BY c.created_at, c.id"
         );
         $statement->execute(Call::OPEN_STATUSES);
         return $statement->fetchAll();
