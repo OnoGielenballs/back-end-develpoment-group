@@ -139,6 +139,29 @@ class CallAdmin
         return sprintf('#%s-%04d', substr($call['created_at'], 0, 4), $call['id']);
     }
 
+    /** Kost voor de klant als [css-klasse, tekst], bv. ['cost-free', '2/3 · € 0'] of ['cost-extra', 'Oproep 4 · € 80']. */
+    public static function customerCost(array $call): array
+    {
+        if ($call['status'] === 'geannuleerd') {
+            return ['cost-none', 'Telt niet'];
+        }
+        $nr = (int) $call['call_number'];
+        if ($call['is_extra']) {
+            return ['cost-extra', ($nr > 0 ? "Oproep $nr" : 'Extra') . ' · € ' . number_format(Call::EXTRA_PRICE, 0, ',', '.')];
+        }
+        return ['cost-free', ($nr > 0 ? $nr . '/' . Subscription::INCLUDED_CALLS . ' · ' : '') . '€ 0'];
+    }
+
+    /** Badge zoals in Figma als [css-klasse, tekst]: 'Wacht' en 'Afgerond' in plaats van de statusnaam uit de database. */
+    public static function statusBadge(string $status): array
+    {
+        return match ($status) {
+            'nieuw'      => ['wacht', 'Wacht'],
+            'afgesloten' => ['afgerond', 'Afgerond'],
+            default      => [$status, Call::statusLabel($status)],
+        };
+    }
+
     /** Minuten als tekst, bv. "4 min" of "1 u 05". */
     public static function duration(int $minutes): string
     {

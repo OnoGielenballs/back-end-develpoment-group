@@ -18,7 +18,7 @@ Status: `open`, `bezig`, `klaar`.
 | T4 | 2.3 ([#36](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/36)) | Live oproepen (AJAX, ververst elke 10 s) | D2.2 `35-1340` | wo 23/12 16.08 | klaar |
 | T5 | 2.4 ([#38](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/38)) | Pechverhelper uitsturen (AJAX, zijpaneel) | D2.3 `35-1598` | wo 23/12 22.37 | klaar |
 | T6 | 3.3 ([#40](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/40)) | Alle oproepen + filters, zoeken, paginering | D2.4 `35-1949` | za 26/12 19.52 | klaar |
-| T7 | 3.2 | Dashboard winstgevendheid | D2.1 `34-1410` | zo 27/12 16.33 | open |
+| T7 | 3.2 ([#42](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/42)) | Dashboard winstgevendheid | D2.1 `34-1410` | zo 27/12 16.33 | klaar |
 | T8 | 4.2 | Responsive admin-schermen (375 px en 1440 px) | alle | zo 27/12 23.11 | open |
 | T9 | 4.4 | Financiën (extra) | D5.1 `39-1807` | di 29/12 21.04 | open |
 | – | – | Reserve: alles afwerken + eindverslag | – | wo 30/12 17.26 | open |
@@ -106,3 +106,17 @@ Issue [#40](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/
 | `admin/alle-oproepen.php` + `css/alle-oproepen.css`, knop "Alle oproepen" op `admin/oproepen.php` | 26/12 19.55 | gewoon GET-formulier, werkt zonder JavaScript | klaar |
 | Testen: php -l, filters, maandgrenzen, zoeken, paginering, foute invoer, rolcheck, live scherm en uitsturen opnieuw, lege database, 375/1024/1440 px, console | 26/12 19.57 | met 4000 oproepen duurde de pagina 7 s; hersteld naar minder dan 0,1 s; zie PR | klaar |
 | Niet gemaakt: "Exporteer CSV" | 26/12 19.57 | valt buiten 3.3; de knop "Filters" uit Figma is hier "Filteren" | – |
+
+## T7 – 3.2 Dashboard winstgevendheid
+
+Issue [#42](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/42), PR [#43](https://github.com/OnoGielenballs/back-end-develpoment-group/pull/43), branch `feat/42-dashboard-winstgevendheid`.
+
+| Stap | Datum/tijd | Resultaat | Status |
+|---|---|---|---|
+| Issue + branch, issue op het projectbord, Figma D2.1 bekeken | 27/12 16.35 | issue #42 | klaar |
+| `classes/ProfitStats.php`: omzet, kosten en winst per maand en per jaar | 27/12 16.38 | eigen klasse, alleen SELECT; omzet uit `invoices` excl. btw, € 100 kost per afgesloten oproep | klaar |
+| `admin/index.php` + `css/dashboard.css`: tegels, grafiek, winstgevendheid, break-even, live oproepen, jaarkiezer | 27/12 16.38 | grafiek in HTML/CSS, met de cijfers ook als tabel | klaar |
+| `classes/CallAdmin.php`: kost klant en statusbadge gedeeld met `admin/alle-oproepen.php` | 27/12 16.38 | code ongewijzigd verplaatst | klaar |
+| Testen: php -l, bedragen, jaargrens, verlies, jaar zonder omzet, foute jaren, rolcheck, 375/1024/1440 px, console | 27/12 16.38 | zie PR | klaar |
+| Aandachtspunt: een abonnement activeren maakt geen factuur aan | 27/12 16.38 | die omzet telt niet mee; het dashboard meldt hoeveel abonnementen geen factuur hebben | te bespreken met B |
+| Niet gemaakt: groei t.o.v. vorig jaar, bel-icoon en knop "Rapport" | 27/12 16.38 | oude abonnementsstatussen worden niet bijgehouden; de rest valt buiten 3.2 | – |

@@ -1,0 +1,69 @@
+/* Dashboard winstgevendheid (Figma D2.1), bovenop admin.css */
+
+.dash-year { display: flex; align-items: center; gap: 8px; }
+.dash-year select { height: 40px; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--white); font: inherit; font-size: 13px; font-weight: 700; color: var(--ink); }
+.dash-year select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(19, 48, 110, .15); }
+
+.dash-grid { margin-bottom: 18px; }
+.dash-grid .panel { height: 100%; }
+.dash-sub { margin: -10px 0 0; font-size: 12px; color: var(--muted); }
+
+/* ---------- grafiek ---------- */
+.chart { --revenue: var(--blue); --costs: #6F8FD0; --warning: var(--orange); }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; font-weight: 600; }
+.chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chart-legend i { width: 10px; height: 10px; border-radius: 3px; }
+.key-revenue, .bar-revenue { background: var(--revenue); }
+.key-costs, .bar-costs { background: var(--costs); }
+.key-warning, .bar-costs.is-warning { background: var(--warning); }
+
+.chart-plot { position: relative; display: flex; height: 220px; margin: 22px 0 0 52px; border-bottom: 1px solid var(--border); }
+.chart-line { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); }
+.chart-line span { position: absolute; right: 100%; top: -9px; margin-right: 8px; font-size: 11px; color: var(--muted); white-space: nowrap; }
+.chart-month { position: relative; flex: 1; min-width: 0; display: flex; align-items: flex-end; justify-content: center; gap: 2px; border-radius: 8px 8px 0 0; }
+.chart-month:hover, .chart-month:focus { background: rgba(19, 48, 110, .06); outline: none; }
+.chart-month:focus-visible { box-shadow: inset 0 0 0 2px var(--blue); }
+.bar { width: 30%; max-width: 14px; border-radius: 4px 4px 0 0; }
+.chart-name { position: absolute; top: 100%; margin-top: 6px; font-size: 11px; color: var(--muted); }
+
+.chart-tip { position: absolute; z-index: 2; bottom: calc(100% - 40px); left: 50%; display: none; transform: translateX(-50%); padding: 8px 12px; border-radius: 10px; background: var(--ink); color: var(--white); font-size: 12px; line-height: 1.6; white-space: nowrap; pointer-events: none; }
+.chart-month:hover .chart-tip, .chart-month:focus .chart-tip { display: block; }
+.chart-month:nth-last-child(-n+2) .chart-tip { left: auto; right: 0; transform: none; }
+.chart-month.is-start .chart-tip { left: 0; right: auto; transform: none; }
+.chart-tip strong { display: block; }
+
+.chart .alert { margin: 40px 0 0; font-size: 13px; font-weight: 600; }
+.chart-data { margin-top: 40px; font-size: 13px; }
+.chart .alert + .chart-data { margin-top: 12px; }
+.chart-data summary { width: fit-content; font-weight: 700; color: var(--blue); cursor: pointer; }
+.chart-data .table-wrap { margin-top: 10px; }
+.chart-data .table th, .chart-data .table td { padding: 8px 12px; }
+.chart-data .table th.num { text-align: right; }
+
+/* ---------- winstgevendheid ---------- */
+.profit { margin: 0; }
+.profit > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.profit dt { font-size: 13px; font-weight: 700; }
+.profit dt span { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+.profit dd { margin: 0; font-size: 14px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.profit .profit-total { border-top: 2px solid var(--blue); border-bottom: 0; }
+.profit-total dd { font-size: 19px; font-weight: 800; color: var(--blue); }
+.profit dd.is-plus { color: var(--green); }
+.profit dd.is-min { color: var(--red); }
+.break-even { margin: 6px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--blue-soft); font-size: 13px; }
+.break-even strong { display: block; font-size: 11px; letter-spacing: .06em; color: var(--blue); }
+.profit-note { margin: 10px 0 0; font-size: 12px; color: #9A3412; }
+
+/* ---------- live oproepen ---------- */
+.dash-live .panel-head { margin: 0; padding: 16px 20px; }
+.dash-live h2 { display: flex; align-items: center; gap: 10px; }
+.dash-live .table { border-top: 1px solid var(--line); }
+.dash-live td { white-space: nowrap; }
+.dash-live td.dash-location { min-width: 180px; white-space: normal; overflow-wrap: anywhere; }
+.dash-live td a { color: var(--ink); text-decoration: none; }
+.dash-live td a:hover { color: var(--blue); text-decoration: underline; }
+
+@media (max-width: 480px) {
+    .chart-plot { margin-left: 44px; }
+    .chart-name { font-size: 9px; }
+}
