@@ -35,21 +35,6 @@ $dateLabel = function (string $date, string $now) use ($months): string {
     return substr($date, 0, 4) === substr($now, 0, 4) ? $label : $label . ' ' . date('Y', $time);
 };
 
-// Kost voor de klant: [css-klasse, tekst].
-$cost = function (array $call): array {
-    if ($call['status'] === 'geannuleerd') {
-        return ['cost-none', 'Telt niet'];
-    }
-    $nr = (int) $call['call_number'];
-    if ($call['is_extra']) {
-        return ['cost-extra', ($nr > 0 ? "Oproep $nr" : 'Extra') . ' · € ' . number_format(Call::EXTRA_PRICE, 0, ',', '.')];
-    }
-    return ['cost-free', ($nr > 0 ? $nr . '/' . Subscription::INCLUDED_CALLS . ' · ' : '') . '€ 0'];
-};
-
-// Badge zoals in Figma: 'Wacht' en 'Afgerond' in plaats van de statusnaam uit de database.
-$badges = ['nieuw' => ['wacht', 'Wacht'], 'afgesloten' => ['afgerond', 'Afgerond']];
-
 // Paginanummers: eerste, laatste en die rond de huidige.
 $pageNumbers = array_filter(
     range(1, $result['pages']),
@@ -107,8 +92,8 @@ include __DIR__ . '/../includes/header.php';
                 <tr><td class="table-empty" colspan="7">Geen oproepen gevonden.</td></tr>
             <?php endif; ?>
             <?php foreach ($result['calls'] as $call):
-                [$badge, $status] = $badges[$call['status']] ?? [$call['status'], Call::statusLabel($call['status'])];
-                [$costClass, $costText] = $cost($call);
+                [$badge, $status] = CallAdmin::statusBadge($call['status']);
+                [$costClass, $costText] = CallAdmin::customerCost($call);
             ?>
                 <tr>
                     <td class="cell-strong"><?= e(CallAdmin::number($call)) ?></td>
