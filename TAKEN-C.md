@@ -109,7 +109,7 @@ Issue [#40](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/
 
 ## T7 – 3.2 Dashboard winstgevendheid
 
-Issue [#42](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/42), branch `feat/42-dashboard-winstgevendheid`.
+Issue [#42](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/42), PR [#43](https://github.com/OnoGielenballs/back-end-develpoment-group/pull/43), branch `feat/42-dashboard-winstgevendheid`.
 
 | Stap | Datum/tijd | Resultaat | Status |
 |---|---|---|---|
