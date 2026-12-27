@@ -19,7 +19,7 @@ Status: `open`, `bezig`, `klaar`.
 | T5 | 2.4 ([#38](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/38)) | Pechverhelper uitsturen (AJAX, zijpaneel) | D2.3 `35-1598` | wo 23/12 22.37 | klaar |
 | T6 | 3.3 ([#40](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/40)) | Alle oproepen + filters, zoeken, paginering | D2.4 `35-1949` | za 26/12 19.52 | klaar |
 | T7 | 3.2 ([#42](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/42)) | Dashboard winstgevendheid | D2.1 `34-1410` | zo 27/12 16.33 | klaar |
-| T8 | 4.2 | Responsive admin-schermen (375 px en 1440 px) | alle | zo 27/12 23.11 | open |
+| T8 | 4.2 ([#44](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/44)) | Responsive admin-schermen (375 px en 1440 px) | alle | zo 27/12 23.11 | klaar |
 | T9 | 4.4 | Financiën (extra) | D5.1 `39-1807` | di 29/12 21.04 | open |
 | – | – | Reserve: alles afwerken + eindverslag | – | wo 30/12 17.26 | open |
 
@@ -120,3 +120,15 @@ Issue [#42](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/
 | Testen: php -l, bedragen, jaargrens, verlies, jaar zonder omzet, foute jaren, rolcheck, 375/1024/1440 px, console | 27/12 16.38 | zie PR | klaar |
 | Aandachtspunt: een abonnement activeren maakt geen factuur aan | 27/12 16.38 | die omzet telt niet mee; het dashboard meldt hoeveel abonnementen geen factuur hebben | te bespreken met B |
 | Niet gemaakt: groei t.o.v. vorig jaar, bel-icoon en knop "Rapport" | 27/12 16.38 | oude abonnementsstatussen worden niet bijgehouden; de rest valt buiten 3.2 | – |
+
+## T8 – 4.2 Responsive admin-schermen
+
+Issue [#44](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/44), PR [#45](https://github.com/OnoGielenballs/back-end-develpoment-group/pull/45), branch `feat/44-responsive-admin`.
+
+| Stap | Datum/tijd | Resultaat | Status |
+|---|---|---|---|
+| Issue + branch, issue op het projectbord | 27/12 23.13 | issue #44 | klaar |
+| `css/admin.css`: sidebar wordt tot 800 px een bovenbalk, tegels per twee, grotere knoppen en velden | 27/12 23.16 | alleen CSS: `includes/header.php` is niet aangepast; het blok "LIVE" is op gsm verborgen, de tellers staan bij de links | klaar |
+| Tabellen als kaarten tot 640 px (`table-cards` + `data-label`): dashboard, alle oproepen, klanten | 27/12 23.16 | tussen 640 en 800 px schuift de tabel in haar eigen kader | klaar |
+| Testen: 320 tot 1440 px, zoeken, filteren, verversen, uitsturen, rolcheck, console | 27/12 23.16 | te brede klantpagina en afgesneden e-mailadressen gevonden en hersteld; desktop ongewijzigd; zie PR | klaar |
+| Niet getest: een echte gsm | 27/12 23.16 | alleen gsm-formaat in de browser | – |

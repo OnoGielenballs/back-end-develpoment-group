@@ -83,7 +83,7 @@ include __DIR__ . '/../includes/header.php';
 </div>
 
 <div class="table-wrap">
-    <table class="table call-table">
+    <table class="table table-cards call-table">
         <thead>
             <tr><th>Oproep</th><th>Klant</th><th>Probleem &amp; locatie</th><th>Pechverhelper</th><th>Status</th><th>Kost klant</th><th>Datum</th></tr>
         </thead>
@@ -96,13 +96,13 @@ include __DIR__ . '/../includes/header.php';
                 [$costClass, $costText] = CallAdmin::customerCost($call);
             ?>
                 <tr>
-                    <td class="cell-strong"><?= e(CallAdmin::number($call)) ?></td>
-                    <td><a href="klant.php?id=<?= (int) $call['customer_id'] ?>"><?= e($call['firstname'] . ' ' . $call['lastname']) ?></a></td>
-                    <td class="cell-two call-problem"><strong><?= e(Call::problemLabel($call['problem_type'])) ?></strong><span><?= e($call['location']) ?></span></td>
-                    <td><?= $call['driver_id'] ? e($call['driver_firstname'] . ' ' . $call['driver_lastname']) : '—' ?></td>
-                    <td><span class="badge badge-<?= e($badge) ?>"><?= e($status) ?></span></td>
-                    <td class="cost <?= $costClass ?>"><?= e($costText) ?></td>
-                    <td class="call-date"><?= e($dateLabel($call['created_at'], $call['now'])) ?></td>
+                    <td class="cell-strong" data-label="Oproep"><?= e(CallAdmin::number($call)) ?></td>
+                    <td data-label="Klant"><a href="klant.php?id=<?= (int) $call['customer_id'] ?>"><?= e($call['firstname'] . ' ' . $call['lastname']) ?></a></td>
+                    <td class="cell-two cell-wide call-problem" data-label="Probleem &amp; locatie"><strong><?= e(Call::problemLabel($call['problem_type'])) ?></strong><span><?= e($call['location']) ?></span></td>
+                    <td data-label="Pechverhelper"><?= $call['driver_id'] ? e($call['driver_firstname'] . ' ' . $call['driver_lastname']) : '—' ?></td>
+                    <td data-label="Status"><span class="badge badge-<?= e($badge) ?>"><?= e($status) ?></span></td>
+                    <td class="cost <?= $costClass ?>" data-label="Kost klant"><?= e($costText) ?></td>
+                    <td class="call-date" data-label="Datum"><?= e($dateLabel($call['created_at'], $call['now'])) ?></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>

@@ -191,7 +191,7 @@ include __DIR__ . '/../includes/header.php';
         <h2>Live oproepen <span class="badge badge-toegewezen"><?= count($openCalls) ?> actief</span></h2>
         <a href="oproepen.php">Alle live oproepen →</a>
     </div>
-    <table class="table">
+    <table class="table table-cards">
         <thead>
             <tr><th>Oproep</th><th>Klant</th><th>Locatie</th><th>Pechverhelper</th><th>Status</th><th>Kost klant</th><th>Aangevraagd</th></tr>
         </thead>
@@ -204,13 +204,13 @@ include __DIR__ . '/../includes/header.php';
                 [$costClass, $costText] = CallAdmin::customerCost($call);
             ?>
                 <tr>
-                    <td class="cell-strong"><?= e(CallAdmin::number($call)) ?></td>
-                    <td><a href="klant.php?id=<?= (int) $call['customer_id'] ?>"><?= e($call['firstname'] . ' ' . $call['lastname']) ?></a></td>
-                    <td class="dash-location"><?= e($call['location']) ?></td>
-                    <td><?= $call['driver_id'] ? e($call['driver_firstname'] . ' ' . $call['driver_lastname']) : '—' ?></td>
-                    <td><span class="badge badge-<?= e($badge) ?>"><?= e($status) ?></span></td>
-                    <td class="cost <?= $costClass ?>"><?= e($costText) ?></td>
-                    <td><?= e(CallAdmin::time($call['created_at'], $live['now'])) ?></td>
+                    <td class="cell-strong" data-label="Oproep"><?= e(CallAdmin::number($call)) ?></td>
+                    <td data-label="Klant"><a href="klant.php?id=<?= (int) $call['customer_id'] ?>"><?= e($call['firstname'] . ' ' . $call['lastname']) ?></a></td>
+                    <td class="cell-wide dash-location" data-label="Locatie"><?= e($call['location']) ?></td>
+                    <td data-label="Pechverhelper"><?= $call['driver_id'] ? e($call['driver_firstname'] . ' ' . $call['driver_lastname']) : '—' ?></td>
+                    <td data-label="Status"><span class="badge badge-<?= e($badge) ?>"><?= e($status) ?></span></td>
+                    <td class="cost <?= $costClass ?>" data-label="Kost klant"><?= e($costText) ?></td>
+                    <td data-label="Aangevraagd"><?= e(CallAdmin::time($call['created_at'], $live['now'])) ?></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>

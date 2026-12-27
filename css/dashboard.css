@@ -67,3 +67,11 @@
     .chart-plot { margin-left: 44px; }
     .chart-name { font-size: 9px; }
 }
+@media (max-width: 800px) {
+    .dash-year { flex: 1 1 100%; }
+    .chart-data summary { padding: 10px 0; }
+    .dash-year select { flex: 1; height: 44px; font-size: 16px; }
+}
+@media (max-width: 640px) {
+    .dash-live td { white-space: normal; }
+}
