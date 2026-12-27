@@ -203,19 +203,62 @@
 .list-row div:not(.right) > span { font-size: 12px; color: var(--muted); }
 .list-row .right { flex: none; text-align: right; }
 
-/* ---------- kleiner scherm (volledige responsive is T8 / 4.2) ---------- */
+/* ---------- kleiner scherm ---------- */
 @media (max-width: 1100px) {
     .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid-2 { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Gsm en kleine tablet: de sidebar wordt een bovenbalk. Bij het scrollen schuift de rij met het logo weg en blijven de links staan. */
 @media (max-width: 800px) {
-    .admin { grid-template-columns: 1fr; }
-    .sidebar { position: static; height: auto; }
-    .sidebar-live, .sidebar-user { margin-top: 12px; }
-    .admin-main { padding: 20px 16px 40px; }
-    .search input { width: 100%; }
+    html { scroll-padding-top: 76px; }
+    .admin { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+    .admin-main { padding: 20px 16px 40px; overflow-wrap: break-word; }
+    .admin-main .page { padding: 0; }
+
+    .sidebar { top: -56px; z-index: 40; height: auto; flex-flow: row wrap; align-items: center; gap: 0; padding: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+    .sidebar .logo { height: 56px; margin: 0 auto 0 16px; }
+    .sidebar-title, .sidebar-live, .sidebar-user div { display: none; }
+    .sidebar-user { gap: 4px; margin: 0 8px 0 0; padding: 0; border: 0; background: none; }
+    .sidebar-user a { width: 44px; height: 44px; }
+
+    .sidebar-nav { order: 1; flex: 1 0 100%; flex-direction: row; justify-content: space-between; gap: 0; max-width: 100%; padding: 0 6px; overflow-x: auto; }
+    .sidebar-nav a { flex: 1 0 auto; flex-direction: column; justify-content: center; gap: 3px; min-height: 56px; padding: 6px 5px 8px; border-radius: 0; font-size: 11px; white-space: nowrap; }
+    .sidebar-nav a.active::before { left: 6px; right: 6px; top: auto; bottom: 0; width: auto; height: 3px; border-radius: 3px 3px 0 0; }
+    .sidebar-count { position: absolute; top: 3px; left: calc(50% + 4px); margin: 0; min-width: 17px; padding: 0 4px; font-size: 10px; line-height: 17px; }
+
+    .badge, .panel-head a { white-space: nowrap; }
+    .panel-head a { margin: -12px 0; padding: 12px 0; }
+
+    /* 16px: anders zoomt een iPhone in bij het aantikken van een veld. */
     .search { flex: 1 1 100%; }
+    .search input { width: 100%; height: 44px; font-size: 16px; }
+    .btn-sm { height: 44px; }
+    .pill { min-height: 40px; }
+    .pager a, .pager span { min-width: 40px; height: 40px; }
+    .drawer-close { width: 44px; height: 44px; }
+}
+
+/* Tabel met class "table-cards": elke rij wordt een kaart, met data-label als kolomnaam. */
+@media (max-width: 640px) {
+    .table-cards, .table-cards tbody { display: block; }
+    .table-cards thead { display: none; }
+    .table-cards tr { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+    .table-cards tr:last-child { border-bottom: 0; }
+    .table-cards td { min-width: 0; padding: 0; border: 0; overflow-wrap: anywhere; }
+    .table-cards td::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 11px; font-weight: 600; color: var(--muted); }
+    .table-cards td a { display: inline-block; margin: -6px 0; padding: 6px 0; }
+    .table-cards .cell-wide, .table-cards .table-empty { grid-column: 1 / -1; }
+    .table-cards .table-empty { padding: 16px 0; }
+    .table-cards .table-empty::before { display: none; }
 }
 @media (max-width: 480px) {
-    .tiles { grid-template-columns: 1fr; }
+    .admin-head h1 { flex-wrap: wrap; gap: 6px 12px; font-size: 26px; }
+    .tiles { gap: 10px; }
+    .tile { flex-direction: column; gap: 10px; padding: 14px; }
+    .tile-value { font-size: 22px; }
+    .panel { padding: 16px; }
+    .drawer-head { padding: 16px 16px 12px; }
+    .drawer-body { padding: 0 16px 16px; }
+    .drawer-foot { padding: 12px 16px 16px; }
 }
