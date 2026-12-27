@@ -123,7 +123,7 @@ Issue [#42](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/
 
 ## T8 – 4.2 Responsive admin-schermen
 
-Issue [#44](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/44), branch `feat/44-responsive-admin`.
+Issue [#44](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/44), PR [#45](https://github.com/OnoGielenballs/back-end-develpoment-group/pull/45), branch `feat/44-responsive-admin`.
 
 | Stap | Datum/tijd | Resultaat | Status |
 |---|---|---|---|
