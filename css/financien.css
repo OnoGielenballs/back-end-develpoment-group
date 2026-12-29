@@ -1,0 +1,43 @@
+/* Financiën (Figma D5.1), bovenop admin.css */
+
+.finance-year select { height: 40px; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--white); font: inherit; font-size: 13px; font-weight: 700; color: var(--ink); }
+.finance-year select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(19, 48, 110, .15); }
+.is-overdue { color: var(--red); font-weight: 700; }
+
+.finance-grid { grid-template-columns: minmax(0, 1fr) 280px; }
+.finance-grid .search input { width: 200px; }
+
+/* ---------- facturen ---------- */
+.invoice-table a { color: var(--ink); text-decoration: none; }
+.invoice-table a:hover { color: var(--blue); text-decoration: underline; }
+.invoice-table .cell-two span { overflow-wrap: anywhere; }
+.invoice-table .badge, .invoice-date { white-space: nowrap; }
+.invoice-date:not(.is-overdue) { color: var(--muted); }
+.invoice-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 4px; font-size: 12px; color: var(--muted); }
+
+/* ---------- omzet per bron ---------- */
+.source-subscriptions { background: var(--blue); }
+.source-extra { background: var(--yellow); }
+.source-bar { display: flex; gap: 2px; height: 10px; border-radius: 999px; overflow: hidden; }
+.source-bar i { flex: 1 1 0; min-width: 4px; }
+.sources dl { margin: 6px 0 0; }
+.sources dl > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.sources dt { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
+.sources dt i { width: 10px; height: 10px; border-radius: 3px; }
+.sources dd { margin: 0; text-align: right; font-size: 14px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sources dd span { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+.sources p { margin: 12px 0 0; font-size: 12px; color: var(--muted); }
+.sources p.is-warning { color: #9A3412; }
+
+/* Niet op gsm: daar zijn de rijen kaarten met hun eigen marge. */
+@media (min-width: 641px) {
+    .invoice-table th, .invoice-table td { padding-left: 12px; padding-right: 12px; }
+}
+@media (max-width: 1100px) {
+    .finance-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 800px) {
+    .finance-year { flex: 1 1 100%; }
+    .finance-year select { flex: 1; height: 44px; font-size: 16px; }
+    .finance-grid .search input { width: 100%; }
+}
