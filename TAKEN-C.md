@@ -135,7 +135,7 @@ Issue [#44](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/
 
 ## T9 – 4.4 Financiën (extra)
 
-Issue [#46](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/46), branch `feat/46-financien`.
+Issue [#46](https://github.com/OnoGielenballs/back-end-develpoment-group/issues/46), PR [#47](https://github.com/OnoGielenballs/back-end-develpoment-group/pull/47), branch `feat/46-financien`.
 
 | Stap | Datum/tijd | Resultaat | Status |
 |---|---|---|---|
