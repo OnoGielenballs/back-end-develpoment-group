@@ -20,7 +20,7 @@ if ($admin === null || $admin->getRole() !== 'admin') {
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     respond(405, ['status' => 'error', 'message' => 'Gebruik POST.']);
 }
-if (!hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'] ?? '')) {
+if (!csrfIsValid()) {
     respond(419, ['status' => 'error', 'message' => 'Je sessie is verlopen. Herlaad de pagina.']);
 }
 
