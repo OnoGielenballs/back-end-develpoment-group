@@ -8,13 +8,13 @@ class Subscription
     public const PRICE_EXCL = 200.00;
     public const INCLUDED_CALLS = 3;
 
-    /** Heeft deze klant vandaag een actief abonnement? */
+    /** Heeft deze klant vandaag een geldig abonnement? Een opgezegd abonnement blijft geldig tot de einddatum. */
     public static function hasActive(int $userId): bool
     {
         $statement = Db::getConnection()->prepare(
             "SELECT COUNT(*) FROM subscriptions
              WHERE user_id = :user_id
-               AND status = 'actief'
+               AND status IN ('actief', 'opgezegd')
                AND CURDATE() BETWEEN start_date AND end_date"
         );
         $statement->bindValue(':user_id', $userId, PDO::PARAM_INT);
@@ -37,13 +37,13 @@ class Subscription
         $statement->execute();
     }
 
-    /** Het abonnement dat vandaag actief is, of null. */
+    /** Het abonnement dat vandaag geldig is (ook als het opgezegd is), of null. */
     public static function findActiveByUser(int $userId): ?array
     {
         $statement = Db::getConnection()->prepare(
             "SELECT * FROM subscriptions
              WHERE user_id = :user_id
-               AND status = 'actief'
+               AND status IN ('actief', 'opgezegd')
                AND CURDATE() BETWEEN start_date AND end_date
              ORDER BY end_date DESC
              LIMIT 1"
@@ -89,5 +89,35 @@ class Subscription
         $statement->execute();
 
         return self::findLatestByUser($userId);
+    }
+
+    /** Prijs van een jaar incl. btw, bv. 242.00. */
+    public static function priceIncl(): float
+    {
+        return round(self::PRICE_EXCL * (1 + Invoice::VAT_RATE), 2);
+    }
+
+    /**
+     * Zegt het lopende abonnement van een klant op (Figma M5.1) en geeft het terug.
+     * De klant houdt pechhulp tot en met de einddatum.
+     */
+    public static function cancel(int $userId): array
+    {
+        $subscription = self::findActiveByUser($userId);
+        if ($subscription === null) {
+            throw new InvalidArgumentException('Je hebt geen actief abonnement.');
+        }
+
+        // De voorwaarde staat in de UPDATE zelf, zodat twee keer klikken maar één keer opzegt.
+        $statement = Db::getConnection()->prepare(
+            "UPDATE subscriptions SET status = 'opgezegd' WHERE id = :id AND user_id = :user_id AND status = 'actief'"
+        );
+        $statement->bindValue(':id', (int) $subscription['id'], PDO::PARAM_INT);
+        $statement->bindValue(':user_id', $userId, PDO::PARAM_INT);
+        $statement->execute();
+        if ($statement->rowCount() === 0) {
+            throw new InvalidArgumentException('Je abonnement is al opgezegd.');
+        }
+        return $subscription;
     }
 }
