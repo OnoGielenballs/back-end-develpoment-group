@@ -1,7 +1,20 @@
 <?php
 // Wordt bovenaan elke pagina ingeladen: sessie, config, klassen en helpers.
 
+// Sessiecookie: niet leesbaar voor JavaScript en niet meegestuurd door formulieren op andere sites.
+session_set_cookie_params([
+    'path'     => '/',
+    'secure'   => ($_SERVER['HTTPS'] ?? '') !== '' && $_SERVER['HTTPS'] !== 'off',
+    'httponly' => true,
+    'samesite' => 'Lax',
+]);
+ini_set('session.use_strict_mode', '1');
 session_start();
+
+// De browser mag bestandstypes niet raden en onze pagina's niet in een frame op een andere site tonen.
+header('X-Content-Type-Options: nosniff');
+header('X-Frame-Options: DENY');
+header('Referrer-Policy: same-origin');
 
 $configFile = __DIR__ . '/../config.php';
 if (!file_exists($configFile)) {
