@@ -65,7 +65,7 @@ class Subscription
     }
 
     /**
-     * Activeert het abonnement van een klant: vanaf vandaag, één jaar geldig.
+     * Activeert het abonnement van een klant: vanaf vandaag, één jaar geldig, met de factuur erbij.
      * Geeft het geactiveerde abonnement terug.
      */
     public static function activate(int $userId): array
@@ -78,15 +78,29 @@ class Subscription
             throw new InvalidArgumentException('Dit abonnement is al actief.');
         }
 
-        $statement = Db::getConnection()->prepare(
-            "UPDATE subscriptions
-             SET status = 'actief',
-                 start_date = CURDATE(),
-                 end_date = DATE_SUB(DATE_ADD(CURDATE(), INTERVAL 1 YEAR), INTERVAL 1 DAY)
-             WHERE id = :id"
-        );
-        $statement->bindValue(':id', (int) $subscription['id'], PDO::PARAM_INT);
-        $statement->execute();
+        $conn = Db::getConnection();
+        // Abonnement en factuur samen opslaan: mislukt het ene, dan ook het andere niet bewaren.
+        $conn->beginTransaction();
+        try {
+            // De einddatum in de voorwaarde: twee keer tegelijk klikken geeft zo maar één factuur.
+            $statement = $conn->prepare(
+                "UPDATE subscriptions
+                 SET status = 'actief',
+                     start_date = CURDATE(),
+                     end_date = DATE_SUB(DATE_ADD(CURDATE(), INTERVAL 1 YEAR), INTERVAL 1 DAY)
+                 WHERE id = :id AND (end_date IS NULL OR end_date < CURDATE())"
+            );
+            $statement->bindValue(':id', (int) $subscription['id'], PDO::PARAM_INT);
+            $statement->execute();
+            if ($statement->rowCount() === 0) {
+                throw new InvalidArgumentException('Dit abonnement is al actief.');
+            }
+            Invoice::createForSubscription($userId);
+            $conn->commit();
+        } catch (Throwable $ex) {
+            $conn->rollBack();
+            throw $ex;
+        }
 
         return self::findLatestByUser($userId);
     }
