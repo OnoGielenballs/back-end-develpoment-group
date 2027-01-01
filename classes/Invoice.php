@@ -53,6 +53,27 @@ class Invoice
         return (int) $conn->lastInsertId();
     }
 
+    /**
+     * Maakt de factuur voor een jaarabonnement (€ 200 + 21% btw = € 242) en geeft het id terug.
+     * Een medewerker activeert pas als de betaling binnen is, dus de factuur staat meteen op betaald.
+     */
+    public static function createForSubscription(int $userId): int
+    {
+        $conn = Db::getConnection();
+        $statement = $conn->prepare(
+            "INSERT INTO invoices (user_id, type, amount_excl, vat, status, invoice_date, due_date)
+             VALUES (:user_id, 'abonnement', :amount_excl, :vat, 'betaald',
+                     CURDATE(), DATE_ADD(CURDATE(), INTERVAL :days DAY))"
+        );
+        $statement->bindValue(':user_id', $userId, PDO::PARAM_INT);
+        $statement->bindValue(':amount_excl', Subscription::PRICE_EXCL);
+        $statement->bindValue(':vat', round(Subscription::PRICE_EXCL * self::VAT_RATE, 2));
+        $statement->bindValue(':days', self::PAYMENT_DAYS, PDO::PARAM_INT);
+        $statement->execute();
+
+        return (int) $conn->lastInsertId();
+    }
+
     /** Alle facturen van één klant, nieuwste eerst. */
     public static function findByUser(int $userId): array
     {
