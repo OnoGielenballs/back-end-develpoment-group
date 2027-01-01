@@ -16,6 +16,8 @@ class Db
                 PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             ]);
+            // NOW() en CURDATE() volgen zo dezelfde tijdzone als PHP.
+            self::$conn->exec("SET time_zone = '" . date('P') . "'");
         }
         return self::$conn;
     }
