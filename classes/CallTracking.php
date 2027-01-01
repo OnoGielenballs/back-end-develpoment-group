@@ -54,6 +54,48 @@ class CallTracking
         return $statement->fetch() ?: null;
     }
 
+    /** Filters van "Mijn oproepen" (Figma M1.8): code => [tekst, statussen]. */
+    public const FILTERS = [
+        'alle'     => ['Alle', [...Call::OPEN_STATUSES, 'afgesloten', 'geannuleerd']],
+        'lopend'   => ['Lopend', Call::OPEN_STATUSES],
+        'afgerond' => ['Afgerond', ['afgesloten', 'geannuleerd']],
+    ];
+
+    /** Alle oproepen van deze klant, nieuwste eerst, met de status van de factuur bij een extra oproep. */
+    public static function historyForCustomer(int $customerId, string $filter = 'alle'): array
+    {
+        $statuses = (self::FILTERS[$filter] ?? self::FILTERS['alle'])[1];
+        $placeholders = implode(', ', array_fill(0, count($statuses), '?'));
+        $sql = str_replace(
+            'SELECT c.*,',
+            "SELECT c.*, (SELECT i.status FROM invoices i
+                          WHERE i.call_id = c.id AND i.type = 'extra_oproep' ORDER BY i.id LIMIT 1) AS invoice_status,",
+            self::BASE_SQL
+        );
+        $statement = Db::getConnection()->prepare(
+            "$sql WHERE c.customer_id = ? AND c.status IN ($placeholders) ORDER BY c.created_at DESC, c.id DESC"
+        );
+        $statement->execute([$customerId, ...$statuses]);
+        return $statement->fetchAll();
+    }
+
+    /**
+     * Wat een oproep kost, kort voor in de lijst: [tekst, css-klasse],
+     * bv. ["Oproep 2/3", "is-free"] of ["€ 80 te betalen", "is-extra"].
+     */
+    public static function costLabel(array $call): array
+    {
+        if ($call['status'] === 'geannuleerd') {
+            return ['Telt niet', 'is-none'];
+        }
+        if ($call['is_extra']) {
+            $paid = ($call['invoice_status'] ?? null) === 'betaald';
+            return ['€ ' . number_format(Call::EXTRA_PRICE, 0, ',', '.') . ($paid ? ' betaald' : ' te betalen'), 'is-extra'];
+        }
+        $number = (int) $call['call_number'];
+        return [$number > 0 ? 'Oproep ' . $number . '/' . Subscription::INCLUDED_CALLS : 'Inbegrepen', 'is-free'];
+    }
+
     /** Loopt de oproep nog? Dan blijft de pagina verversen. */
     public static function isOpen(array $call): bool
     {
