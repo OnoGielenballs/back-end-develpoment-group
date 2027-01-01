@@ -48,6 +48,23 @@ Goed om te weten:
 - Database van vóór 21/12? Importeer `sql/schema.sql` en `sql/seed.sql` opnieuw (wist je data), of voer dit uit: `ALTER TABLE calls ADD photo VARCHAR(255) NULL AFTER description;`
 - Nog niet gebouwd: een oproep annuleren en een factuur online betalen.
 
+## Basis, accounts en klantpagina's (persoon A)
+- **Basis**: projectstructuur, database (`sql/`), inloggen per rol en `requireRole()` op elke pagina
+- **Tabbalk** (`includes/nav-klant.php`): Home, Oproepen, Melden, Facturen en Profiel, vast onderaan op gsm
+- **Hulp onderweg** (`klant/hulp-onderweg.php`): tijdlijn van de oproep die elke 10 s ververst via AJAX (`ajax/call-status.php`, `js/hulp-onderweg.js`), zonder herladen
+- **Mijn oproepen** (`klant/oproepen.php`): historiek met status, kost en filters
+- **Profiel** (`klant/profiel.php`, `klant/gegevens.php`): abonnement, voertuigen, telefoon en adres aanpassen
+- **Abonnement opzeggen** (`klant/abonnement.php`): na bevestiging, geldig tot de einddatum
+- **Beveiliging**: veilige sessiecookie, CSRF-controle op elk formulier, en `.htaccess` schermt `config.php`, `sql/`, `classes/` en `includes/` af
+- Klassen `CallTracking` en `DutchDate`, uitbreidingen in `User`, `Subscription` en `Invoice`
+
+Online zetten (InfinityFree):
+1. Upload alle bestanden naar `htdocs`, behalve `.git`.
+2. Importeer `sql/schema.sql` en `sql/seed.sql` in de online database. Laat de regels `CREATE DATABASE` en `USE` weg.
+3. Maak online een `config.php` met de gegevens van de hosting. Dat bestand komt nooit op GitHub.
+
+Nog niet gebouwd: kaart en aankomsttijd bij hulp onderweg, want die gegevens staan niet in de database.
+
 ## Bedrijfsregels
 - Jaarabonnement: €200 excl. btw (€242 incl.), 3 oproepen per jaar inbegrepen.
 - Vanaf de 4e oproep: €80 incl. btw voor de klant (€66,12 + €13,88 btw), enkel na akkoord. De factuur komt er meteen, te betalen binnen 14 dagen.
