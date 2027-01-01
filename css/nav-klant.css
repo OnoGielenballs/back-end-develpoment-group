@@ -1,0 +1,67 @@
+/* Klant: tabbalk (issue 48, Figma M1.1, M1.6, M1.8 en M1.10) */
+
+.tabbar { display: flex; }
+.tabbar a { text-decoration: none; color: var(--muted); }
+.tabbar a.active { color: var(--blue); }
+.tabbar a[aria-disabled] { opacity: .45; cursor: not-allowed; }
+.tabbar a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 10px; }
+.tab-icon { display: grid; place-items: center; }
+
+/* Desktop: gewone links in de topbar */
+@media (min-width: 801px) {
+    .tabbar { flex: 1; gap: 20px; font-size: 15px; font-weight: 600; }
+    .tab-icon { display: none; }
+    .tabbar a.active { box-shadow: 0 2px 0 var(--blue); }
+}
+
+/* Gsm en tablet: vaste balk onderaan */
+@media (max-width: 800px) {
+    .topbar { padding: 12px 20px; justify-content: space-between; }
+
+    .tabbar {
+        position: fixed;
+        z-index: 20;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        justify-content: center;
+        align-items: flex-end;
+        padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--line);
+        background: var(--white);
+    }
+    .tabbar a {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        max-width: 96px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+    .tabbar a.active, .tabbar .tab-main { font-weight: 700; }
+    .tabbar .tab-main { color: var(--blue); }
+
+    .tab-icon { width: 48px; height: 30px; border-radius: 15px; }
+    .tab-icon svg { width: 21px; height: 21px; }
+    .active .tab-icon { background: var(--blue-soft); }
+
+    .tab-main .tab-icon {
+        width: 54px;
+        height: 54px;
+        margin-top: -22px;
+        border-radius: 50%;
+        background: var(--blue);
+        color: var(--white);
+        box-shadow: 0 6px 10px rgba(15, 23, 41, .25);
+    }
+    .tab-main .tab-icon svg { width: 24px; height: 24px; }
+
+    /* Ruimte onderaan, zodat de balk niets bedekt */
+    body:has(.tabbar) main { padding-bottom: 96px; }
+
+    /* Formulieren met een eigen vaste knop onderaan: daar geen tabbalk (zoals in Figma) */
+    body:has(.wizard, .vehicle-foot) .tabbar { display: none; }
+    body:has(.wizard, .vehicle-foot) main { padding-bottom: 0; }
+}
