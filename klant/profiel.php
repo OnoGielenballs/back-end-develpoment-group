@@ -35,7 +35,8 @@ include __DIR__ . '/../includes/header.php';
     <section class="card">
         <div class="profile-title">
             <h2>Jaarabonnement</h2>
-            <span class="badge <?= $subscription ? 'badge-afgesloten' : 'badge-geannuleerd' ?>"><?= $subscription ? 'Actief' : 'Niet actief' ?></span>
+            <?php $isActive = $subscription !== null && $subscription['status'] === 'actief'; ?>
+            <span class="badge <?= $isActive ? 'badge-afgesloten' : 'badge-geannuleerd' ?>"><?= $isActive ? 'Actief' : ($subscription ? 'Opgezegd' : 'Niet actief') ?></span>
         </div>
         <?php if ($subscription): ?>
             <dl class="facts">
@@ -44,13 +45,11 @@ include __DIR__ . '/../includes/header.php';
                 <div><dt>Oproepen gebruikt</dt><dd class="blue"><?= $used ?> / <?= Subscription::INCLUDED_CALLS ?></dd></div>
             </dl>
         <?php endif; ?>
-        <?php if (is_file(__DIR__ . '/abonnement.php')): ?>
-            <a class="profile-link" href="abonnement.php">
-                <span class="link-icon"><?= $icon('<path d="M6 4v16M12 4v16M18 4v16M3.5 9h5M9.5 15h5M15.5 8h5"/>') ?></span>
-                <span><strong>Abonnement beheren</strong><span class="muted">Prijs, geldigheid, opzeggen</span></span>
-                <?= $chevron ?>
-            </a>
-        <?php endif; ?>
+        <a class="profile-link" href="abonnement.php">
+            <span class="link-icon"><?= $icon('<path d="M6 4v16M12 4v16M18 4v16M3.5 9h5M9.5 15h5M15.5 8h5"/>') ?></span>
+            <span><strong>Abonnement beheren</strong><span class="muted">Prijs, geldigheid, opzeggen</span></span>
+            <?= $chevron ?>
+        </a>
     </section>
 
     <section class="card">
