@@ -10,6 +10,7 @@ Thumbs.db
 # Uploads van gebruikers (foto's)
 uploads/*
 !uploads/.gitkeep
+!uploads/.htaccess
 
 # Dependencies (als jullie Composer of npm gebruiken)
 vendor/
