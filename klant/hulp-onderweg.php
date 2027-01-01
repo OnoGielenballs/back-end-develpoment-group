@@ -1,4 +1,9 @@
 <?php
+
+use Pechpunt\Call;
+use Pechpunt\CallAdmin;
+use Pechpunt\CallTracking;
+
 require_once __DIR__ . '/../includes/bootstrap.php';
 $user = requireRole('klant');
 

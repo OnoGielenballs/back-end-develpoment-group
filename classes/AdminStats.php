@@ -1,5 +1,7 @@
 <?php
 
+namespace Pechpunt;
+
 /**
  * Tellers voor de admin-schermen (persoon C). Alleen lezen, geen wijzigingen.
  * Gebruik: AdminStats::sidebar() voor de tellers in de admin-sidebar.

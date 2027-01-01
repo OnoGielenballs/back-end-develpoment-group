@@ -22,9 +22,13 @@ if (!file_exists($configFile)) {
 }
 require_once $configFile;
 
-// Laad een klasse automatisch uit classes/ zodra je ze gebruikt.
+// Laad een klasse automatisch zodra je ze gebruikt: Pechpunt\User staat in classes/User.php.
 spl_autoload_register(function (string $class) {
-    $file = __DIR__ . '/../classes/' . $class . '.php';
+    $prefix = 'Pechpunt\\';
+    if (!str_starts_with($class, $prefix)) {
+        return;
+    }
+    $file = __DIR__ . '/../classes/' . str_replace('\\', '/', substr($class, strlen($prefix))) . '.php';
     if (file_exists($file)) {
         require_once $file;
     }

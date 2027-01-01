@@ -1,5 +1,11 @@
 <?php
 
+namespace Pechpunt;
+
+use InvalidArgumentException;
+use PDO;
+use Throwable;
+
 /**
  * Jaarabonnement van een klant: €200 excl. btw, 3 oproepen inbegrepen.
  */

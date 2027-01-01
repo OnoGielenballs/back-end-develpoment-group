@@ -2,6 +2,11 @@
 // Het live gedeelte van admin/oproepen.php: tegels, inkomend en lopend.
 // Gebruikt door de pagina zelf en door ajax/live-calls.php. Verwacht $live (CallAdmin::live()).
 
+use Pechpunt\Call;
+use Pechpunt\CallAdmin;
+use Pechpunt\CustomerAdmin;
+use Pechpunt\Subscription;
+
 $waitingCount = count($live['waiting']);
 $runningCount = count($live['running']);
 

@@ -1,6 +1,9 @@
 <?php
 // AJAX: een klant meldt pech (issue 2.2). Verwacht POST, antwoordt altijd met JSON.
 
+use Pechpunt\Call;
+use Pechpunt\Photo;
+
 require_once __DIR__ . '/../includes/bootstrap.php';
 
 header('Content-Type: application/json');

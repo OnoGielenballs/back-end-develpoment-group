@@ -1,4 +1,9 @@
 <?php
+
+use Pechpunt\Subscription;
+use Pechpunt\User;
+use Pechpunt\Vehicle;
+
 require_once __DIR__ . '/../includes/bootstrap.php';
 requireRole('admin');
 

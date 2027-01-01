@@ -1,5 +1,12 @@
 <?php
 
+namespace Pechpunt;
+
+use DomainException;
+use InvalidArgumentException;
+use PDO;
+use Throwable;
+
 /**
  * Een pechoproep van een klant.
  * Alle SQL voor oproepen zit in deze klasse.

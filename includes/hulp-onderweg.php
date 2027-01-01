@@ -2,6 +2,11 @@
 // Het live gedeelte van klant/hulp-onderweg.php (Figma M1.6 en M1.7).
 // Gebruikt door de pagina zelf en door ajax/call-status.php. Verwacht $call (CallTracking::findForCustomer()).
 
+use Pechpunt\Call;
+use Pechpunt\CallAdmin;
+use Pechpunt\CallTracking;
+use Pechpunt\Subscription;
+
 $driverName = trim(($call['driver_firstname'] ?? '') . ' ' . ($call['driver_lastname'] ?? ''));
 $callNumber = (int) $call['call_number'];
 $included = Subscription::INCLUDED_CALLS;

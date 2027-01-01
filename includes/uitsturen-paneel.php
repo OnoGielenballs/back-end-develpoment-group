@@ -2,6 +2,10 @@
 // Inhoud van het zijpaneel "Pechverhelper uitsturen" (Figma D2.3), geladen via ajax/assign-panel.php.
 // Verwacht $call (CallAdmin::findOpen()) en $helpers (CallAdmin::availableHelpers()).
 
+use Pechpunt\Call;
+use Pechpunt\CallAdmin;
+use Pechpunt\CustomerAdmin;
+
 $icon = fn (string $path): string => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' . $path . '</svg>';
 $number = (int) $call['call_number'];
 $price = '€ ' . number_format(Call::EXTRA_PRICE, 0, ',', '.');

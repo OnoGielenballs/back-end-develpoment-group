@@ -1,6 +1,9 @@
 <?php
 // AJAX: een pechverhelper uitsturen naar een wachtende oproep (issue 2.4). Verwacht POST, antwoordt altijd met JSON.
 
+use Pechpunt\CallAdmin;
+use Pechpunt\User;
+
 require_once __DIR__ . '/../includes/bootstrap.php';
 
 header('Content-Type: application/json');

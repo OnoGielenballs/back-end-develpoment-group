@@ -1,6 +1,9 @@
 <?php
 // Gebruik: $pageTitle = '...'; include __DIR__ . '/../includes/header.php';
 // Admin krijgt de sidebar uit Figma (D2.x), klant en pechverhelper de topbar.
+
+use Pechpunt\AdminStats;
+
 $user = currentUser();
 $links = [
     'pechverhelper' => ['pechverhelper/index.php' => 'Oproepen'],

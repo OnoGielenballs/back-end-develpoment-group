@@ -1,6 +1,8 @@
 <?php
 // Inloggen bijhouden en pagina's beveiligen per rol.
 
+use Pechpunt\User;
+
 function currentUser(): ?User
 {
     static $user = false;

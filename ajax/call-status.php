@@ -2,6 +2,8 @@
 // AJAX: status van een eigen oproep (issue 49). GET met id, antwoordt altijd met JSON.
 // Leest alleen, dus geen CSRF-token nodig; wel de rolcheck en enkel eigen oproepen.
 
+use Pechpunt\CallTracking;
+
 require_once __DIR__ . '/../includes/bootstrap.php';
 
 header('Content-Type: application/json');

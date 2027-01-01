@@ -63,3 +63,5 @@ Issue (template "🧩 Nieuwe taak / feature" of "🐞 Bug") → branch `feat/<nr
 ```
 classes/  ajax/  js/  css/  includes/  sql/  uploads/  admin/  pechverhelper/  klant/
 ```
+
+Alle klassen staan in de namespace `Pechpunt`. Zet bovenaan elke pagina welke je gebruikt, bv. `use Pechpunt\User;`. Ze worden automatisch geladen door `includes/bootstrap.php`.

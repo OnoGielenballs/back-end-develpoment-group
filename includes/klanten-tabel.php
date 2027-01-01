@@ -3,6 +3,9 @@
 // Gebruikt door admin/klanten.php en ajax/search-customers.php, zodat de HTML maar één keer bestaat.
 // Verwacht $result = CustomerAdmin::search(...). De links zijn relatief aan admin/.
 
+use Pechpunt\CustomerAdmin;
+use Pechpunt\Subscription;
+
 $listUrl = fn (string $status, int $page = 1): string => 'klanten.php?' . http_build_query(array_filter([
     'q'      => $result['query'],
     'status' => $status === 'alle' ? '' : $status,

@@ -1,4 +1,7 @@
 <?php
+
+use Pechpunt\User;
+
 require_once __DIR__ . '/includes/bootstrap.php';
 
 // Al ingelogd? Meteen naar je eigen startpagina.

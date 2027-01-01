@@ -1,5 +1,9 @@
 <?php
 
+namespace Pechpunt;
+
+use PDO;
+
 /**
  * Oproepen zoals de klant ze volgt: live status (Figma M1.6) en afgesloten dossier (M1.7).
  * Alleen lezen. Elke methode vraagt het id van de klant, zodat je nooit een oproep van iemand anders ziet.

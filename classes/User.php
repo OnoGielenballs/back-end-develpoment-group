@@ -1,5 +1,10 @@
 <?php
 
+namespace Pechpunt;
+
+use InvalidArgumentException;
+use PDO;
+
 /**
  * Een gebruiker: admin, pechverhelper of klant.
  * Alle SQL voor gebruikers zit in deze klasse (nooit in de pagina's).

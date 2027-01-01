@@ -1,5 +1,11 @@
 <?php
 
+namespace Pechpunt;
+
+use InvalidArgumentException;
+use RuntimeException;
+use finfo;
+
 /**
  * Een geüploade foto (bv. bij een pechoproep).
  * De foto staat in uploads/, de database bewaart enkel de bestandsnaam.

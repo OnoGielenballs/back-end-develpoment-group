@@ -2,6 +2,8 @@
 // AJAX: klanten zoeken en filteren (issue 1.7). GET met q, status en page. Antwoordt altijd met JSON.
 // Leest alleen, dus geen CSRF-token nodig; wel de rolcheck.
 
+use Pechpunt\CustomerAdmin;
+
 require_once __DIR__ . '/../includes/bootstrap.php';
 
 header('Content-Type: application/json');

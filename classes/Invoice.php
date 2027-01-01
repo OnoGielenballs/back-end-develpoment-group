@@ -1,5 +1,9 @@
 <?php
 
+namespace Pechpunt;
+
+use PDO;
+
 /**
  * Een factuur van een klant: het jaarabonnement of een extra oproep.
  * Alle SQL voor facturen zit in deze klasse.

@@ -1,5 +1,7 @@
 <?php
 
+namespace Pechpunt;
+
 /** Datums in het Nederlands, los van de taal van de server. */
 class DutchDate
 {

@@ -2,6 +2,9 @@
 // AJAX: een medewerker activeert het abonnement van een klant (issue 1.6).
 // Verwacht POST met customer_id en csrf. Antwoordt altijd met JSON.
 
+use Pechpunt\Subscription;
+use Pechpunt\User;
+
 require_once __DIR__ . '/../includes/bootstrap.php';
 
 header('Content-Type: application/json');

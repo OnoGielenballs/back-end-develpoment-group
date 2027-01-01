@@ -1,4 +1,9 @@
 <?php
+
+use Pechpunt\Invoice;
+use Pechpunt\InvoiceAdmin;
+use Pechpunt\ProfitStats;
+
 require_once __DIR__ . '/../includes/bootstrap.php';
 requireRole('admin');
 

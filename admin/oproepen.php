@@ -1,4 +1,7 @@
 <?php
+
+use Pechpunt\CallAdmin;
+
 require_once __DIR__ . '/../includes/bootstrap.php';
 requireRole('admin');
 

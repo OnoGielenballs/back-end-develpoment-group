@@ -1,4 +1,7 @@
 <?php
+
+use Pechpunt\Invoice;
+
 require_once __DIR__ . '/../includes/bootstrap.php';
 $user = requireRole('klant');
 

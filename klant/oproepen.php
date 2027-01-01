@@ -1,4 +1,10 @@
 <?php
+
+use Pechpunt\Call;
+use Pechpunt\CallTracking;
+use Pechpunt\DutchDate;
+use Pechpunt\Subscription;
+
 require_once __DIR__ . '/../includes/bootstrap.php';
 $user = requireRole('klant');
 
