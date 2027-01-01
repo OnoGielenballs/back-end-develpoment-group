@@ -17,7 +17,7 @@ include __DIR__ . '/../includes/header.php';
 ?>
 <link rel="stylesheet" href="<?= base() ?>css/hulp-onderweg.css">
 <div class="page track">
-    <p class="live-pill" id="track-pill"<?= $isOpen ? '' : ' hidden' ?>><span id="track-state">Live</span> · <?= e(CallAdmin::number($call)) ?></p>
+    <p class="live-pill" id="track-pill"<?= $isOpen ? '' : ' hidden' ?>><span><span id="track-state">Live</span> · <?= e(CallAdmin::number($call)) ?></span></p>
     <div class="alert alert-error" id="track-error" role="alert" hidden></div>
     <p class="sr-only" id="track-announce" role="status"></p>
     <div id="track" data-url="<?= base() ?>ajax/call-status.php?id=<?= (int) $call['id'] ?>" data-status="<?= e($call['status']) ?>" data-open="<?= $isOpen ? '1' : '0' ?>">
