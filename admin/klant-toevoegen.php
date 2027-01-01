@@ -1,4 +1,10 @@
 <?php
+
+use Pechpunt\Db;
+use Pechpunt\Subscription;
+use Pechpunt\User;
+use Pechpunt\Vehicle;
+
 require_once __DIR__ . '/../includes/bootstrap.php';
 requireRole('admin');
 
@@ -19,10 +25,10 @@ $old = array_fill_keys($fields, '');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     foreach ($fields as $field) {
-        $old[$field] = trim($_POST[$field] ?? '');
+        $old[$field] = trim(postText($field));
     }
 
-    if (!hash_equals($_SESSION['csrf'], $_POST['csrf'] ?? '')) {
+    if (!csrfIsValid()) {
         $error = 'Je sessie is verlopen. Probeer opnieuw.';
     } else {
         $conn = Db::getConnection();
@@ -32,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ->setFirstname($old['firstname'])
                 ->setLastname($old['lastname'])
                 ->setEmail($old['email'])
-                ->setPassword($_POST['password'] ?? '')
+                ->setPassword(postText('password'))
                 ->setPhone($old['phone'])
                 ->setAddress($old['street'], $old['number'], $old['zip'], $old['city']);
 

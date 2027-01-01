@@ -1,0 +1,11 @@
+# Mappen en bestanden die niemand via de browser mag openen.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule (^|/)(classes|includes|sql|\.git|\.github)(/|$) - [F,L]
+</IfModule>
+
+<FilesMatch "(^\.|^config.*\.php$|\.(md|sql)$)">
+    Require all denied
+</FilesMatch>

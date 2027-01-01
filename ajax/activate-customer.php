@@ -2,6 +2,9 @@
 // AJAX: een medewerker activeert het abonnement van een klant (issue 1.6).
 // Verwacht POST met customer_id en csrf. Antwoordt altijd met JSON.
 
+use Pechpunt\Subscription;
+use Pechpunt\User;
+
 require_once __DIR__ . '/../includes/bootstrap.php';
 
 header('Content-Type: application/json');
@@ -20,7 +23,7 @@ if ($admin === null || $admin->getRole() !== 'admin') {
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     respond(405, ['status' => 'error', 'message' => 'Gebruik POST.']);
 }
-if (!hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'] ?? '')) {
+if (!csrfIsValid()) {
     respond(419, ['status' => 'error', 'message' => 'Je sessie is verlopen. Herlaad de pagina.']);
 }
 

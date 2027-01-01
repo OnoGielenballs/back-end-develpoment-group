@@ -1,5 +1,9 @@
 <?php
 
+namespace Pechpunt;
+
+use PDO;
+
 /**
  * Winstgevendheid voor het dashboard (Figma D2.1, persoon C). Alleen lezen, geen wijzigingen.
  * Alle bedragen zijn excl. btw: de btw wordt doorgestort en is geen omzet.
@@ -96,7 +100,7 @@ class ProfitStats
 
     /**
      * Abonnementen die in dit jaar gestart zijn, maar waarvoor die klant dat jaar geen abonnementsfactuur heeft.
-     * Ze zitten dus niet in de omzet. Activeren maakt (nog) geen factuur aan.
+     * Ze zitten dus niet in de omzet. Dat zijn enkel klanten die geactiveerd zijn vóór issue 55.
      */
     public static function subscriptionsWithoutInvoice(int $year): int
     {

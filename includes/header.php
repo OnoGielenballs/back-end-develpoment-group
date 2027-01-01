@@ -1,12 +1,16 @@
 <?php
 // Gebruik: $pageTitle = '...'; include __DIR__ . '/../includes/header.php';
 // Admin krijgt de sidebar uit Figma (D2.x), klant en pechverhelper de topbar.
+
+use Pechpunt\AdminStats;
+
 $user = currentUser();
 $links = [
     'pechverhelper' => ['pechverhelper/index.php' => 'Oproepen'],
-    'klant'         => ['klant/index.php' => 'Home'],
+    // De klant heeft een eigen menu: includes/nav-klant.php.
 ];
 $isAdmin = $user !== null && $user->getRole() === 'admin';
+$isCustomer = $user !== null && $user->getRole() === 'klant';
 
 if ($isAdmin) {
     // 'href'  = bestanden in admin/ in volgorde van voorkeur; bestaat geen enkel ervan → uitgeschakelde link (#).
@@ -45,6 +49,8 @@ if ($isAdmin) {
     <link rel="stylesheet" href="<?= base() ?>css/base.css">
 <?php if ($isAdmin): ?>
     <link rel="stylesheet" href="<?= base() ?>css/admin.css">
+<?php elseif ($isCustomer): ?>
+    <link rel="stylesheet" href="<?= base() ?>css/nav-klant.css">
 <?php endif; ?>
 </head>
 <?php if ($isAdmin): ?>
@@ -96,11 +102,15 @@ if ($isAdmin) {
         <a class="logo" href="<?= base() . homeFor($user) ?>">
             <span class="logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span> pechpunt
         </a>
-        <nav class="topbar-nav">
-            <?php foreach ($links[$user->getRole()] as $href => $label): ?>
-                <a href="<?= base() . $href ?>"><?= e($label) ?></a>
-            <?php endforeach; ?>
-        </nav>
+        <?php if ($isCustomer): ?>
+            <?php include __DIR__ . '/nav-klant.php'; ?>
+        <?php else: ?>
+            <nav class="topbar-nav">
+                <?php foreach ($links[$user->getRole()] as $href => $label): ?>
+                    <a href="<?= base() . $href ?>"><?= e($label) ?></a>
+                <?php endforeach; ?>
+            </nav>
+        <?php endif; ?>
         <div class="topbar-user">
             <span><?= e($user->getFirstname()) ?> · <?= e($user->getRole()) ?></span>
             <a class="btn btn-ghost btn-small" href="<?= base() ?>logout.php">Uitloggen</a>

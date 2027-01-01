@@ -1,5 +1,9 @@
 <?php
 
+namespace Pechpunt;
+
+use PDO;
+
 /**
  * Eén databaseverbinding (PDO) voor de hele app.
  * Gebruik: $conn = Db::getConnection();

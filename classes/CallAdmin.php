@@ -1,5 +1,10 @@
 <?php
 
+namespace Pechpunt;
+
+use DomainException;
+use PDO;
+
 /**
  * Oproepen voor de admin (persoon C): live scherm (Figma D2.2), pechverhelper uitsturen (D2.3) en overzicht (D2.4).
  */

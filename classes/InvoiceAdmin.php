@@ -1,5 +1,9 @@
 <?php
 
+namespace Pechpunt;
+
+use PDO;
+
 /**
  * Facturen van alle klanten voor de admin (Figma D5.1, persoon C): openstaand bedrag, tellers en zoeken.
  * Alleen lezen, geen wijzigingen. Omzet en kosten komen uit ProfitStats.

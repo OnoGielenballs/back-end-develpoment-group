@@ -1,6 +1,9 @@
 <?php
 // AJAX: een klant meldt pech (issue 2.2). Verwacht POST, antwoordt altijd met JSON.
 
+use Pechpunt\Call;
+use Pechpunt\Photo;
+
 require_once __DIR__ . '/../includes/bootstrap.php';
 
 header('Content-Type: application/json');
@@ -23,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 if ($_POST === [] && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
     respond(413, ['status' => 'error', 'message' => Photo::TOO_BIG]);
 }
-if (!hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'] ?? '')) {
+if (!csrfIsValid()) {
     respond(419, ['status' => 'error', 'message' => 'Je sessie is verlopen. Herlaad de pagina.']);
 }
 
@@ -31,9 +34,9 @@ try {
     $callId = Call::create(
         $user->getId(),
         (int) ($_POST['vehicle_id'] ?? 0),
-        (string) ($_POST['problem_type'] ?? ''),
-        (string) ($_POST['location'] ?? ''),
-        $_POST['description'] ?? null,
+        postText('problem_type'),
+        postText('location'),
+        postText('description'),
         ($_POST['accept_extra'] ?? '') === '1',
         $_FILES['photo'] ?? null
     );

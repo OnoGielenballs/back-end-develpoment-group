@@ -1,6 +1,8 @@
 <?php
 // Inloggen bijhouden en pagina's beveiligen per rol.
 
+use Pechpunt\User;
+
 function currentUser(): ?User
 {
     static $user = false;
@@ -26,6 +28,24 @@ function requireRole(string ...$roles): User
         exit;
     }
     return $user;
+}
+
+/**
+ * Klopt het CSRF-token van het verstuurde formulier?
+ * Zonder token in de sessie is het antwoord altijd nee.
+ */
+function csrfIsValid(): bool
+{
+    $expected = $_SESSION['csrf'] ?? '';
+    $given = $_POST['csrf'] ?? '';
+    return $expected !== '' && is_string($given) && hash_equals($expected, $given);
+}
+
+/** Tekst uit een verstuurd formulier. Iets anders dan tekst (bv. een lijst) wordt een lege tekst. */
+function postText(string $field): string
+{
+    $value = $_POST[$field] ?? '';
+    return is_string($value) ? $value : '';
 }
 
 /** De startpagina van elke rol. */

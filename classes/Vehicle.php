@@ -1,5 +1,11 @@
 <?php
 
+namespace Pechpunt;
+
+use InvalidArgumentException;
+use PDO;
+use Throwable;
+
 /**
  * Een voertuig van een klant. Bij een oproep kiest de klant welk voertuig pech heeft.
  */

@@ -1,4 +1,10 @@
 <?php
+
+use Pechpunt\Call;
+use Pechpunt\Photo;
+use Pechpunt\Subscription;
+use Pechpunt\Vehicle;
+
 require_once __DIR__ . '/../includes/bootstrap.php';
 $user = requireRole('klant');
 

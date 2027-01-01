@@ -1,4 +1,12 @@
 <?php
+
+use Pechpunt\Call;
+use Pechpunt\CallAdmin;
+use Pechpunt\CustomerAdmin;
+use Pechpunt\Invoice;
+use Pechpunt\ProfitStats;
+use Pechpunt\Subscription;
+
 require_once __DIR__ . '/../includes/bootstrap.php';
 requireRole('admin');
 

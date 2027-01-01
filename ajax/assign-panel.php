@@ -2,6 +2,8 @@
 // AJAX: inhoud van het zijpaneel "Pechverhelper uitsturen" (issue 2.4). GET, antwoordt altijd met JSON.
 // Leest alleen, dus geen CSRF-token nodig; wel de rolcheck.
 
+use Pechpunt\CallAdmin;
+
 require_once __DIR__ . '/../includes/bootstrap.php';
 
 header('Content-Type: application/json');

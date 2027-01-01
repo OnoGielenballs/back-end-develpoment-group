@@ -1,5 +1,9 @@
 <?php
 
+namespace Pechpunt;
+
+use PDO;
+
 /**
  * Klantenlijst voor de admin (Figma D3.1, persoon C): tegels, tellers per abonnementsstatus en zoeken.
  * Alleen lezen, geen wijzigingen.

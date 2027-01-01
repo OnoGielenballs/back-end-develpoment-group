@@ -1,4 +1,7 @@
 <?php
+
+use Pechpunt\User;
+
 require_once __DIR__ . '/includes/bootstrap.php';
 
 // Al ingelogd? Meteen naar je eigen startpagina.
@@ -16,10 +19,10 @@ if (empty($_SESSION['csrf'])) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email = $_POST['email'] ?? '';
-    $password = $_POST['password'] ?? '';
+    $email = postText('email');
+    $password = postText('password');
 
-    if (!hash_equals($_SESSION['csrf'], $_POST['csrf'] ?? '')) {
+    if (!csrfIsValid()) {
         $error = 'Je sessie is verlopen. Probeer opnieuw.';
     } else {
         try {
