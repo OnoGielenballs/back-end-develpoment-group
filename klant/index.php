@@ -61,6 +61,7 @@ include __DIR__ . '/../includes/header.php';
             <?php if ($openCall['photo']): ?>
                 <img class="call-photo" src="<?= base() ?>uploads/<?= e($openCall['photo']) ?>" alt="Foto bij je oproep">
             <?php endif; ?>
+            <a class="btn btn-primary btn-block" href="hulp-onderweg.php">Volg je hulp live</a>
         </section>
     <?php else: ?>
         <section class="hero">

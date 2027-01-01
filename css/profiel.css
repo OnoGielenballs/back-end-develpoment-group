@@ -1,0 +1,67 @@
+/* Klant: profiel, gegevens en abonnement (issues 51 en 52, Figma M1.10, M1.11 en M5.1) */
+
+.profile { display: flex; flex-direction: column; gap: 14px; max-width: 480px; }
+.profile > * { margin: 0; }
+.profile .card { margin: 0; padding: 6px 16px; }
+.profile h1 { margin: 0; font-size: 20px; }
+.profile h2 { margin: 0; font-size: 15px; }
+
+.profile-head { display: flex; align-items: center; gap: 14px; }
+.profile-head > div { min-width: 0; overflow-wrap: anywhere; }
+.profile-avatar { display: grid; flex-shrink: 0; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--blue); color: var(--white); font-size: 18px; font-weight: 800; }
+
+.profile-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; }
+.profile-title a { font-size: 13px; font-weight: 700; text-decoration: none; }
+
+/* Rijen met label en waarde */
+.facts { margin: 0; font-size: 14px; }
+.facts div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; font-weight: 700; text-align: right; }
+.facts .blue { color: var(--blue); }
+.facts-lined div + div { border-top: 1px solid var(--line); }
+
+/* Rijen waar je op klikt */
+.profile-link { display: flex; align-items: center; gap: 12px; padding: 12px 0; color: inherit; text-decoration: none; }
+.facts + .profile-link, .profile-link + .profile-link { border-top: 1px solid var(--line); }
+.profile-link > span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.profile-link strong { display: block; font-size: 14px; }
+.profile-link .muted { font-size: 12px; }
+.profile-link > svg { flex-shrink: 0; width: 18px; height: 18px; color: var(--muted); }
+.profile-link .plate { flex-shrink: 0; }
+.link-icon { display: grid; flex-shrink: 0; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--blue-soft); color: var(--blue); }
+.link-icon svg { width: 18px; height: 18px; }
+.link-icon-grey { background: var(--bg); }
+.is-danger { color: var(--red); }
+.is-danger .link-icon { background: var(--red-soft); color: var(--red); }
+
+/* Kop met terugknop */
+.sub-head { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; text-align: center; }
+.sub-head h1 { font-size: 16px; }
+.back-btn { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--white); color: var(--ink); }
+
+/* Gegevens */
+.profile .contact-form { padding: 20px 16px; }
+.field-row { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+.field-row-zip { grid-template-columns: 1fr 2fr; }
+.field-row .field { min-width: 0; }
+.field-row input { width: 100%; }
+
+/* Abonnement */
+.price-card { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 20px; background: var(--blue); color: #AFBCDA; font-size: 13px; }
+.price-card p { margin: 0; }
+.price-card strong { color: var(--white); font-size: 30px; font-weight: 800; letter-spacing: -1px; }
+.price-label { color: var(--yellow); font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+.price-check { display: flex; align-items: center; gap: 8px; color: #D5DDF0; font-weight: 600; }
+.price-check svg { width: 16px; height: 16px; color: var(--yellow); }
+
+/* Pop-up */
+.profile .confirm { margin: auto; width: min(342px, calc(100% - 40px)); padding: 22px; border: 0; border-radius: 24px; box-shadow: 0 6px 20px rgba(15, 23, 41, .2); }
+.confirm::backdrop { background: rgba(10, 29, 69, .55); }
+.confirm h2 { margin: 16px 0 6px; font-size: 20px; }
+.confirm p { margin: 0 0 16px; font-size: 14px; }
+.confirm form { display: flex; gap: 10px; }
+.confirm .btn { flex: 1; height: 44px; padding: 0 10px; border-radius: 12px; white-space: nowrap; }
+.confirm-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--red-soft); color: var(--red); }
+.confirm-icon svg { width: 26px; height: 26px; }
+.btn-confirm { background: var(--red); color: var(--white); }

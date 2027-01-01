@@ -1,0 +1,35 @@
+/* Klant: mijn oproepen (issue 50, Figma M1.8) */
+
+.my-calls { display: flex; flex-direction: column; gap: 16px; max-width: 480px; }
+.my-calls h1 { margin: 0; }
+.my-calls .card { margin: 0; }
+
+/* Teller */
+.calls-counter { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px; border-radius: 18px; background: var(--blue); color: #D5DDF0; font-size: 12px; }
+.calls-counter > div:first-child { display: flex; flex-direction: column; gap: 2px; }
+.calls-counter strong { color: var(--white); font-size: 20px; letter-spacing: -.4px; }
+.counter-year { color: #AFBCDA; font-weight: 600; }
+.counter-bars { display: flex; gap: 5px; }
+.counter-bars i { width: 12px; height: 40px; border-radius: 6px; background: #2A4C93; }
+.counter-bars .on { background: var(--yellow); }
+
+/* Filter */
+.calls-filter { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--white); }
+.calls-filter a { flex: 1; padding: 9px; border-radius: 11px; color: var(--muted); font-size: 13px; font-weight: 700; text-align: center; text-decoration: none; }
+.calls-filter .active { background: var(--blue); color: var(--white); }
+
+/* Lijst */
+.calls-list { padding: 2px 16px; list-style: none; }
+.calls-list li + li { border-top: 1px solid var(--line); }
+.calls-list a { display: flex; align-items: center; gap: 12px; padding: 14px 0; color: inherit; text-decoration: none; }
+.calls-list a:hover strong { color: var(--blue); }
+.call-icon { display: grid; flex-shrink: 0; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--bg); color: var(--blue); }
+.call-icon svg { width: 20px; height: 20px; }
+.call-info { flex: 1; min-width: 0; }
+.call-info strong { display: block; font-size: 14px; }
+.call-info .muted { display: block; overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.call-state { display: flex; flex-direction: column; flex-shrink: 0; align-items: flex-end; gap: 4px; }
+.call-state .badge { font-size: 11px; }
+.call-cost { color: var(--muted); font-size: 11px; font-weight: 700; }
+.call-cost.is-free { color: var(--green); }
+.call-cost.is-extra { color: #9A3412; }
