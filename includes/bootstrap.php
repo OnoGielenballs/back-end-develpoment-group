@@ -32,4 +32,7 @@ function base(): string
     return $relative === '' ? '' : str_repeat('../', substr_count($relative, DIRECTORY_SEPARATOR) + 1);
 }
 
+// De server kan in een ander land staan: toon en bewaar altijd Belgische tijd.
+date_default_timezone_set('Europe/Brussels');
+
 require_once __DIR__ . '/auth.php';
