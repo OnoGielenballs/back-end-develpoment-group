@@ -1,0 +1,72 @@
+/* Klant: hulp onderweg (issue 49, Figma M1.6 en M1.7) */
+
+.track { max-width: 480px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 16px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--white);
+    box-shadow: 0 6px 20px rgba(15, 23, 41, .12);
+    font-size: 13px;
+    font-weight: 700;
+}
+.live-pill[hidden] { display: none; }
+.live-pill::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #22C55E; }
+.live-pill.is-offline::before { background: var(--red); }
+
+.track-card { margin-top: 0; }
+.track-card h1 { margin: 8px 0 2px; font-size: 22px; }
+.track-card p { margin: 0 0 14px; overflow-wrap: anywhere; }
+
+/* Pechverhelper */
+.driver { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: var(--bg); }
+.driver > div { flex: 1; min-width: 0; }
+.driver strong { display: block; font-size: 14px; }
+.driver-avatar, .driver-call {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 800;
+}
+.driver-call svg { width: 19px; height: 19px; }
+.driver-call:hover { background: var(--blue-dark); }
+
+/* Tijdlijn */
+.timeline { margin: 18px 0 0; padding: 0; list-style: none; font-size: 13px; }
+.timeline li { position: relative; display: flex; gap: 12px; min-height: 38px; font-weight: 600; }
+.timeline li:last-child { min-height: 20px; }
+.timeline li:not(:last-child)::before { content: ''; position: absolute; top: 20px; bottom: 0; left: 9px; width: 2px; background: var(--line); }
+.timeline li.is-done::before { background: var(--blue) !important; }
+.timeline li > span:nth-child(2) { flex: 1; }
+.timeline time { color: var(--muted); font-size: 12px; }
+.dot { display: grid; place-items: center; width: 20px; height: 20px; border: 2px solid var(--border); border-radius: 50%; background: var(--white); color: var(--white); }
+.dot svg { width: 11px; height: 11px; }
+.is-done .dot { border-color: var(--blue); background: var(--blue); }
+.is-current { font-weight: 700 !important; }
+.is-current .dot { border-color: var(--yellow); background: var(--yellow); }
+.is-todo { color: var(--muted); }
+
+/* Afgesloten */
+.track-done { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.track-done h1, .track-done p { margin: 0; }
+.track-done h1 { font-size: 26px; }
+.done-mark { display: grid; place-items: center; width: 100px; height: 100px; border: 12px solid var(--blue-soft); border-radius: 50%; background: var(--blue); color: var(--white); }
+.done-mark svg { width: 38px; height: 38px; }
+.track-facts { width: 100%; margin: 0; padding: 6px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); font-size: 14px; }
+.track-facts div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; }
+.track-facts div + div { border-top: 1px solid var(--line); }
+.track-facts dt { color: var(--muted); }
+.track-facts dd { margin: 0; font-weight: 700; text-align: right; }
+.track-facts .is-free { color: var(--green); }
+.track-facts .is-extra { color: #9A3412; }
