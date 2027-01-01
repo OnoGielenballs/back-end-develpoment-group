@@ -184,6 +184,36 @@ class User
         return $ok;
     }
 
+    /**
+     * Een klant past zelf zijn telefoonnummer en adres aan (Figma M1.10).
+     * Naam en e-mailadres wijzigt enkel een medewerker.
+     */
+    public function updateContact(string $phone, string $street, string $number, string $zip, string $city): void
+    {
+        $phone = trim($phone);
+        if (!preg_match('/^\+?[0-9 .\/()-]{8,30}$/', $phone) || strlen(preg_replace('/\D/', '', $phone)) < 8) {
+            throw new InvalidArgumentException('Vul een geldig telefoonnummer in, bv. 0470 12 34 56.');
+        }
+        $limits = [['Straat', $street, 150], ['Nummer', $number, 10], ['Gemeente', $city, 100]];
+        foreach ($limits as [$label, $value, $max]) {
+            if (mb_strlen(trim($value)) > $max) {
+                throw new InvalidArgumentException("$label mag maximaal $max tekens zijn.");
+            }
+        }
+        $this->setPhone($phone)->setAddress($street, $number, $zip, $city);
+
+        $statement = Db::getConnection()->prepare(
+            'UPDATE users SET phone = :phone, street = :street, number = :number, zip = :zip, city = :city WHERE id = :id'
+        );
+        $statement->bindValue(':phone', $this->phone);
+        $statement->bindValue(':street', $this->street);
+        $statement->bindValue(':number', $this->number);
+        $statement->bindValue(':zip', $this->zip);
+        $statement->bindValue(':city', $this->city);
+        $statement->bindValue(':id', $this->id, PDO::PARAM_INT);
+        $statement->execute();
+    }
+
     public static function findByEmail(string $email): ?User
     {
         $statement = Db::getConnection()->prepare('SELECT * FROM users WHERE email = :email');
